@@ -114,4 +114,10 @@ class Test(unittest.TestCase):
   with patch('sync.FEEDS',{HB:'https://example.test'}),patch('sync.monitor',side_effect=TimeoutError('timeout')):
    self.assertEqual(update_feeds({'feeds':saved},sources,[]),saved)
    self.assertIn('error',sources[HB])
+ def test_district_forecast(self):
+  from sync import forecast
+  rows=forecast('2029-30 年度預計完工的項目\n元朗區 天華路第一期 公屋/「綠置居」 1 400\n元朗南 2.2 號地盤 公屋/「綠置居」 5 000\n屯門區 測試 公屋 900\n元朗區 洪水橋/厦村新發展區專用安置屋邨\n第二期\n資助出售房屋 1 000\n元朗區 元龍街 資助出售房屋 700')
+  self.assertEqual(len(rows),4)
+  self.assertTrue(any('元朗南2.2' in x and '5000' in x for x in rows))
+  self.assertTrue(any('安置屋邨第二期' in x for x in rows))
 if __name__=='__main__':unittest.main()
