@@ -1,7 +1,8 @@
 name: Hourly public data sync
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '13 * * * *'
+    - cron: '43 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
