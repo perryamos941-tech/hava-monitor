@@ -520,6 +520,8 @@ def plain(s):
 def forecast(text):
     year='';rows=[];pending='';district=False
     local=r'錦上路|匯熙苑|朗風苑|十八鄉路|橫洲|元朗南|朗邊|洪水橋|元龍街|天華路|大旗嶺|天水圍|屏山|錦田|流浮山|厦村|廈村'
+    # In PDF layout the phase may be below the row containing the unit count.
+    text=re.sub(r'(專用安置屋邨)([^\n]*)\n[ \t]*(第[一二三四五六七八九十0-9]+期)[ \t]*(?=\n|$)', r'\1\3\2', text)
     for line in text.splitlines():
         s=re.sub(r'[\s^#*＊]','',line).replace('／','/')
         if not s:continue
@@ -532,7 +534,7 @@ def forecast(text):
         if pending and re.fullmatch('第.期',s):pending+=s;continue
         m=re.fullmatch(r'(.*?)(其他資助出售房屋|資助出售房屋|公屋(?:/「?綠置居」?)?)([\d,]+)',s)
         if not m:continue
-        name=m[1] or pending;pending=''
+        name=pending+m[1] if pending and re.fullmatch('第.期',m[1]) else m[1] or pending;pending=''
         if not name or not (district or re.match(local,name)):continue
         units=int(m[3].replace(',',''))
         if 0<units<100000:rows.append(f'{year} 年度預計建成 · {name} · {m[2]} · 約 {units} 伙')
