@@ -225,7 +225,7 @@ function drawReferences(rows){
  bar.hidden=!active;bar.replaceChildren();
  if(!active)return;
  bar.append(el('p','紫色為規劃參考點 · 按地標或村名合併，距離量至參考點，不計入已定位工程。','meta'));
- const homes=rows.filter(r=>r.housing||r.district);
+ const homes=rows.filter(r=>r.housing);
  if(homes.length){
   housingLayer(bar,homes);
   const panel=el('details');panel.open=filter==='plan';
@@ -268,7 +268,7 @@ function planningPage(host){
  const today=hkToday(),end=futureLimit(30),q=input.value.trim().toLowerCase();
  const rows=plans.filter(r=>{const d=r.details||{},k=kind.value,m=d.暫定會議日期;
  return (!q||[r.title,...Object.values(d)].join(' ').toLowerCase().includes(q))&&(!use.selectedIndex||d.用途分類?.includes(use.value))&&(!kind.selectedIndex||k===(d.程序||((r.housing||r.district)?'房屋規劃':'公告及工程'))||(k==='意見截止日未過'&&d.意見截止日期>=today)||(k==='未來 30 日會議'&&m>=today&&m<=end))});
- const apps=rows.filter(r=>r.details?.程序),news=rows.filter(r=>!r.housing&&!r.district&&!r.details?.程序),homes=rows.filter(r=>r.housing);
+ const apps=rows.filter(r=>r.details?.程序),news=rows.filter(r=>!r.housing&&!r.district&&!r.details?.程序),homes=rows.filter(r=>r.housing||r.district);
  const date=r=>[r.details.意見截止日期,r.details.暫定會議日期].filter(x=>x>=today).sort()[0]||'9999';
  list.replaceChildren(...(homes.length?[el('h3','房屋規劃 · '+homes.length),...homes.map(card)]:[]),el('h3','區域公告及工程 · '+news.length),...news.map(card),el('h3','城規會申請 · '+apps.length));
  for(const r of apps.sort((a,b)=>date(a).localeCompare(date(b)))){
