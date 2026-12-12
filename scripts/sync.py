@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.3.1 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.5 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -498,6 +498,107 @@ def planning():
         out.extend(items)
     return out
 
+
+import os, html, xml.etree.ElementTree as ET
+HB='房屋局 · 建屋預測'
+ACQ='地政總署 · 收地公告'
+SALE='地政總署 · 賣地招標'
+BD='屋宇署 · 已批新建樓宇圖則'
+DEC='城規會 · 季度審議結果'
+FEEDS={
+ HB:'https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf',
+ ACQ:f'https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_{HK_DAY.year}.html',
+ SALE:'https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html',
+ BD:'https://portal.csdi.gov.hk/server/services/common/bd_rcd_1629267205235_1286/MapServer/WFSServer?service=wfs&request=GetFeature&typename=BDMD53&outputFormat=CSV',
+ DEC:'https://www.tpb.gov.hk/en/resources/open_data/statistical_reports.html',
+ '十八鄉及大旗嶺 · 收地公報':'https://www.info.gov.hk/gia/general/202607/16/P2026071600267.htm',
+ '私樓 · 元朗改劃公告':'https://www.info.gov.hk/gia/general/202604/10/P2026041000195.htm',
+ '恆香旁 · Y/YL/19 原方案':'https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf',
+ '筱廬 · A/YL/302 原方案':'https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/A_YL_302/A_YL_302_MainPaper.pdf'}
+def plain(s):
+    return ' '.join(html.unescape(re.sub('<[^>]+>',' ',s)).split())
+def forecast(text):
+    year=''
+    for line in text.splitlines():
+        s=re.sub(r'\s','',line)
+        m=re.search(r'(20\d\d)[-/–](\d{2})年度',s)
+        if m:year='/'.join(m.groups())
+        m=re.search(r'十八鄉路(其他資助出售房屋|公屋.*?綠置居.?.?)\D*?([\d,]+)$',s)
+        if m and year:return [year+' 年度預計建成 · 十八鄉路 · '+m[1]+' · 約 '+m[2]+' 伙']
+    raise ValueError('未能核實十八鄉路的年度及伙數')
+def decisions():
+    q=HK_DAY.year*4+(HK_DAY.month-1)//3
+    for i in range(q-1,q-4,-1):
+        yr,n=divmod(i,4)
+        url=f'https://www.ozp.tpb.gov.hk/api/APPStatistic?year={yr}&quarter={n+1}&type=xml'
+        try:
+            raw=fetch(url)
+            if b'<!DOCTYPE' in raw.upper():continue
+            tree=ET.fromstring(raw)
+        except (OSError,ET.ParseError):continue
+        rows=[]
+        for node in tree.iter():
+            d={x.tag.split('}')[-1]:(x.text or '').strip() for x in node if not len(x)}
+            if not any(re.match(r'^[AY]/(?:YL|HSK)',x) for x in d.values()):continue
+            fields=[v for k,v in d.items() if re.search('decision|result|app_?no|application_?no|date|status',k,re.I) and v]
+            if len(fields)<2:fields=list(filter(None,d.values()))
+            rows.append(' · '.join(dict.fromkeys(fields))[:650])
+        print('TPB XML',yr,n+1,raw[:420],len(rows))
+        if rows:return url,sorted(set(rows)),f'{yr} Q{n+1}'
+    raise ValueError('近三個完整季度未能辨識元朗審議結果')
+def monitor(name):
+    url=FEEDS[name];period=''
+    if name==DEC:url,rows,period=decisions()
+    else:
+        raw=fetch(url)
+        if url.endswith('.pdf'):
+            if not raw.startswith(b'%PDF'):raise ValueError('未取得 PDF')
+            if name==HB:
+                text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,capture_output=True,timeout=25,check=True).stdout.decode()
+                print('HB',[l for l in text.splitlines() if '十八鄉' in l or '年度預計' in l][:10])
+                rows=forecast(text)
+            else:rows=['文件版本 '+hashlib.sha256(raw).hexdigest()[:16]]
+        elif name==BD:
+            rd=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+            if len(rd.fieldnames or [])<4:raise ValueError('屋宇署 CSV 格式未確認')
+            print('BD',rd.fieldnames)
+            rows=[]
+            for d in rd:
+                if LOCAL.search(flatten(d)):
+                    rows.append(' · '.join(str(v) for k,v in d.items() if v and not re.search('shape|geometry|objectid|wkt',k,re.I))[:500])
+            if not rows:raise ValueError('未辨識到元朗圖則')
+            rows=sorted(set(rows))
+        else:
+            page=raw.decode('utf-8-sig')
+            if name in (ACQ,SALE):
+                tr=[plain(x) for x in re.findall(r'<tr\b[^>]*>(.*?)</tr\s*>',page,re.I|re.S)]
+                if not tr:raise ValueError('未辨識公告表格')
+                rows=[x[:540] for x in tr if LOCAL.search(x)]
+            else:
+                body=plain(page)
+                if '元朗' not in body:raise ValueError('無法核實政府公告')
+                rows=[x[-400:] for x in body.split('。') if any(k in x for k in ('個公營房屋單位','私人住宅','首批公營房屋'))]
+                if not rows:raise ValueError('未辨識公告內容')
+    return {'url':url,'rows':rows,'period':period}
+def update_feeds(old,sources,changes):
+    feeds=dict(old.get('feeds',{}))
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        tasks={k:pool.submit(monitor,k) for k in FEEDS}
+        for k,f in tasks.items():
+            s=sources.setdefault(k,{});s.update(checked_at=NOW,url=FEEDS[k])
+            try:
+                d=f.result();prior=feeds.get(k)
+                if prior and d['rows']!=prior['rows']:
+                    diff=sorted(set(d['rows'])-set(prior['rows']))
+                    desc=(prior['rows'][0]+' → '+d['rows'][0]) if k==HB else ('新增或修訂 '+str(len(diff))+' 項，移除 '+str(len(set(prior['rows'])-set(d['rows'])))+' 項')
+                    changes.insert(0,dict(at=NOW,action='官方資料變更',title=k+' · '+desc,project_id='feed:'+k))
+                feeds[k]=d;s.update(url=d['url'],success_at=NOW,count=len(d['rows']),state='自動擷取 '+d['period'] if k in (ACQ,SALE,DEC,BD,HB) else '指定文件變更監察')
+                s.pop('error',None);print('V05',k,len(d['rows']),str(d['rows'][:1])[:160])
+            except Exception as e:
+                s.update(error=str(e)[:240],state='同步失敗；保留上次資料' if k in feeds else '未取得可核實資料')
+                print('V05 ERROR',k,repr(e))
+    return feeds
+
 def main():
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
     jobs=[(TPB_NAME,planning),('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
@@ -522,7 +623,7 @@ def main():
                 status['state']='已讀取 '+route
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -536,5 +637,8 @@ def main():
     present={r['id'].split(':',1)[1] for r in result if r['source'].startswith('Watch ')}
     result.extend(r for r in reference_records() if r['id'].split(':',1)[1] not in present)
     sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
-    payload={'version':'0.4','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    sources.pop('TPB',None);sources.pop('BD / CEDD / HA',None)
+    feeds=update_feeds(old,sources,changes)
+    event=os.getenv('GITHUB_EVENT_NAME','local')
+    payload={'version':'0.5','feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
