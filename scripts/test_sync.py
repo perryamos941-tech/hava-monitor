@@ -93,4 +93,25 @@ class Test(unittest.TestCase):
   from sync import wsd_primary
   with patch('sync.secure_curl',side_effect=ValueError),patch('sync.fetch',side_effect=ValueError),patch('sync.district_csv_notices',side_effect=[[],TimeoutError()]):
    with self.assertRaises(ValueError):wsd_primary()
+ def test_forecast(self):
+  from sync import forecast
+  self.assertEqual(forecast('2028-29 年度預計完工的項目\n元朗區 十八鄉路 其他資助出售房屋 900'),['2028/29 年度預計建成 · 十八鄉路 · 其他資助出售房屋 · 約 900 伙'])
+  with self.assertRaises(ValueError):forecast('元朗區 十八鄉路 其他資助出售房屋 900')
+ def test_decision_filter(self):
+  from sync import decisions
+  from unittest.mock import patch
+  raw=b'<Planning_Applications><S16><Application><ApplicationNo>A/YL/337</ApplicationNo><Decision>Deferred</Decision></Application><Application><ApplicationNo>A/H10/1</ApplicationNo><Decision>Approved</Decision></Application></S16></Planning_Applications>'
+  with patch('sync.fetch',return_value=raw):self.assertEqual(decisions()[1],['A/YL/337 · Deferred'])
+ def test_bd_filter(self):
+  from sync import monitor,BD
+  from unittest.mock import patch
+  raw=b'AddressEN,Year_EN,Month_EN,Building_Type_EN,No_of_Blocks_EN\nYuen Long,2026,9,House,2\nTai Po,2026,8,Office,1'
+  with patch('sync.fetch',return_value=raw):self.assertEqual(monitor(BD)['rows'],['2026-09 · Yuen Long · House · 2 幢'])
+ def test_retain_feed(self):
+  from sync import update_feeds,HB
+  from unittest.mock import patch
+  saved={HB:{'rows':['original']}};sources={}
+  with patch('sync.FEEDS',{HB:'https://example.test'}),patch('sync.monitor',side_effect=TimeoutError('timeout')):
+   self.assertEqual(update_feeds({'feeds':saved},sources,[]),saved)
+   self.assertIn('error',sources[HB])
 if __name__=='__main__':unittest.main()
