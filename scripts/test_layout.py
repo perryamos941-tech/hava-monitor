@@ -16,7 +16,11 @@ with sync_playwright() as pw:
         for radius in ["0.5","1","3","5","1"]:
             p.click('[data-radius="'+radius+'"]')
             print("radius",radius,sites(),flush=True)
-            assert sites() >= 4
+            assert sites() >= 1
+            if radius=="0.5":
+                assert sites()<=3
+            if radius=="5":
+                assert sites()>7
         assert p.locator("#toolbar").bounding_box()["width"]<=width
         p.click('[data-page="sources"]')
         p.click('[data-page="home"]')

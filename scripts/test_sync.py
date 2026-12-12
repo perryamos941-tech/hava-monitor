@@ -129,4 +129,14 @@ class Test(unittest.TestCase):
   from sync import forecast
   for row in ['專用安置屋邨 資助出售房屋 1 000\n第二期','專用安置屋邨\n第二期 資助出售房屋 1 000']:
    self.assertIn('屋邨第二期',forecast('2028/29年度\n元朗區 洪水橋/厦村新發展區'+row)[0])
+ def test_cadence(self):
+  import sync
+  ago=lambda m:(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()
+  s={'success_at':ago(30)}
+  self.assertTrue(sync.due('WSD Suspension',s,'schedule'))
+  self.assertFalse(sync.due('HyD XP',s,'schedule'))
+  self.assertTrue(sync.due('HyD XP',{'success_at':ago(60)},'schedule'))
+  self.assertFalse(sync.due('Watch example',{'success_at':sync.NOW},'schedule'))
+  self.assertTrue(sync.due('Watch example',s,'workflow_dispatch'))
+  self.assertTrue(sync.due('Watch example',dict(s,error='timeout'),'schedule'))
 if __name__=='__main__':unittest.main()
