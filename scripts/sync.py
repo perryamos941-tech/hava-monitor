@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.2 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.2.1 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -90,10 +90,11 @@ def cnp():
         if not fs or not d.get('exceededTransferLimit',False) and len(fs)<500:return [x for x in out if x]
     raise ValueError('CNP pagination limit reached')
 def category(s):
-    if re.search(r'water\s*(main|pipe|supply)|水管|供水|水務署|water supplies',s,re.I):return 'water'
+    if re.search(r'water\s*(main|pipe|supply)|\b(?:FW|SW)\s+PIPE\b|水管|供水|水務署|water supplies',s,re.I):return 'water'
     if re.search(r'telecom|fibre|fiber|光纖|電訊|電話',s,re.I):return 'telecom'
-    if re.search(r'power|electric|clp|電纜|電力|中電|電欖',s,re.I):return 'power'
+    if re.search(r'power|electric|clp|\b(?:HV|LV)\s+CABLE\b|電纜|電力|中電|電欖',s,re.I):return 'power'
     if re.search(r'sewer|drain|渠務|污水|雨水渠',s,re.I):return 'drain'
+    if re.search(r'road\s*(works|improvement|re-alignment|repair|resurfacing)|道路維修|道路改善',s,re.I):return 'road'
     return 'xp'
 def rows(d):
     if isinstance(d,list) and all(isinstance(x,dict) for x in d):return d
@@ -240,11 +241,49 @@ def xp_primary():
                 out.extend(xp(suffix,'HyD XP'))
             return out
         except Exception as backup:raise ValueError('CSDI: '+str(primary)[:100]+'; JSON: '+str(backup)[:100])
+def compact_date(value):
+    s=str(value or '').strip()
+    try:
+        if re.fullmatch(r'\d{8}',s):return dt.datetime.strptime(s,'%Y%m%d').date().isoformat()
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}',s):return dt.date.fromisoformat(s).isoformat()
+    except ValueError:pass
+    return None
+def district_directory(r):
+    d=r.get('details',{})
+    return r.get('category')=='wsd' and bool(get(d,'DISTRICT','DISTRICT_CHINESE')) and bool(re.search(r'WSMS_OPEN_DATA\([A-Z]+\)\.csv',get(d,'URL'),re.I))
+def enrich_xp(r):
+    if not r.get('source','').startswith('HyD XP'):return r
+    d=r.get('details',{});a=compact_date(get(d,'Start_Date','StartDate','PermitStartDate'));b=compact_date(get(d,'End_Date','EndDate','PermitEndDate'))
+    if a and b and b<a:a=b=None
+    purpose=get(d,'XP_Purpose','PURPOSE','WORKS_TYPE','WORK_TYPE','EXCAVATION_PURPOSE','PurposeOfExcavation','Description','WorksDescription','WORKS_PURPOSE','PURPOSE_EN','PURPOSE_TC')
+    pid=get(d,'PLAN_ID','XP_NO','PERMIT_NO','PERMIT_NUMBER')
+    if purpose:
+        r['category']=category(purpose)
+        r['title']=purpose.strip()+(' · '+pid if pid else '')
+    r.update(valid_from=a,valid_to=b)
+    status='unknown' if not a or not b else 'future' if HK_DAY.isoformat()<a else 'expired' if HK_DAY.isoformat()>b else 'valid'
+    r['permit_status']=status
+    r['status']='准許日期：'+{'valid':'有效期內','future':'尚未生效','expired':'已過期','unknown':'日期未確認'}[status]+'；不代表實際施工'
+    return r
+def district_csv_notices(url,district):
+    u=urllib.parse.urlsplit(url)
+    if u.scheme!='https' or u.hostname!='www.esd.wsd.gov.hk' or not re.fullmatch(r'/wsms_open_data/WSMS_OPEN_DATA\((?:YL|TM)\)\.csv',u.path):
+        raise ValueError('unrecognised district CSV URL')
+    raw=fetch(url).decode('utf-8-sig')
+    reader=csv.DictReader(io.StringIO(raw));fields=reader.fieldnames or []
+    if not any(re.search(r'address|location|premises|street|building|affected|地址|地點|樓宇|街道|受影響',f,re.I) for f in fields) or not any(re.search(r'date|time|start|end|from|until|日期|時間|開始|完結',f,re.I) for f in fields):
+        raise ValueError('water suspension CSV address/date fields not verified')
+    out=[]
+    for a in reader:
+        if not any(str(v or '').strip() for v in a.values()):continue
+        if None in a:raise ValueError('malformed water suspension CSV row')
+        d={str(k):str(v) for k,v in a.items() if v is not None and str(v).strip()}
+        title=get(d,'Affected Address','Address','Location','Premises','Street','Building','AffectedArea','受影響地址','地址','地點') or district+' 暫停供水通告'
+        out.append(record('WSD Suspension','wsd',hashid(url+'|'+flatten(d)),title,d,url,coord(d),status='官方暫停供水通告；須核對受影響地址及日期',regional=True))
+    return [x for x in out if x]
 def wsd_primary():
-    try:return csdi_records(WSD_ID,'WSD Suspension','wsd')
-    except Exception as primary:
-        try:return water()
-        except Exception as backup:raise ValueError('CSDI: '+str(primary)[:100]+'; CSV: '+str(backup)[:100])
+    # Administrative district polygons are CSV directories, not actual outage locations.
+    return [r for code,district in [('YL','元朗區'),('TM','屯門區')] for r in district_csv_notices('https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA('+code+').csv',district)]
 class Blocks(HTMLParser):
     """Collect bounded document blocks and their original links; never invent locations."""
     tags={'tr','li','article','section','div','p'}
@@ -319,8 +358,8 @@ def reference_records():
     return [record('Reference links',cat,rid,title,{'資料性質':'2026-12-12 核對的官方文件入口；未核實精確位置，不屬自動同步結果'},url,status=status,regional=True) for rid,cat,title,url,status in WATCH]
 
 def main():
-    old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records']};sources=old['sources'];result=[];changes=list(old.get('changes',[]))
-    jobs=[('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',xp_primary)]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
+    old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=list(old.get('changes',[]))
+    jobs=[('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
         try:return job(),None
@@ -338,7 +377,7 @@ def main():
             for r in prior:
                 if r['id'] not in unique:changes.insert(0,{'at':NOW,'action':'來源不再列出（非完工證明）','title':r['title']})
         except Exception as exc:
-            result.extend([enrich_cnp(r) if r['category']=='cnp' else r for r in prior]);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:250]);print(name,repr(exc))
+            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:250]);print(name,repr(exc))
     retired={'HyD XP Emergency','HyD XP Small works','HyD XP Capital works','HyD XP Extension'}
     for name in retired:
         if name in sources:sources[name]['state']='已合併至 HyD XP；舊紀錄保留至新來源成功';sources[name].pop('error',None)
@@ -348,5 +387,5 @@ def main():
     present={r['url'] for r in result}
     result.extend(r for r in reference_records() if r['url'] not in present)
     sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
-    payload={'version':'0.2','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'version':'0.2.1','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
