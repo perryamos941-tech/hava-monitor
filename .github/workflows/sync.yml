@@ -1,8 +1,8 @@
 name: HAVA public data sync
 on:
   schedule:
-    - cron: '13 * * * *'
-    - cron: '43 * * * *'
+    - cron: '2 * * * *'
+    - cron: '32 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,9 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Review scheduler registration and actual scheduled events
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sync.yml" --jq '{state,path,id}'
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sync.yml/runs?event=schedule&per_page=5" --jq '{total_count,events:[.workflow_runs[]|{id,status,conclusion,created_at}]}'
       - run: |
           python -m pip install playwright==1.51.0
           python -m http.server 8765 --bind 127.0.0.1 &
