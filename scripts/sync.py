@@ -304,17 +304,47 @@ def district_csv_notices(url,district):
     if u.scheme!='https' or u.hostname!='www.esd.wsd.gov.hk' or not re.fullmatch(r'/wsms_open_data/WSMS_OPEN_DATA\((?:YL|TM)\)\.csv',u.path):
         raise ValueError('unrecognised district CSV URL')
     return parse_water_csv(fetch(url),url,district)
+ARCHIVE='https://app.data.gov.hk/v1/historical-archive/'
+def recent_water_archive():
+    now=dt.datetime.now(ZoneInfo('Asia/Hong_Kong'))
+    query={'url':WSD,'start':(now-dt.timedelta(days=1)).strftime('%Y%m%d'),'end':now.strftime('%Y%m%d')}
+    data=js(ARCHIVE+'list-file-versions?'+urllib.parse.urlencode(query))
+    if isinstance(data,dict) and data.get('error'):raise ValueError('archive lookup failed')
+    stamps=[]
+    def collect(value):
+        if isinstance(value,dict):
+            for k,v in value.items():
+                if k.lower() not in ('size','count','total','totalsize'):collect(v)
+        elif isinstance(value,list):
+            for v in value:collect(v)
+        elif re.fullmatch(r'\d{8}[-_]?\d{4}(?:\d{2})?',str(value)):
+            digits=re.sub(r'\D','',str(value))
+            try:t=dt.datetime.strptime(digits,'%Y%m%d%H%M%S' if len(digits)==14 else '%Y%m%d%H%M').replace(tzinfo=now.tzinfo)
+            except ValueError:return
+            if dt.timedelta(0)<=now-t<=dt.timedelta(hours=3):stamps.append((t,str(value)))
+    collect(data)
+    if not stamps:raise ValueError('no verified archive within 3h')
+    t,stamp=max(stamps)
+    url=ARCHIVE+'get-file?'+urllib.parse.urlencode({'url':WSD,'time':stamp})
+    return parse_water_csv(fetch(url),url),t
+
 def wsd_primary():
-    # Only real notice CSVs; district directory polygons are never treated as notices.
     errors=[]
-    api='https://api.data.gov.hk/v2/filter?'+urllib.parse.urlencode({'q':json.dumps({'resource':WSD,'section':1,'format':'csv'})})
-    for label,fn,url in [('direct',lambda u:retry_call(lambda:fetch(u),2),WSD),('curl HTTPS',secure_curl,WSD),('DATA.GOV.HK',fetch,api)]:
-        try:
-            records=parse_water_csv(fn(url),url)
-            return records
-        except Exception as e:errors.append(label+': '+str(e)[:140])
-    try:return [r for code,district in [('YL','元朗區'),('TM','屯門區')] for r in district_csv_notices('https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA('+code+').csv',district)]
-    except Exception as e:errors.append('district: '+str(e)[:140])
+    api='https://api.data.gov.hk/v2/filter?'+urllib.parse.urlencode({'q':json.dumps({'resource':WSD},separators=(',',':'))})
+    for label,fn,url in [('WSD',lambda u:retry_call(lambda:fetch(u),2),WSD),('DATA.GOV.HK',fetch,api),('curl HTTPS',secure_curl,WSD)]:
+        try:return parse_water_csv(fn(url),url),label,None
+        except urllib.error.HTTPError as e:
+            detail=e.read(300).decode('utf-8','replace').strip()
+            errors.append(f'{label}: HTTP {e.code} {detail[:100]}')
+        except Exception as e:errors.append(label+': '+str(e)[:100])
+    try:
+        records,stamp=recent_water_archive()
+        return records,'政府存檔（非即時）',stamp
+    except Exception as e:errors.append('archive: '+str(e)[:100])
+    try:
+        records=[r for code,district in [('YL','元朗區'),('TM','屯門區')] for r in district_csv_notices('https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA('+code+').csv',district)]
+        return records,'WSD 元朗及屯門',None
+    except Exception as e:errors.append('district: '+str(e)[:100])
     raise ValueError(' | '.join(errors))
 class Blocks(HTMLParser):
     """Collect bounded document blocks and their original links; never invent locations."""
@@ -445,7 +475,7 @@ def main():
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
         try:return job(),None
-        except Exception as exc:return None,str(exc)[:250]
+        except Exception as exc:return None,str(exc)[:700]
     with ThreadPoolExecutor(max_workers=5) as executor:
         futures={name:executor.submit(safe,job) for name,job in jobs}
     for name,job in jobs:
@@ -455,7 +485,17 @@ def main():
         try:
             items,error=futures[name].result()
             if error is not None:raise ValueError(error)
+            if name=='WSD Suspension':
+                items,route,stamp=items
+                if stamp and status.get('success_at') and stamp<dt.datetime.fromisoformat(status['success_at']):
+                    raise ValueError('存檔早於上次成功資料，拒絕覆蓋')
             unique={r['id']:r for r in items};rr=list(unique.values());result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
+            if name=='WSD Suspension':
+                status['state']='已讀取 '+route
+                if stamp:
+                    status['success_at']=stamp.isoformat()
+                    status['state']+=' '+stamp.strftime('%Y-%m-%d %H:%M HKT')
+                print(name,status)
             if old.get('version') in ('0.3','0.3.1'):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
