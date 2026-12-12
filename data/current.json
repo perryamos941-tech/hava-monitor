@@ -1,6 +1,6 @@
 {
   "version": "0.6",
-  "run_id": "48972539651",
+  "run_id": "49025438671",
   "last_schedule_id": null,
   "feeds": {
     "房屋局 · 建屋預測": {
@@ -14,7 +14,7 @@
         "2027/28 年度預計建成 · 錦上路4a號地盤第一期 · 公屋 · 約 1400 伙",
         "2027/28 年度預計建成 · 錦上路6號地盤第二期+ · 公屋/「綠置居」 · 約 900 伙",
         "2028/29 年度預計建成 · 橫洲A號地盤 · 公屋/「綠置居」 · 約 2300 伙",
-        "2028/29 年度預計建成 · 洪水橋/厦村新發展區專用安置屋邨 · 資助出售房屋 · 約 1000 伙",
+        "2028/29 年度預計建成 · 洪水橋/厦村新發展區專用安置屋邨第二期 · 資助出售房屋 · 約 1000 伙",
         "2028/29 年度預計建成 · 錦上路4a號地盤第二期 · 公屋/「綠置居」 · 約 1700 伙",
         "2029/30 年度預計建成 · 元朗南2.2號地盤 · 公屋/「綠置居」 · 約 5000 伙",
         "2029/30 年度預計建成 · 元龍街 · 資助出售房屋 · 約 700 伙",
@@ -524,7 +524,7 @@
   },
   "trigger": "push",
   "last_schedule": null,
-  "generated_at": "2026-12-12T12:10:34.770924+00:00",
+  "generated_at": "2026-12-12T20:58:29.291703+00:00",
   "records": [
     {
       "source": "城規會 · 處理中的規劃申請",
@@ -3827,7 +3827,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0682-26-524",
+      "id": "EPD CNP:GW-RN0682-26-522",
       "title": "新界元朗區的香港鐵路輕鐵的路軌範圍(參閱附件)",
       "distance_m": 4472.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3848,7 +3848,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0771-26-526",
+      "id": "EPD CNP:GW-RN0771-26-524",
       "title": "Specified roads in Yuen Long District, New Territories (excluding high speed roads) (HyD Contract No.: 03/HY/2025)",
       "distance_m": 910.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3869,7 +3869,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0804-26-529",
+      "id": "EPD CNP:GW-RN0804-26-527",
       "title": "新界元朗香港鐵路屯馬綫近元朗站的高架橋橋墩U278及U279 [香港鐵路有限公司合約編號：J1611F14]",
       "distance_m": 1224.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3890,7 +3890,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0809-26-530",
+      "id": "EPD CNP:GW-RN0809-26-528",
       "title": "MTR Hung Shui Kiu Bus Depot, Yuen Long, N.T. (CEDD contract no.: YL/2023/02)",
       "distance_m": 3144.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3911,7 +3911,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0881-26-534",
+      "id": "EPD CNP:GW-RN0881-26-532",
       "title": "新界天水圍近天水圍單車匯合中心的建築地盤",
       "distance_m": 2674.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3932,7 +3932,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0888-26-535",
+      "id": "EPD CNP:GW-RN0888-26-533",
       "title": "新界元朗水庫路近丹桂村食水抽水站的建築地盤",
       "distance_m": 3287.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3953,7 +3953,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0913-26-539",
+      "id": "EPD CNP:GW-RN0913-26-537",
       "title": "新界元朗香港鐵路錦上路站 [香港鐵路有限公司合約編號：C8736-20E]",
       "distance_m": 3420.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3974,7 +3974,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0926-26-540",
+      "id": "EPD CNP:GW-RN0926-26-538",
       "title": "MTR Long Ping Station, Yuen Long, New Territories. [MTR Contract No.: C7452-23C] ",
       "distance_m": 1230.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -3995,7 +3995,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0956-26-541",
+      "id": "EPD CNP:GW-RN0956-26-539",
       "title": "新界元朗屏山近寶珊園的建築地盤",
       "distance_m": 1934.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4016,7 +4016,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0960-26-542",
+      "id": "EPD CNP:GW-RN0960-26-540",
       "title": "新界元朗元朗創新園宏樂街元朗污水處理廠",
       "distance_m": 3471.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4037,7 +4037,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0974-26-547",
+      "id": "EPD CNP:GW-RN0974-26-545",
       "title": "新界元朗香港鐵路輕鐵綫的路軌範圍",
       "distance_m": 764.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4058,7 +4058,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0976-26-548",
+      "id": "EPD CNP:GW-RN0976-26-546",
       "title": "MTR Light Rail Track, Yuen Long, NT (MTR ContracT No.: K3312-25C)",
       "distance_m": 4081.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4079,7 +4079,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0993-26-550",
+      "id": "EPD CNP:GW-RN0993-26-548",
       "title": "Platforms and track areas of MTR Light Rail, Yuen Long, New Territories [MTR Contract No.: K4497-24C]",
       "distance_m": 3181.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4100,7 +4100,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN0994-26-551",
+      "id": "EPD CNP:GW-RN0994-26-549",
       "title": "新界元朗近十八鄉路的欖口村路路段",
       "distance_m": 1121.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4121,7 +4121,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1009-26-554",
+      "id": "EPD CNP:GW-RN1009-26-552",
       "title": "Public Housing Development at Wang Chau (Long Ping Road) ,Yuen Long, N.T. [HA Contract No.: 20250015]",
       "distance_m": 1746.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4142,7 +4142,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1044-26-567",
+      "id": "EPD CNP:GW-RN1044-26-565",
       "title": "新界元朗近厦村污水抽水站的建築地盤 [土木工程拓展署合約編號：YL/2023/03]",
       "distance_m": 3451.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4163,7 +4163,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1060-26-571",
+      "id": "EPD CNP:GW-RN1060-26-569",
       "title": "新界天水圍香港鐵路天水圍站",
       "distance_m": 2897.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4184,7 +4184,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1070-26-576",
+      "id": "EPD CNP:GW-RN1070-26-573",
       "title": "Near Shan Ha Tsuen, Yuen Long, NT YL/2021/04",
       "distance_m": 1834.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4205,7 +4205,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1071-26-577",
+      "id": "EPD CNP:GW-RN1071-26-574",
       "title": "4s City, 19 Kiu Wong Street, Yuen Long, NT",
       "distance_m": 2843.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4226,7 +4226,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1096-26-586",
+      "id": "EPD CNP:GW-RN1096-26-583",
       "title": "construction sites near Wing Ning Tsuen, Wang Chau, Yuen Long, New Territories [Hong Kong Housing Authority Contract No.: 20240013]",
       "distance_m": 1896.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4247,7 +4247,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1110-26-590",
+      "id": "EPD CNP:GW-RN1110-26-587",
       "title": "Road section of Tai Tong Road, Yuen Long, New Territories. [Highways Department Contract No.: 03/HY/2025] ",
       "distance_m": 1463.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4268,7 +4268,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1111-26-591",
+      "id": "EPD CNP:GW-RN1111-26-588",
       "title": "Road section of Tai Tong Road, Yuen Long, New Territories. [Highways Department Contract No.: 03/HY/2025] ",
       "distance_m": 1463.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4289,7 +4289,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1113-26-593",
+      "id": "EPD CNP:GW-RN1113-26-590",
       "title": "新界元朗香港鐵路天水圍站及朗屏站",
       "distance_m": 1225.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4310,7 +4310,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1120-26-595",
+      "id": "EPD CNP:GW-RN1120-26-592",
       "title": "Construction site near Ping Ha Road and Hung Tin Road, YL [CEDD: YL/2023/01]",
       "distance_m": 3402.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4331,7 +4331,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1136-26-599",
+      "id": "EPD CNP:GW-RN1136-26-596",
       "title": "MTR Light Rail Tong Fong Tsuen, Hang Mei Tsuen, Locwood, Tin Wu, Chestwood, Tin Yuet and Tin Yat station MTR Contract No.: C4988)",
       "distance_m": 2377.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4352,7 +4352,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1157-26-607",
+      "id": "EPD CNP:GW-RN1157-26-604",
       "title": "新界元朗的處所（香港房屋委員會合約編號：20229002）",
       "distance_m": 3127.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4373,7 +4373,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1170-26-609",
+      "id": "EPD CNP:GW-RN1170-26-606",
       "title": "construction site near Yick Yuen Road, Yuen Long, New Territories.CEDD YL/2023/03",
       "distance_m": 4422.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4394,7 +4394,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1176-26-613",
+      "id": "EPD CNP:GW-RN1176-26-610",
       "title": "Construction site near Tai Kei Leng Road, Yuen Long, New Territories [Civil Engineering and Development Department Contract No. YL/2024/03]",
       "distance_m": 350.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4415,7 +4415,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1198-26-617",
+      "id": "EPD CNP:GW-RN1198-26-614",
       "title": "MTR Pat Heung Depot, Kam Ho Road, Yuen Long, New Territories. [MTR Corporation Limited Contract No.: 1505]",
       "distance_m": 4394.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4436,7 +4436,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1199-26-618",
+      "id": "EPD CNP:GW-RN1199-26-615",
       "title": "Yuen Long Nullah along Kiu Hing Road and Kung Um Road, Yuen Long, New Territories. CEDD YL/2021/04",
       "distance_m": 919.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4457,7 +4457,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1202-26-620",
+      "id": "EPD CNP:GW-RN1202-26-617",
       "title": "新界元朗近元朗公路的元朗明渠",
       "distance_m": 575.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4478,7 +4478,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1208-26-623",
+      "id": "EPD CNP:GW-RN1208-26-620",
       "title": "Road section of Tin Wu Road, Yuen Long, New Territories [Highways Department Contract No.: 03/HY/2025]",
       "distance_m": 3193.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4499,7 +4499,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1214-26-626",
+      "id": "EPD CNP:GW-RN1214-26-623",
       "title": "Road sections of Kam Tin Road, Yuen Long, New Territories [Highways Department Contract No.: 03/HY/2025]",
       "distance_m": 2669.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4520,7 +4520,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1220-26-631",
+      "id": "EPD CNP:GW-RN1220-26-628",
       "title": "Road section of Kam Tin Road near Kam Sheung Road, Yuen Long, New Territories [Highways Department Contract No.: 03/HY/2025]",
       "distance_m": 3237.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4541,7 +4541,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1225-26-634",
+      "id": "EPD CNP:GW-RN1225-26-631",
       "title": "Construction site near Ping Shan Lane Garden, Yuen Long [CEDD contract: YL/2024/03]",
       "distance_m": 1997.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4562,7 +4562,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1226-26-635",
+      "id": "EPD CNP:GW-RN1226-26-632",
       "title": "Construction site near Lam Hau Tsuen Basketball Court, YL [CEDD contract: YL/2024/03]",
       "distance_m": 1055.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4583,7 +4583,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1227-26-636",
+      "id": "EPD CNP:GW-RN1227-26-633",
       "title": "Construction site near Hoover Garden, YL [CEDD contract YL/2024/03]",
       "distance_m": 793.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4604,7 +4604,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1231-26-637",
+      "id": "EPD CNP:GW-RN1231-26-634",
       "title": "新界元朗近黃屋村的建築地盤",
       "distance_m": 1558.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4625,7 +4625,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1238-26-640",
+      "id": "EPD CNP:GW-RN1238-26-637",
       "title": "Construction sites near Tin Shui Wai Cycling Entry / Exit Hub, Tin Shui Wai, New Territories [DSD contract: DC/2021/04]",
       "distance_m": 2674.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4646,7 +4646,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1245-26-641",
+      "id": "EPD CNP:GW-RN1245-26-638",
       "title": "Construction sites at Wang Chau, Yuen Long, New Territories [Hong Kong Housing Authority Contract No. 20240013]",
       "distance_m": 1896.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4667,7 +4667,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1248-26-643",
+      "id": "EPD CNP:GW-RN1248-26-640",
       "title": "Yuen Long nullah, Yuen Long, New Territories [DSD Contract No.: DC/2022/03]",
       "distance_m": 1610.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4688,7 +4688,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1252-26-645",
+      "id": "EPD CNP:GW-RN1252-26-642",
       "title": "新界元朗鳳池路近悅屏樓的建築地盤[渠務署合約編號：DC/2021/04]",
       "distance_m": 1457.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4709,7 +4709,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1259-26-648",
+      "id": "EPD CNP:GW-RN1259-26-645",
       "title": "Construction sites near Tung Tau Wai San Tsuen, Wang Lok Street, Yuen Long, New Territories [DSD Contract No.: DC/2021/04]",
       "distance_m": 1821.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4730,7 +4730,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1268-26-655",
+      "id": "EPD CNP:GW-RN1268-26-652",
       "title": "Construction site at Yuen Long Nullah near One Hyde Park, Yuen Long, New Territories [Civil Engineering and Development Department Contract No. YL/2021/04]",
       "distance_m": 2087.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4751,7 +4751,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1270-26-657",
+      "id": "EPD CNP:GW-RN1270-26-654",
       "title": "Road section of Kam Tin Road near Tsing Long Highway, Yuen Long, New Territories. [Contract No.: HKCG/NDD-DP/2025/T017] ",
       "distance_m": 2813.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4772,7 +4772,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1274-26-658",
+      "id": "EPD CNP:GW-RN1274-26-655",
       "title": "construction site near MTR Tin Shui Wai Station, Tin Fuk Road, Tin Shui Wai, Yuen Long, New Territories (Architectural Services Department Contract No.: SS L502)",
       "distance_m": 2788.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4793,7 +4793,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1276-26-660",
+      "id": "EPD CNP:GW-RN1276-26-657",
       "title": "Construction site near Tong Yan San Tsuen Interchange, Yuen Long, New Territories [CEDD Contract No.: YL/2022/01]",
       "distance_m": 1592.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4814,7 +4814,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1278-26-661",
+      "id": "EPD CNP:GW-RN1278-26-658",
       "title": "Construction site near MTR Kam Sheung Road Station, Yuen Long, New Territories [HKHA Contract No.: 20230496]",
       "distance_m": 3844.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4835,7 +4835,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1283-26-666",
+      "id": "EPD CNP:GW-RN1283-26-663",
       "title": "新界元朗香港鐵路元朗站、天水圍站及朗屏站 [香港鐵路有限公司合約編號: C8736-20E]",
       "distance_m": 2877.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4856,7 +4856,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1287-26-670",
+      "id": "EPD CNP:GW-RN1287-26-667",
       "title": "Construction site at Pat Heung Depot, Yuen Long, New Territories [MTR Corporation Limited Contract No.: 1520]",
       "distance_m": 4311.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4877,7 +4877,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1300-26-679",
+      "id": "EPD CNP:GW-RN1300-26-676",
       "title": "Tong Yan San Tsuen Interchange near Parkside Villa, Yuen Long, New Territories. [CEDD Contract No.: YL/2022/01]",
       "distance_m": 1492.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4898,7 +4898,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1301-26-680",
+      "id": "EPD CNP:GW-RN1301-26-677",
       "title": "Construction sites near Wang Lok Street and Wang Tat Road, Yuen Long, New Territories [DSD Contract No. DC/2021/04]",
       "distance_m": 1364.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4919,7 +4919,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1303-26-681",
+      "id": "EPD CNP:GW-RN1303-26-678",
       "title": "Construction site near Tin Fuk Road, Tin Shui Wai, New Territories [DSD Contract No.: DC/2021/04]",
       "distance_m": 2848.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4940,7 +4940,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1308-26-685",
+      "id": "EPD CNP:GW-RN1308-26-682",
       "title": "Construction site near Lucky Mansion, Chun Yin Square, Yuen Long, New Territories [DSD Contract No.: DC/2021/04]",
       "distance_m": 1307.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4961,7 +4961,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1313-26-689",
+      "id": "EPD CNP:GW-RN1313-26-686",
       "title": "Construction site near Hung Tin Road and Yuen Long Highway, Yuen Long, New Territories [CEDD Contract No.: YL/2023/06]",
       "distance_m": 2753.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -4982,7 +4982,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1317-26-692",
+      "id": "EPD CNP:GW-RN1317-26-689",
       "title": "Construction sites at MTR Hung Shui Kiu Station, Yuen Long, New Territories. [MTR Contract No.：1801] ",
       "distance_m": 4344.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5003,7 +5003,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1320-26-695",
+      "id": "EPD CNP:GW-RN1320-26-692",
       "title": "Road junction between Hung Chi Road and Hung Tin Road, Yuen Long, New Territories [DSD Contract No.: DC/2023/01]",
       "distance_m": 3328.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5024,7 +5024,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1323-26-698",
+      "id": "EPD CNP:GW-RN1323-26-695",
       "title": "Track area of MTR Light Rail Yuen Long, Tin Shui Wai and Tuen Mun, New Territories",
       "distance_m": 3953.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5045,7 +5045,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1336-26-709",
+      "id": "EPD CNP:GW-RN1336-26-706",
       "title": "Construction sites near Sung Shan New Village, Yuen Long, New Territories [DSD Contract No. DC2022/02]",
       "distance_m": 1862.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5066,7 +5066,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1337-26-710",
+      "id": "EPD CNP:GW-RN1337-26-707",
       "title": "新界元朗近水庫路的元朗公路路段",
       "distance_m": 3288.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5087,7 +5087,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1343-26-716",
+      "id": "EPD CNP:GW-RN1343-26-713",
       "title": "Tung Wui Road near The NASCENT, Yuen Long, New Territories [CEDD Contract No.: YL/2020/04]",
       "distance_m": 3665.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5108,7 +5108,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1345-26-718",
+      "id": "EPD CNP:GW-RN1345-26-715",
       "title": "Road section of Shap Pat Heung Road near Tai Tong Road,  Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 50.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5129,7 +5129,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1346-26-719",
+      "id": "EPD CNP:GW-RN1346-26-716",
       "title": "Construction site near Tung Tau Tsuen, Yuen Long, New Territories [CEDD Contract No.: YL/2023/05]",
       "distance_m": 4444.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5150,7 +5150,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1352-26-725",
+      "id": "EPD CNP:GW-RN1352-26-722",
       "title": "新界元朗香港鐵路屯馬綫近元朗站的高架橋橋墩U278及U279",
       "distance_m": 1224.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5171,7 +5171,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1357-26-728",
+      "id": "EPD CNP:GW-RN1357-26-725",
       "title": "新界元朗天水圍天福路近香港鐵路天水圍站的建築地盤 [建築署合約編號：SS L502]",
       "distance_m": 2859.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5192,7 +5192,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1360-26-731",
+      "id": "EPD CNP:GW-RN1360-26-728",
       "title": "Construction site near Hung Chi Road and Hung TIn Road, Yuen Long, NT [CEDD Contract No.: YL/2023/03]",
       "distance_m": 3103.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5213,7 +5213,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1361-26-732",
+      "id": "EPD CNP:GW-RN1361-26-729",
       "title": "新界元朗近唐人新村交匯處的建築地盤",
       "distance_m": 1582.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5234,7 +5234,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1362-26-733",
+      "id": "EPD CNP:GW-RN1362-26-730",
       "title": "MTR Tuen Ma Line (Tin Shui Wai Station, Yuen Long Station, Tai Wai Station, Che Kung Temple Station, Sha Tin Wai Station, City One Station, Shek Mun Station, Tai Shui Hang Station and Wu Kai Sha Station) [MTR Corporation Limited Contract No.：PO1192849]",
       "distance_m": 1076.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5255,7 +5255,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1367-26-737",
+      "id": "EPD CNP:GW-RN1367-26-734",
       "title": "Road section of Yuen Long Highway near Shap Pat Heung Interchange, Yuen Long, New Territories. [Highways Department Contract No.: 08/HY/2021] ",
       "distance_m": 397.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5276,7 +5276,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1371-26-741",
+      "id": "EPD CNP:GW-RN1371-26-738",
       "title": "新界元朗近福順樓的媽橫路及屏會街路段",
       "distance_m": 1402.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5297,7 +5297,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1373-26-743",
+      "id": "EPD CNP:GW-RN1373-26-740",
       "title": "Track area and equipment room of MTR Hung Shui Kiu Station, Yuen Long, New Territories [MTR Corporation Limited Contract No. 1555]",
       "distance_m": 4190.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5318,7 +5318,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1377-26-746",
+      "id": "EPD CNP:GW-RN1377-26-743",
       "title": "Construction site near HKSKH St. Matthias’ Church Chiu Chun Kindergarten, Yuen Long, New Territories",
       "distance_m": 1200.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5339,7 +5339,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1384-26-753",
+      "id": "EPD CNP:GW-RN1384-26-750",
       "title": "新界元朗近石埗村遊樂場的石埗東路路段",
       "distance_m": 3301.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5360,7 +5360,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1385-26-754",
+      "id": "EPD CNP:GW-RN1385-26-751",
       "title": "Construction site near Kong Sham Western Highway, Yuen Long, New Territories [CEDD Contract No.: YL/2023/05]",
       "distance_m": 4748.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5381,7 +5381,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1388-26-757",
+      "id": "EPD CNP:GW-RN1388-26-754",
       "title": "Construction site near Tin Ha Road and Shek Po Road, Yuen Long, New Territories [CEDD Contract No.: YL/2023/06]",
       "distance_m": 3938.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5402,7 +5402,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1393-26-762",
+      "id": "EPD CNP:GW-RN1393-26-759",
       "title": "Road section of Tai Tong Road near Regal Manor, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 1463.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5423,7 +5423,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1398-26-765",
+      "id": "EPD CNP:GW-RN1398-26-762",
       "title": "Construction site near Tin Liu Tsuen, Yuen Long, New Territories [HKHA Contract No.: 20230587]",
       "distance_m": 1086.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5444,7 +5444,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1408-26-774",
+      "id": "EPD CNP:GW-RN1408-26-771",
       "title": "Construction site near Cheung Chun San Tsuen, Yuen Long, New Territories [MTR Corporation Limited Contract No.: 1637]",
       "distance_m": 2659.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5465,7 +5465,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1414-26-778",
+      "id": "EPD CNP:GW-RN1414-26-775",
       "title": "Construction site near Tan Kwai Tsuen South Fresh Water Service Reservoir, Yuen Long, New Territories [CEDD Contract No.: CV/2022/11]",
       "distance_m": 3214.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5486,7 +5486,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1417-26-781",
+      "id": "EPD CNP:GW-RN1417-26-778",
       "title": "新界元朗宏樂街元朗污水處理廠",
       "distance_m": 3379.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5507,7 +5507,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1418-26-782",
+      "id": "EPD CNP:GW-RN1418-26-779",
       "title": "Road sections of Yau San Street and Hop Yick Road, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 542.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5528,7 +5528,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1419-26-783",
+      "id": "EPD CNP:GW-RN1419-26-780",
       "title": "Road section of Tin Shui Road near Tin Shui Wai Government Primary School, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 3991.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5549,7 +5549,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1425-26-788",
+      "id": "EPD CNP:GW-RN1425-26-785",
       "title": "Construction site near San Wai Sewage Treatment Works, Yuen Long, New Territories [CEDD Contract No.: YL/2023/05]",
       "distance_m": 4991.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5570,7 +5570,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1429-26-790",
+      "id": "EPD CNP:GW-RN1429-26-787",
       "title": "Construction site near San Tam Road and Sha Po Tsuen Road, Yuen Long, New Territories [WSD Contract No.: 3/WSD/24]",
       "distance_m": 2925.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5591,7 +5591,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1430-26-791",
+      "id": "EPD CNP:GW-RN1430-26-788",
       "title": "Construction site near Ko Po Tsuen Village Office, Kam Tin, Yuen Long, New Territories [CLP Power Hong Kong Limited Contract No.: 4501612409]",
       "distance_m": 2628.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5612,7 +5612,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1432-26-793",
+      "id": "EPD CNP:GW-RN1432-26-790",
       "title": "Construction site at 149-153 Yuen Long On Ning Road, Yuen Long, New Territories",
       "distance_m": 1187.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5633,7 +5633,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1436-26-797",
+      "id": "EPD CNP:GW-RN1436-26-794",
       "title": "新界元朗香港鐵路屯馬綫元朗站的高架橋 [香港鐵路有限公司合約編號：K0755.B-18C]",
       "distance_m": 1217.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5654,7 +5654,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1438-26-799",
+      "id": "EPD CNP:GW-RN1438-26-796",
       "title": "新界元朗唐人新村交匯處路段 [土木工程拓展署合約編號：CV/2022/07]",
       "distance_m": 1559.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5675,7 +5675,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1440-26-801",
+      "id": "EPD CNP:GW-RN1440-26-798",
       "title": "Track areas and signalling equipment rooms of MTR Tuen Ma Line (from Pat Heung Depot to Tuen Mun Station) [MTR Corporation Limited Contract No. 1552]",
       "distance_m": 1462.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5696,7 +5696,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1442-26-803",
+      "id": "EPD CNP:GW-RN1442-26-800",
       "title": "新界元朗近朗日路8號新元朗中心的地面及一樓",
       "distance_m": 1001.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5717,7 +5717,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1443-26-804",
+      "id": "EPD CNP:GW-RN1443-26-801",
       "title": "Construction site near Park Yoho, Shui Mei Road, Yuen Long, New Territories",
       "distance_m": 2734.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5738,7 +5738,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1461-26-816",
+      "id": "EPD CNP:GW-RN1461-26-813",
       "title": "Emergency access points and track area of MTR Hung Shui Kiu Station, Yuen Long, New Territories [MTR Corporation Limited Contract No.: 1801]",
       "distance_m": 4304.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5759,7 +5759,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1463-26-818",
+      "id": "EPD CNP:GW-RN1463-26-815",
       "title": "MTR Tuen Ma Line (Tin Shui Wai Station, Long Ping Station, Yuen Long Station, Kam Sheung Road, Tai Wai Station, Che Kung Temple Station, Sha Tin Wai Station, City One Station, Shek Mun Station, Tai Shui Hang Station, Heng On Station, Ma On Shan Station and Wu Kai Sha Station) [MTR Corporation Limited Contract No.：PO1189454] ",
       "distance_m": 3415.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5780,7 +5780,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1464-26-819",
+      "id": "EPD CNP:GW-RN1464-26-816",
       "title": "新界元朗近深涌村的建築地盤",
       "distance_m": 488.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5801,7 +5801,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1465-26-820",
+      "id": "EPD CNP:GW-RN1465-26-817",
       "title": "香港鐵路八鄉車廠的路軌範圍及信號設備室 [香港鐵路有限公司合約編號：1552]",
       "distance_m": 3976.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5822,7 +5822,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1466-26-821",
+      "id": "EPD CNP:GW-RN1466-26-818",
       "title": "新界元朗十八鄉路近原築的建築地盤",
       "distance_m": 766.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5843,7 +5843,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1467-26-822",
+      "id": "EPD CNP:GW-RN1467-26-819",
       "title": "Public Housing Developement at Kam Sheung Road Site 4a Phase 1 & 2, Kam Tin, Yuen Long, NT    (HKHA Contract No.:  20230448)",
       "distance_m": 3927.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5864,7 +5864,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1479-26-830",
+      "id": "EPD CNP:GW-RN1479-26-827",
       "title": "CEDD YL/2023/04 Hung Shui Kiu/Ha Tsuen New Development contract 4 - Site Formation and Engineering Infrastructure works (2421 HSK) Yuen Long, Yuen Long, NT",
       "distance_m": 4567.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5885,7 +5885,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1480-26-831",
+      "id": "EPD CNP:GW-RN1480-26-828",
       "title": "CEDD YL/2023/04 Hung Shui Kiu/Ha Tsuen New Development contract 4 - Site Formation and Engineering Infrastructure works (2421 HSK) Yuen Long, Yuen Long, NT",
       "distance_m": 4567.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5906,7 +5906,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1482-26-833",
+      "id": "EPD CNP:GW-RN1482-26-830",
       "title": "CEDD YL/2023/04 Hung Shui Kiu/Ha Tsuen New Development contract 4 - Site Formation and Engineering Infrastructure works (2421 HSK) Yuen Long, Yuen Long, NT",
       "distance_m": 4567.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5927,7 +5927,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1484-26-835",
+      "id": "EPD CNP:GW-RN1484-26-832",
       "title": "CEDD YL/2023/04 Hung Shui Kiu/Ha Tsuen New Development contract 4 - Site Formation and Engineering Infrastructure works (2421 HSK) Yuen Long, Yuen Long, NT",
       "distance_m": 4567.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5948,7 +5948,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1485-26-836",
+      "id": "EPD CNP:GW-RN1485-26-833",
       "title": "Yuen Long nullah, Yuen Long, New Territories [DSD Contract No.: DC/2022/03]",
       "distance_m": 2088.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5969,7 +5969,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1486-26-837",
+      "id": "EPD CNP:GW-RN1486-26-834",
       "title": "Construction site near San Tam Road at Pok Wai, YL [MTR contract:1637]",
       "distance_m": 3810.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -5990,7 +5990,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1500-26-844",
+      "id": "EPD CNP:GW-RN1500-26-841",
       "title": "Road section of Kam Tin Road near Riva, Yuen Long, New Territories.",
       "distance_m": 2383.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6011,7 +6011,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1504-26-847",
+      "id": "EPD CNP:GW-RN1504-26-844",
       "title": "新界元朗錦田近錦田變電站的錦河路路段 [中華電力有限公司合約編號：4600010285]",
       "distance_m": 3520.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6032,7 +6032,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1505-26-848",
+      "id": "EPD CNP:GW-RN1505-26-845",
       "title": "Construction site near Ping Ha Road and Hung Tin Road, YK [CEDD contract: YL/2023/03]",
       "distance_m": 3226.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6053,7 +6053,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1506-26-849",
+      "id": "EPD CNP:GW-RN1506-26-846",
       "title": "Road sections of Shap Pat Heung Interchange and Pok Oi Interchange, Yuen Long, New Territories [HyD Contract No.: 08/HY/2021]",
       "distance_m": 909.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6074,7 +6074,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1509-26-851",
+      "id": "EPD CNP:GW-RN1509-26-848",
       "title": "Road sections of Wang Yip Street West and Leung Yip Street, Yuen Long, New Territories [WSD Contract No. :10/WSD/24]",
       "distance_m": 1411.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6095,7 +6095,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1510-26-852",
+      "id": "EPD CNP:GW-RN1510-26-849",
       "title": "Long Tin Road near Tong Yan San Tsuen Interchange, YL [CEDD contract: YL/2022/01]",
       "distance_m": 1610.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6116,7 +6116,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1520-26-860",
+      "id": "EPD CNP:GW-RN1520-26-857",
       "title": "新界元朗橫洲的建築地盤",
       "distance_m": 1896.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6137,7 +6137,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1524-26-864",
+      "id": "EPD CNP:GW-RN1524-26-861",
       "title": "新界元朗錦田近香港鐵路錦上路站的建築地盤",
       "distance_m": 3488.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6158,7 +6158,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1525-26-865",
+      "id": "EPD CNP:GW-RN1525-26-862",
       "title": "Construction site under Kong Shan Western Highway, under lamp post number LP: BD3049, Yuen Long, Yuen Long, NT  CEDD  YL/2023/05",
       "distance_m": 4834.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6179,7 +6179,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1526-26-866",
+      "id": "EPD CNP:GW-RN1526-26-863",
       "title": "新界錦田近下高埔村的建築地盤",
       "distance_m": 2388.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6200,7 +6200,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1528-26-868",
+      "id": "EPD CNP:GW-RN1528-26-865",
       "title": "Road section of Tin Shui Road near Tin Shui Car Park, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 3920.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6221,7 +6221,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1529-26-869",
+      "id": "EPD CNP:GW-RN1529-26-866",
       "title": "Road section of Shap Pat Heung Road near Fung Ki Road, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 102.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6242,7 +6242,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1530-26-870",
+      "id": "EPD CNP:GW-RN1530-26-867",
       "title": "Road section of Tai Tong Road near Shung Ching Road, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 599.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6263,7 +6263,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1544-26-883",
+      "id": "EPD CNP:GW-RN1544-26-880",
       "title": "Platform area of MTR Light Rail Tai Tong Road Stop, Fung Nin Road Stop, Shui Pin Wai, NT [MTR Corporation Limited Contract No.: K3644-23C]",
       "distance_m": 781.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6284,7 +6284,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1546-26-885",
+      "id": "EPD CNP:GW-RN1546-26-882",
       "title": "Construction site at MTR Pat Heung Depot, Yuen Long, New Territories [MTR Corporation Limited Contract No.: 1637]",
       "distance_m": 3752.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6305,7 +6305,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1547-26-886",
+      "id": "EPD CNP:GW-RN1547-26-883",
       "title": "Construction site near Lam Tai East Road, Yuen Long, New Territories [CEDD Contract No.: YL/2021/04]",
       "distance_m": 1056.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6326,7 +6326,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1548-26-887",
+      "id": "EPD CNP:GW-RN1548-26-884",
       "title": "Road sections of Shap Pat Heung Road and Shap Pat Heung Interchange, Yuen Long, New Territories. [HyD Contract No.: 08/HY/2021]",
       "distance_m": 524.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6347,7 +6347,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1549-26-888",
+      "id": "EPD CNP:GW-RN1549-26-885",
       "title": "Road section of Wang Tat Road near Shui Pin Wai Interchange, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 1535.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6368,7 +6368,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1550-26-889",
+      "id": "EPD CNP:GW-RN1550-26-886",
       "title": "Construction site near Hung Chi Road and Hung Tin Road, Yuen Long, New Territories [CLP Power Hong Kong Limited Contract No.: 7300058219]",
       "distance_m": 3029.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6389,7 +6389,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1554-26-893",
+      "id": "EPD CNP:GW-RN1554-26-890",
       "title": "Construction site near Long Ping Estate, Long Ping Road, Yuen Long, New Territories [Hong Kong Housing Authority Contract No.: 20250015]",
       "distance_m": 1746.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6410,7 +6410,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1557-26-896",
+      "id": "EPD CNP:GW-RN1557-26-893",
       "title": "Construction site near MTR Tin Shui Wai Station, Tin Fuk Road, Tin Shui Wai, New Territories [Architectural Services Department Contract No.: SS L502]",
       "distance_m": 2788.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6431,7 +6431,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1559-26-898",
+      "id": "EPD CNP:GW-RN1559-26-895",
       "title": "Track area of MTR Light Rail Hung Shui Kiu Stop near MTR Hung Shui Kiu Bus Depot, Yuen Long, New Territories [MTR Corporation Limited Contract No.: K1928.B-23E]",
       "distance_m": 3135.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6452,7 +6452,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1561-26-900",
+      "id": "EPD CNP:GW-RN1561-26-897",
       "title": "Construction site near Ha Yau Tin Tsuen, Yuen Long, New Territories. [HyD Contract No.: HY/2025/13]",
       "distance_m": 570.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6473,7 +6473,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1569-26-906",
+      "id": "EPD CNP:GW-RN1569-26-903",
       "title": "Road section of Ma Tong Road near Chun Wah Villas, Yuen Long, New Territories [DSD Contract No.: DC/2023/01]",
       "distance_m": 375.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6494,7 +6494,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1571-26-908",
+      "id": "EPD CNP:GW-RN1571-26-905",
       "title": "Construction site near Tan Kwai Tsuen South Fresh Water Service Reservoir, Yuen Long, New Territories [HKHA Contract No.: 20240538]",
       "distance_m": 3413.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6515,7 +6515,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1573-26-909",
+      "id": "EPD CNP:GW-RN1573-26-906",
       "title": "Road sections of Tin Shing Road and Tin Wing Road near Tin Chung Court, Yuen Long, New Territories [DSD Contract No.: DC/2021/04]",
       "distance_m": 3947.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6536,7 +6536,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1577-26-913",
+      "id": "EPD CNP:GW-RN1577-26-910",
       "title": "新界元朗元朗體育路 6號重建元朗大球場的建築地盤（建築署合約編號： SS K520）",
       "distance_m": 1092.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6557,7 +6557,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1579-26-914",
+      "id": "EPD CNP:GW-RN1579-26-911",
       "title": "Construction site near Hong Kong Wetland Park, Yuen Long, New Territories",
       "distance_m": 4414.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6578,7 +6578,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1583-26-917",
+      "id": "EPD CNP:GW-RN1583-26-914",
       "title": "Construction site near Grantham, Yuen Long, New Territories [CEDD Contract No.: YL/2023/06]",
       "distance_m": 4718.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6599,7 +6599,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1587-26-921",
+      "id": "EPD CNP:GW-RN1587-26-918",
       "title": "Track areas near MTR Tin Shui Wai Station, Tin Shui Wai, New Territories [MTR Corporation Limited Contract No.: K2657-23E]",
       "distance_m": 2790.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6620,7 +6620,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1591-26-924",
+      "id": "EPD CNP:GW-RN1591-26-921",
       "title": "Track area near Tin Wing Road and Tin Shing Road, Tin Shui Wai, New Territories [MTR Corporation Limited Contract No.: K2657-23E]",
       "distance_m": 3841.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6641,7 +6641,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1593-26-926",
+      "id": "EPD CNP:GW-RN1593-26-923",
       "title": "Road section of Yuen Long On Lok Road near Tung Tai Street Rest Garden, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
       "distance_m": 990.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6662,7 +6662,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1598-26-931",
+      "id": "EPD CNP:GW-RN1598-26-928",
       "title": "新界元朗近柏麗豪園的建築地盤 [土木工程拓展署合約編號：YL/2022/01]",
       "distance_m": 1498.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6683,7 +6683,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1601-26-934",
+      "id": "EPD CNP:GW-RN1601-26-931",
       "title": "Road section of Kong Sham Western Highway, Yuen Long, New Territories [HyD Contract No.: 08/HY/2021]",
       "distance_m": 4704.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6704,7 +6704,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1605-26-938",
+      "id": "EPD CNP:GW-RN1605-26-935",
       "title": "新界錦田錦泰路近錦慶路的建築地盤",
       "distance_m": 3053.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6725,7 +6725,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1611-26-944",
+      "id": "EPD CNP:GW-RN1611-26-941",
       "title": "新界元朗近新屋村的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4524.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6746,7 +6746,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1617-26-949",
+      "id": "EPD CNP:GW-RN1617-26-946",
       "title": "新界元朗天水圍近沙江圍的建築地盤 [房屋署合約編號：20250218]",
       "distance_m": 4711.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6767,7 +6767,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1619-26-951",
+      "id": "EPD CNP:GW-RN1619-26-948",
       "title": "新界元朗香港鐵路輕鐵天榮站的建築地盤",
       "distance_m": 3777.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6788,7 +6788,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1621-26-952",
+      "id": "EPD CNP:GW-RN1621-26-949",
       "title": "新界元朗近高埔村的錦田公路路段 [香港寬頻網絡有限公司合約編號：202001003] ",
       "distance_m": 2507.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6809,7 +6809,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1624-26-955",
+      "id": "EPD CNP:GW-RN1624-26-952",
       "title": "新界元朗近丹桂村南食水配水庫的建築地盤 [香港房屋委員會合約編號：20250530]",
       "distance_m": 3528.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6830,7 +6830,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1625-26-956",
+      "id": "EPD CNP:GW-RN1625-26-953",
       "title": "新界元朗青山公路–元朗段及朗日路路段 [路政署合約編號：03/HY/2025]",
       "distance_m": 848.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6851,7 +6851,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1626-26-957",
+      "id": "EPD CNP:GW-RN1626-26-954",
       "title": "新界元朗近水蕉老圍的大棠路路段 [路政署合約編號：03/HY/2025]",
       "distance_m": 1463.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6872,7 +6872,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1627-26-958",
+      "id": "EPD CNP:GW-RN1627-26-955",
       "title": "新界元朗錫降圍路及廈尾路路段 [路政署合約編號：03/HY/2025]",
       "distance_m": 4066.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6893,7 +6893,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1632-26-961",
+      "id": "EPD CNP:GW-RN1632-26-958",
       "title": "新界元朗近白沙村的僑興路路段 [土木工程拓展署合約編號：YL/2021/04]",
       "distance_m": 919.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6914,7 +6914,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1638-26-966",
+      "id": "EPD CNP:GW-RN1638-26-963",
       "title": "新界元朗香港鐵路洪水橋站的建築地盤 [香港鐵路有限公司合約編號：1801]",
       "distance_m": 4368.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6935,7 +6935,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1640-26-968",
+      "id": "EPD CNP:GW-RN1640-26-965",
       "title": "新界天水圍近天業路的建築地盤 [建築署合約編號：SSL514]",
       "distance_m": 3917.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6956,7 +6956,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1642-26-970",
+      "id": "EPD CNP:GW-RN1642-26-967",
       "title": "新界元朗香港鐵路元朗站的路軌範圍 [香港鐵路有限公司合約編號：T0969.C-22C]",
       "distance_m": 1093.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6977,7 +6977,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1644-26-972",
+      "id": "EPD CNP:GW-RN1644-26-969",
       "title": "新界元朗近青山公路-屏山段的建築地盤 [香港房屋委員會合約編號:20250442]",
       "distance_m": 1620.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -6998,7 +6998,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1651-26-979",
+      "id": "EPD CNP:GW-RN1651-26-976",
       "title": "香港鐵路屯馬綫兆康站至天水圍站之間的路軌範圍 [香港鐵路有限公司合約編號：1260]",
       "distance_m": 2865.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7019,7 +7019,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1653-26-981",
+      "id": "EPD CNP:GW-RN1653-26-978",
       "title": "新界元朗近唐人新村交匯處的建築地盤 [土木工程拓展署合約編號：CV/2022/07]",
       "distance_m": 1599.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7040,7 +7040,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1656-26-984",
+      "id": "EPD CNP:GW-RN1656-26-981",
       "title": "新界元朗近山廈村休憩處的山下路路段 [渠務署合約編號：DC/2022/02]",
       "distance_m": 1536.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7061,7 +7061,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1659-26-987",
+      "id": "EPD CNP:GW-RN1659-26-984",
       "title": "新界元朗近唐人新村遊樂場的青山公路－屏山段路段 [土木工程拓展署合約編號：CV/2021/05]",
       "distance_m": 2059.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7082,7 +7082,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1663-26-990",
+      "id": "EPD CNP:GW-RN1663-26-987",
       "title": "新界元朗近沙江圍的建築地盤  [土木工程拓展署合約編號: CV/2023/16]",
       "distance_m": 4785.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7103,7 +7103,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1665-26-991",
+      "id": "EPD CNP:GW-RN1665-26-988",
       "title": "香港鐵路錦上路站的大堂範圍 [香港鐵路有限公司合約編號：K3833-25C]",
       "distance_m": 3428.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7124,7 +7124,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1672-26-997",
+      "id": "EPD CNP:GW-RN1672-26-994",
       "title": "新界元朗近元點的青山公路–元朗段路段",
       "distance_m": 834.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7145,7 +7145,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1683-26-1006",
+      "id": "EPD CNP:GW-RN1683-26-1003",
       "title": "新界元朗近朗明街的建築地盤",
       "distance_m": 1212.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7166,7 +7166,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1684-26-1007",
+      "id": "EPD CNP:GW-RN1684-26-1004",
       "title": "新界元朗近唐人新村交匯處的山下路路段 [土木工程拓展署合約編號: YL/2022/01]",
       "distance_m": 1507.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7187,7 +7187,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1688-26-1010",
+      "id": "EPD CNP:GW-RN1688-26-1007",
       "title": "新界元朗香港鐵路洪水橋站的建築地盤 [香港鐵路有限公司合約編號：1801]",
       "distance_m": 4315.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7208,7 +7208,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1689-26-1011",
+      "id": "EPD CNP:GW-RN1689-26-1008",
       "title": "新界元朗近柏瓏的青朗公路路段 [路政署合約編號: 08/HY/2021]",
       "distance_m": 3490.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7229,7 +7229,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1693-26-1014",
+      "id": "EPD CNP:GW-RN1693-26-1011",
       "title": "新界元朗近丹桂村的建築地盤 [土木工程拓展署合約編號：CV/2022/11]",
       "distance_m": 3746.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7250,7 +7250,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1702-26-1019",
+      "id": "EPD CNP:GW-RN1702-26-1016",
       "title": "新界元朗近博愛江夏圍村的錦上路路段 [路政署合約編號：03/HY/2025]",
       "distance_m": 4196.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7271,7 +7271,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1703-26-1020",
+      "id": "EPD CNP:GW-RN1703-26-1017",
       "title": "新界元朗近振興新村的水邊圍交匯處及宏達路路段 [路政署合約編號：03/HY/2025]",
       "distance_m": 1647.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7292,7 +7292,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1707-26-1024",
+      "id": "EPD CNP:GW-RN1707-26-1021",
       "title": "新界元朗近柏巒的建築地盤 [土木工程拓展署合約編號: YL/2023/02]",
       "distance_m": 2684.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7313,7 +7313,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1709-26-1026",
+      "id": "EPD CNP:GW-RN1709-26-1023",
       "title": "新界元朗香港鐵路洪水橋站的建築地盤 [香港鐵路有限公司合約編號：1801]",
       "distance_m": 4323.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7334,7 +7334,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1715-26-1032",
+      "id": "EPD CNP:GW-RN1715-26-1029",
       "title": "新界元朗近蠔洲路的建築地盤",
       "distance_m": 1811.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7355,7 +7355,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1716-26-1033",
+      "id": "EPD CNP:GW-RN1716-26-1030",
       "title": "新界元朗近祥降圍的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4605.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7376,7 +7376,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1717-26-1034",
+      "id": "EPD CNP:GW-RN1717-26-1031",
       "title": "新界元朗近遠景花園的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4403.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7397,7 +7397,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1719-26-1036",
+      "id": "EPD CNP:GW-RN1719-26-1033",
       "title": "新界香港鐵路輕鐵洪天路緊急月台、塘坊村站、屏山站、水邊圍站、翠湖站及濕地公園站的月台範圍 [香港鐵路有限公司合約編號：K2144]",
       "distance_m": 3193.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7418,7 +7418,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1725-26-1041",
+      "id": "EPD CNP:GW-RN1725-26-1038",
       "title": "新界元朗近博愛交匯處的青山公路－元朗段路段[機電工程署合約編號：1688EM25M]",
       "distance_m": 1415.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7439,7 +7439,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1726-26-1042",
+      "id": "EPD CNP:GW-RN1726-26-1039",
       "title": "新界元朗近新屋村的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4620.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7460,7 +7460,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1727-26-1043",
+      "id": "EPD CNP:GW-RN1727-26-1040",
       "title": "新界元朗近新屋村的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4375.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7481,7 +7481,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1729-26-1045",
+      "id": "EPD CNP:GW-RN1729-26-1042",
       "title": "新界元朗區的香港鐵路輕鐵綫整流配電站 [香港鐵路有限公司合約編號：K4755-25E]",
       "distance_m": 2733.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7502,7 +7502,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1734-26-1049",
+      "id": "EPD CNP:GW-RN1734-26-1046",
       "title": "新界元朗近宏樂街的元朗明渠 [渠務署合約編號：DC/2022/03]",
       "distance_m": 2216.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7523,7 +7523,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1736-26-1051",
+      "id": "EPD CNP:GW-RN1736-26-1048",
       "title": "新界元朗唐人新村交匯處的建築地盤 [土木工程拓展署合約編號：YL/2022/01]",
       "distance_m": 1655.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7544,7 +7544,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1737-26-1052",
+      "id": "EPD CNP:GW-RN1737-26-1049",
       "title": "新界元朗近元朗商會小學的建築地盤 [路政署合約編號：HY/2021/16]",
       "distance_m": 992.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7565,7 +7565,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1738-26-1053",
+      "id": "EPD CNP:GW-RN1738-26-1050",
       "title": "新界元朗近天水圍西鐵變電站、八鄉車廠及河背抽風站大樓的建築地盤 [香港鐵路有限公司合約編號：K4363 & K4386]",
       "distance_m": 2605.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7586,7 +7586,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1745-26-1059",
+      "id": "EPD CNP:GW-RN1745-26-1056",
       "title": "新界元朗近香港鐵路錦上路站的建築地盤 [香港鐵路有限公司合約編號：1637]",
       "distance_m": 3441.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7607,7 +7607,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1755-26-1068",
+      "id": "EPD CNP:GW-RN1755-26-1065",
       "title": "新界元朗近新屋村的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4048.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7628,7 +7628,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1760-26-1073",
+      "id": "EPD CNP:GW-RN1760-26-1070",
       "title": "新界元朗近丹桂村的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 3646.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7649,7 +7649,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1761-26-1074",
+      "id": "EPD CNP:GW-RN1761-26-1071",
       "title": "新界元朗近高埔村的建築地盤 [香港寬頻網絡有限公司合約編號：202001003]",
       "distance_m": 2644.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7670,7 +7670,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1766-26-1077",
+      "id": "EPD CNP:GW-RN1766-26-1074",
       "title": "新界元朗近祥降圍的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4813.2,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7691,7 +7691,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1772-26-1080",
+      "id": "EPD CNP:GW-RN1772-26-1077",
       "title": "新界元朗近舊李屋村的建築地盤 [土木工程拓展署合約編號：YL/2023/06]",
       "distance_m": 4362.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7712,7 +7712,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1774-26-1082",
+      "id": "EPD CNP:GW-RN1774-26-1079",
       "title": "construction site near Kai Pak Ling, Yuen Long, New Territories [CEDD Contract No.: YL/2023/06]",
       "distance_m": 4972.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7733,7 +7733,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1779-26-1085",
+      "id": "EPD CNP:GW-RN1779-26-1082",
       "title": "新界元朗公庵路近元朗公路的建築地盤 [土木工程拓展署合約編號：YL/2021/04]",
       "distance_m": 773.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7754,7 +7754,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1796-26-1097",
+      "id": "EPD CNP:GW-RN1796-26-1094",
       "title": "Construction site near Park Yoho, San Tam Road, Yuen Long, New Territories",
       "distance_m": 2734.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7775,7 +7775,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1798-26-1098",
+      "id": "EPD CNP:GW-RN1798-26-1095",
       "title": "Construction site near Ching Yau Road, Ngau Tam Mei, Yuen Long, New Territories",
       "distance_m": 4859.9,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7796,7 +7796,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1805-26-1104",
+      "id": "EPD CNP:GW-RN1805-26-1101",
       "title": "Construction site near Tin Shui Wai Cycling Entry / Exit Hub, Yuen Long, New Territories [MTR Corporation Limited Contract No.: K3860.C-24]",
       "distance_m": 2710.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7817,7 +7817,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1806-26-1105",
+      "id": "EPD CNP:GW-RN1806-26-1102",
       "title": "Yuen Long Nullah along Kiu Hing Road and Kung Um Road, Yuen Long, New Territories [CEDD Contract No.: YL/2021/04]",
       "distance_m": 1121.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7838,7 +7838,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1813-26-1108",
+      "id": "EPD CNP:GW-RN1813-26-1106",
       "title": "Road section of Ping Ha Road near MTR Light Rail Ping Shan stop, Yuen Long, New Territories",
       "distance_m": 2070.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7859,7 +7859,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1814-26-1109",
+      "id": "EPD CNP:GW-RN1814-26-1107",
       "title": "Proposed Residential Development at Lot No. 1677 in DD no.115, Junction of Lau Yip Street and Chung Yip Road, Yuen Long, New Territories",
       "distance_m": 1812.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7880,7 +7880,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1818-26-1111",
+      "id": "EPD CNP:GW-RN1818-26-1109",
       "title": "新界元朗洪水橋洪元路3號的建築地盤",
       "distance_m": 3498.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7901,7 +7901,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1826-26-1116",
+      "id": "EPD CNP:GW-RN1826-26-1114",
       "title": "Construction site at Yuen Lung Street, Yuen Long, New Territories [Hong Kong Housing Society – Subsidised Sale Flats at Yuen Lung Street]",
       "distance_m": 862.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7922,7 +7922,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1837-26-1118",
+      "id": "EPD CNP:GW-RN1837-26-1116",
       "title": "Construction site near Tan Kwai Tsuen South Fresh Water Service Reservoir, Yuen Long, New Territories [CEDD Contract No.: CV/2022/11]",
       "distance_m": 3570.7,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7943,7 +7943,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RN1848-26-1120",
+      "id": "EPD CNP:GW-RN1848-26-1118",
       "title": "新界元朗朗天路近坑頭村遊樂場的建築地盤",
       "distance_m": 2369.0,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7964,7 +7964,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW0626-26-1691",
+      "id": "EPD CNP:GW-RW0626-26-1688",
       "title": "新界屯門藍地藍地石礦場內的建築地盤  ",
       "distance_m": 4663.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -7985,7 +7985,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW0770-26-1702",
+      "id": "EPD CNP:GW-RW0770-26-1699",
       "title": "新界屯門藍地藍地石礦場內的建築地盤(土木工程拓展署合約編號GE/2014/01)",
       "distance_m": 4663.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8006,7 +8006,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW0891-26-1734",
+      "id": "EPD CNP:GW-RW0891-26-1731",
       "title": "新界新界屯門近亦園路的建築地盤 (土木工程拓展署合約編號 YL/2023/01)",
       "distance_m": 4899.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8027,7 +8027,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW0913-26-1751",
+      "id": "EPD CNP:GW-RW0913-26-1748",
       "title": "新界屯門香港鐵路8個輕鐵車站的軌道範圍（香港鐵路有限公司合約編號PO1169771）（參閱附件）",
       "distance_m": 4085.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8048,7 +8048,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW0956-26-1788",
+      "id": "EPD CNP:GW-RW0956-26-1785",
       "title": "新界屯門近港深西部公路的順達街建築地盤（土木工程拓展署合約編號CV/2022/11）",
       "distance_m": 3924.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8069,7 +8069,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW0985-26-1813",
+      "id": "EPD CNP:GW-RW0985-26-1810",
       "title": "新界屯門亦園路的洪水橋／厦村新發展區第二期發展的建築地盤 (土木工程拓展署合約編號 YL/2023/03)",
       "distance_m": 4291.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8090,7 +8090,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW1001-26-1829",
+      "id": "EPD CNP:GW-RW1001-26-1826",
       "title": "新界屯門亦園路的建築地盤 (香港鐵路有限公司合約編號 1801)",
       "distance_m": 4375.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8111,7 +8111,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW1089-26-1912",
+      "id": "EPD CNP:GW-RW1089-26-1909",
       "title": "新界屯門亦園路的洪水橋／厦村新發展區第二期發展的建築地盤(土木工程拓展署合約編號 YL/2023/02)",
       "distance_m": 4337.6,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8132,7 +8132,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW1122-26-1941",
+      "id": "EPD CNP:GW-RW1122-26-1938",
       "title": "新界屯門近港深西部公路的順達街建築地盤（土木工程拓展署合約編號CV/2022/11）",
       "distance_m": 3924.5,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8153,7 +8153,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW1157-26-1971",
+      "id": "EPD CNP:GW-RW1157-26-1968",
       "title": "新界屯門區內香港鐵路輕鐵的變電站 （香港鐵路有限公司合約編號K4755-25E）",
       "distance_m": 4309.3,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8174,7 +8174,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:GW-RW1199-26-2004",
+      "id": "EPD CNP:GW-RW1199-26-2001",
       "title": "新界屯門近青山公路－藍地段香港鐵路輕鐵軌道範圍的建築地盤(土木工程拓展署合約編號 YL/2023/01)",
       "distance_m": 4899.8,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8195,7 +8195,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:PP-RN0023-26-2014",
+      "id": "EPD CNP:PP-RN0023-26-2013",
       "title": "construction site at Amenity Complex in Area 103, Ma On Shan, Sha Tin, New Territories",
       "distance_m": 2831.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8216,7 +8216,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:PP-RN0041-26-2016",
+      "id": "EPD CNP:PP-RN0041-26-2015",
       "title": "新界元朗",
       "distance_m": 2012.1,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8237,7 +8237,7 @@
     {
       "source": "EPD CNP",
       "category": "cnp",
-      "id": "EPD CNP:PP-RN0044-26-2018",
+      "id": "EPD CNP:PP-RN0044-26-2017",
       "title": "新界元朗元朗安寧路149-153號的建築地盤",
       "distance_m": 1187.4,
       "status": "許可日期：有效期內；不代表實際施工",
@@ -8409,32 +8409,6 @@
     {
       "source": "WSD Suspension",
       "category": "wsd",
-      "id": "WSD Suspension:2026120516802",
-      "title": "誠信大廈, 元朗青山公路－元朗段41-47號  ",
-      "distance_m": null,
-      "status": "官方暫停供水通告；須核對受影響地址及日期",
-      "details": {
-        "SUSPENSION_ID": "2026120516802",
-        "WATER_TYPE_DESCRIPTION": "Fresh Water",
-        "WATER_TYPE_DESCRIPTION_ZHT": "食水",
-        "DISTRICT_ENG": "Yuen Long",
-        "DISTRICT_ZHT": "元朗區",
-        "NATURE_DESCRIPTION": "Planned",
-        "NATURE_DESCRIPTION_ZHT": "計劃停水",
-        "SUSPENSION_DATE_TIME": "09-12-2026 09:00",
-        "ACTUAL_RESUMPTION_DATE_TIME": "09-12-2026 12:11",
-        "LONG_ADDRESS": "Sing Shun Building, Nos. 41-47 Castle Peak Road – Yuen Long   ",
-        "LONG_ADDRESS_ZHT": "誠信大廈, 元朗青山公路－元朗段41-47號  ",
-        "CAUSE": "Replacement and rehabilitation of water mains",
-        "CAUSE_ZHT": "更換及修復水管計劃",
-        "STATUS": "Supply resumed",
-        "STATUS_ZHT": "供水已恢復"
-      },
-      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-    },
-    {
-      "source": "WSD Suspension",
-      "category": "wsd",
       "id": "WSD Suspension:2026120716837",
       "title": "1.達福路 2.同福路 3.福亨村路 4.福亨村附近一帶建築物，露天貨倉 5.福亨村徑 6.天后宮附近一帶建築物，露天貨倉 7.屯門鄉褔亨村公所 8.消防火躉 PH11282, PH11283",
       "distance_m": null,
@@ -8454,162 +8428,6 @@
         "CAUSE_ZHT": "水管改善工程",
         "STATUS": "Suspension not yet started",
         "STATUS_ZHT": "停水仍未開始"
-      },
-      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-    },
-    {
-      "source": "WSD Suspension",
-      "category": "wsd",
-      "id": "WSD Suspension:2026120916924",
-      "title": "愛琴海岸、帝御、棕月灣、滿名山、青山灣入境事務中心、入境事務學院、珠海學院、松苑、翠峰小築、南岸、青霞里、三聖邨、國際十字路會、部分青山公路青山灣段、三聖街、管青路、青榕街一帶 黃金海灣",
-      "distance_m": null,
-      "status": "官方暫停供水通告；須核對受影響地址及日期",
-      "details": {
-        "SUSPENSION_ID": "2026120916924",
-        "WATER_TYPE_DESCRIPTION": "Salt Water",
-        "WATER_TYPE_DESCRIPTION_ZHT": "鹹水",
-        "DISTRICT_ENG": "Tuen Mun",
-        "DISTRICT_ZHT": "屯門區",
-        "NATURE_DESCRIPTION": "Emergency",
-        "NATURE_DESCRIPTION_ZHT": "緊急停水",
-        "SUSPENSION_DATE_TIME": "09-12-2026 09:00",
-        "ACTUAL_RESUMPTION_DATE_TIME": "10-12-2026 08:00",
-        "LONG_ADDRESS": "AEGEAN COAST, THE ROYALE, PALM BEACH, THE BLOOMSWAY, CASTLE PEAK BAY IMMIGRATION CENTRE, IMMIGRATION SERVICE INSTITUTE OF TRAINING AND DEVELOPMENT, HONG KONG CHU HAI COLLEGE,  CROSSROADS FOUNDATION, SAM SHING ESTATE, VERDANT VILLA, PINE VILLAS, TSING HA LANE, SOUTH CREST, PART OF CASTLE PEAK ROAD - CASTLE PEAK BAY, SAM SHING STREET, KWUN TSING ROAD, AREA OF TSING YUNG STREET，GOLD BAY",
-        "LONG_ADDRESS_ZHT": "愛琴海岸、帝御、棕月灣、滿名山、青山灣入境事務中心、入境事務學院、珠海學院、松苑、翠峰小築、南岸、青霞里、三聖邨、國際十字路會、部分青山公路青山灣段、三聖街、管青路、青榕街一帶 黃金海灣",
-        "CAUSE": "Emergency repairing of water main/installation",
-        "CAUSE_ZHT": "緊急維修水管工程",
-        "STATUS": "Supply resumed",
-        "STATUS_ZHT": "供水已恢復"
-      },
-      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-    },
-    {
-      "source": "WSD Suspension",
-      "category": "wsd",
-      "id": "WSD Suspension:2026120916925",
-      "title": "石湖塘近燈柱FA8048一帶",
-      "distance_m": null,
-      "status": "官方暫停供水通告；須核對受影響地址及日期",
-      "details": {
-        "SUSPENSION_ID": "2026120916925",
-        "WATER_TYPE_DESCRIPTION": "Fresh Water",
-        "WATER_TYPE_DESCRIPTION_ZHT": "食水",
-        "DISTRICT_ENG": "Yuen Long",
-        "DISTRICT_ZHT": "元朗區",
-        "NATURE_DESCRIPTION": "Emergency",
-        "NATURE_DESCRIPTION_ZHT": "緊急停水",
-        "SUSPENSION_DATE_TIME": "09-12-2026 09:45",
-        "ACTUAL_RESUMPTION_DATE_TIME": "09-12-2026 10:14",
-        "LONG_ADDRESS": "AREA OF LAMP POST FA8048, SHEK WU TONG",
-        "LONG_ADDRESS_ZHT": "石湖塘近燈柱FA8048一帶",
-        "CAUSE": "Valve exercise",
-        "CAUSE_ZHT": "水掣測試工作",
-        "STATUS": "Supply resumed",
-        "STATUS_ZHT": "供水已恢復"
-      },
-      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-    },
-    {
-      "source": "WSD Suspension",
-      "category": "wsd",
-      "id": "WSD Suspension:2026120916929",
-      "title": "油渣埔近燈柱VA9164一帶",
-      "distance_m": null,
-      "status": "官方暫停供水通告；須核對受影響地址及日期",
-      "details": {
-        "SUSPENSION_ID": "2026120916929",
-        "WATER_TYPE_DESCRIPTION": "Fresh Water",
-        "WATER_TYPE_DESCRIPTION_ZHT": "食水",
-        "DISTRICT_ENG": "Yuen Long",
-        "DISTRICT_ZHT": "元朗區",
-        "NATURE_DESCRIPTION": "Emergency",
-        "NATURE_DESCRIPTION_ZHT": "緊急停水",
-        "SUSPENSION_DATE_TIME": "09-12-2026 10:14",
-        "ACTUAL_RESUMPTION_DATE_TIME": "09-12-2026 12:01",
-        "LONG_ADDRESS": "AREA OF LAMP POST VA9164, YAU CHA PO",
-        "LONG_ADDRESS_ZHT": "油渣埔近燈柱VA9164一帶",
-        "CAUSE": "Emergency repairing of water main/installation",
-        "CAUSE_ZHT": "緊急維修水管工程",
-        "STATUS": "Supply resumed",
-        "STATUS_ZHT": "供水已恢復"
-      },
-      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-    },
-    {
-      "source": "WSD Suspension",
-      "category": "wsd",
-      "id": "WSD Suspension:2026120916930",
-      "title": "打石湖",
-      "distance_m": null,
-      "status": "官方暫停供水通告；須核對受影響地址及日期",
-      "details": {
-        "SUSPENSION_ID": "2026120916930",
-        "WATER_TYPE_DESCRIPTION": "Fresh And Salt Water",
-        "WATER_TYPE_DESCRIPTION_ZHT": "食水及鹹水",
-        "DISTRICT_ENG": "Yuen Long",
-        "DISTRICT_ZHT": "元朗區",
-        "NATURE_DESCRIPTION": "Emergency",
-        "NATURE_DESCRIPTION_ZHT": "緊急停水",
-        "SUSPENSION_DATE_TIME": "09-12-2026 10:33",
-        "ACTUAL_RESUMPTION_DATE_TIME": "09-12-2026 12:00",
-        "LONG_ADDRESS": "TA SHEK WU",
-        "LONG_ADDRESS_ZHT": "打石湖",
-        "CAUSE": "Emergency repairing of water main/installation",
-        "CAUSE_ZHT": "緊急維修水管工程",
-        "STATUS": "Supply resumed",
-        "STATUS_ZHT": "供水已恢復"
-      },
-      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-    },
-    {
-      "source": "WSD Suspension",
-      "category": "wsd",
-      "id": "WSD Suspension:2026120916948",
-      "title": "上村 近燈柱 VD6000 一帶",
-      "distance_m": null,
-      "status": "官方暫停供水通告；須核對受影響地址及日期",
-      "details": {
-        "SUSPENSION_ID": "2026120916948",
-        "WATER_TYPE_DESCRIPTION": "Fresh Water",
-        "WATER_TYPE_DESCRIPTION_ZHT": "食水",
-        "DISTRICT_ENG": "Yuen Long",
-        "DISTRICT_ZHT": "元朗區",
-        "NATURE_DESCRIPTION": "Emergency",
-        "NATURE_DESCRIPTION_ZHT": "緊急停水",
-        "SUSPENSION_DATE_TIME": "09-12-2026 15:30",
-        "ACTUAL_RESUMPTION_DATE_TIME": "09-12-2026 16:52",
-        "LONG_ADDRESS": "AREA AROUND LAMP POST VD6000 AT SHEUNG TSUEN",
-        "LONG_ADDRESS_ZHT": "上村 近燈柱 VD6000 一帶",
-        "CAUSE": "Emergency repairing of water main/installation",
-        "CAUSE_ZHT": "緊急維修水管工程",
-        "STATUS": "Supply resumed",
-        "STATUS_ZHT": "供水已恢復"
-      },
-      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-    },
-    {
-      "source": "WSD Suspension",
-      "category": "wsd",
-      "id": "WSD Suspension:2026120916960",
-      "title": "上村附近一帶",
-      "distance_m": null,
-      "status": "官方暫停供水通告；須核對受影響地址及日期",
-      "details": {
-        "SUSPENSION_ID": "2026120916960",
-        "WATER_TYPE_DESCRIPTION": "Fresh And Salt Water",
-        "WATER_TYPE_DESCRIPTION_ZHT": "食水及鹹水",
-        "DISTRICT_ENG": "Yuen Long",
-        "DISTRICT_ZHT": "元朗區",
-        "NATURE_DESCRIPTION": "Emergency",
-        "NATURE_DESCRIPTION_ZHT": "緊急停水",
-        "SUSPENSION_DATE_TIME": "09-12-2026 19:24",
-        "ACTUAL_RESUMPTION_DATE_TIME": "09-12-2026 20:46",
-        "LONG_ADDRESS": "AREA AROUND SHEUNG TSUEN",
-        "LONG_ADDRESS_ZHT": "上村附近一帶",
-        "CAUSE": "Emergency repairing of water main/installation",
-        "CAUSE_ZHT": "緊急維修水管工程",
-        "STATUS": "Supply resumed",
-        "STATUS_ZHT": "供水已恢復"
       },
       "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
     },
@@ -9148,12 +8966,13 @@
         "NATURE_DESCRIPTION": "Emergency",
         "NATURE_DESCRIPTION_ZHT": "緊急停水",
         "SUSPENSION_DATE_TIME": "12-12-2026 18:00",
+        "ACTUAL_RESUMPTION_DATE_TIME": "12-12-2026 22:44",
         "LONG_ADDRESS": "PHASE 3, 4 SIU HONG COURT",
         "LONG_ADDRESS_ZHT": "兆康苑第三期、第四期",
         "CAUSE": "Emergency repairing of water main/installation",
         "CAUSE_ZHT": "緊急維修水管工程",
-        "STATUS": "Supply being suspended",
-        "STATUS_ZHT": "現正停水"
+        "STATUS": "Supply resumed",
+        "STATUS_ZHT": "供水已恢復"
       },
       "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
     },
@@ -42231,7 +42050,7 @@
       "id": "HyD XP:0-5724",
       "title": "Excavation for trial holes · W047536",
       "distance_m": 2350.8,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "5724",
         "PLAN_ID": "W047536",
@@ -42267,7 +42086,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -48818,7 +48637,7 @@
       "id": "HyD XP:0-7460",
       "title": "LAY CABLE · 1363521",
       "distance_m": 4912.9,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "7460",
         "PLAN_ID": "1363521",
@@ -48853,7 +48672,7 @@
       },
       "valid_from": "2026-09-28",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -49734,7 +49553,7 @@
       "id": "HyD XP:0-7682",
       "title": "Excavation for trial holes. · W048318",
       "distance_m": 2493.0,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "7682",
         "PLAN_ID": "W048318",
@@ -49770,7 +49589,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -50710,7 +50529,7 @@
       "id": "HyD XP:0-8053",
       "title": "Excavation for trial holes. · W048318",
       "distance_m": 2514.5,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "8053",
         "PLAN_ID": "W048318",
@@ -50746,7 +50565,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -158287,7 +158106,7 @@
       "id": "HyD XP:1-3396",
       "title": "SEWER CONNECTION WORK · 1338429",
       "distance_m": 1054.9,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "3396",
         "PLAN_ID": "1338429",
@@ -161109,7 +160928,7 @@
       },
       "valid_from": "2025-03-31",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -165428,7 +165247,7 @@
       "id": "HyD XP:1-3601",
       "title": "SEWER CONNECTION WORK · 1338429",
       "distance_m": 1374.2,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "3601",
         "PLAN_ID": "1338429",
@@ -165818,7 +165637,7 @@
       },
       "valid_from": "2025-03-31",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -229671,7 +229490,7 @@
       "id": "HyD XP:1-9717",
       "title": "EXCAVATION OF TRIAL PIT · 1362267",
       "distance_m": 3916.0,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "9717",
         "PLAN_ID": "1362267",
@@ -229737,7 +229556,7 @@
       },
       "valid_from": "2026-11-09",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -231253,7 +231072,7 @@
       "id": "HyD XP:1-10016",
       "title": "Excavation for trial holes. · W048318",
       "distance_m": 2488.4,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "10016",
         "PLAN_ID": "W048318",
@@ -231325,7 +231144,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -245813,7 +245632,7 @@
       "id": "HyD XP:1-10716",
       "title": "LAY CABLE · 1363521",
       "distance_m": 4907.7,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "10716",
         "PLAN_ID": "1363521",
@@ -245872,7 +245691,7 @@
       },
       "valid_from": "2026-09-28",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -266153,7 +265972,7 @@
       "id": "HyD XP:1-12889",
       "title": "Excavation for trial holes · W047536",
       "distance_m": 2344.7,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "12889",
         "PLAN_ID": "W047536",
@@ -266233,7 +266052,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -271235,7 +271054,7 @@
       "id": "HyD XP:1-13485",
       "title": "Excavation for trial holes. · W048318",
       "distance_m": 2509.8,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "13485",
         "PLAN_ID": "W048318",
@@ -271335,7 +271154,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -271608,7 +271427,7 @@
       "id": "HyD XP:2-95",
       "title": "Excavation for trial holes · W047536",
       "distance_m": 2997.2,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "95",
         "PLAN_ID": "W047536",
@@ -271637,7 +271456,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -271645,7 +271464,7 @@
       "id": "HyD XP:2-96",
       "title": "Excavation for trial holes · W047536",
       "distance_m": 2953.5,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "96",
         "PLAN_ID": "W047536",
@@ -271674,7 +271493,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -271682,7 +271501,7 @@
       "id": "HyD XP:2-100",
       "title": "Carrying out rectification work to minor reinstatement defects · W047535",
       "distance_m": 3960.0,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "100",
         "PLAN_ID": "W047535",
@@ -271711,7 +271530,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -271756,7 +271575,7 @@
       "id": "HyD XP:2-103",
       "title": "Carrying out rectification work to minor reinstatement defects · W047535",
       "distance_m": 3949.9,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "103",
         "PLAN_ID": "W047535",
@@ -271785,7 +271604,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -272459,7 +272278,7 @@
       "id": "HyD XP:2-253",
       "title": "Other · W047916",
       "distance_m": 3393.4,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "253",
         "PLAN_ID": "W047916",
@@ -272488,7 +272307,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -272570,7 +272389,7 @@
       "id": "HyD XP:2-298",
       "title": "Installation/ Relocation/ Repair of post for street funitures, lighting post, taxi/bus shelter posts, traffic bollards, traffic controllers, earth pits, draw pits and E&M pits. · W047912",
       "distance_m": 4440.6,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "298",
         "PLAN_ID": "W047912",
@@ -272599,7 +272418,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -272681,7 +272500,7 @@
       "id": "HyD XP:2-327",
       "title": "Excavation for trial holes · W047536",
       "distance_m": 3085.1,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "327",
         "PLAN_ID": "W047536",
@@ -272710,7 +272529,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -273236,7 +273055,7 @@
       "id": "HyD XP:2-421",
       "title": "Excavation for trial holes · W047536",
       "distance_m": 2824.4,
-      "status": "准許日期：有效期內；不代表實際施工",
+      "status": "准許日期：已過期；不代表實際施工",
       "details": {
         "OBJECTID": "421",
         "PLAN_ID": "W047536",
@@ -273265,7 +273084,7 @@
       },
       "valid_from": "2026-12-10",
       "valid_to": "2026-12-12",
-      "permit_status": "valid"
+      "permit_status": "expired"
     },
     {
       "source": "HyD XP",
@@ -273725,36 +273544,36 @@
     "EPD CNP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 213
     },
     "HyD XP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 2333
     },
     "TD Roadworks": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 0
     },
     "WSD Suspension": {
       "state": "已讀取 WSD curl",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
-      "count": 35,
-      "success_at": "2026-12-12T12:10:34.770924+00:00"
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "count": 28,
+      "success_at": "2026-12-12T20:58:29.291703+00:00"
     },
     "EPD EIA": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 4
     },
     "HyD XP Emergency": {
@@ -273774,56 +273593,56 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-      "success_at": "2026-12-12T12:10:34.770924+00:00"
+      "success_at": "2026-12-12T20:58:29.291703+00:00"
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm"
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm"
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246"
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
     },
@@ -273832,77 +273651,137 @@
       "url": "https://www.cedd.gov.hk/"
     },
     "城規會 · 處理中的規劃申請": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.tpb.gov.hk/tc/plan_application/application_comment.html",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 181
     },
     "房屋局 · 建屋預測": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 24,
       "state": "自動擷取 "
     },
     "地政總署 · 收地公告": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2026.html",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 11,
       "state": "自動擷取 "
     },
     "地政總署 · 賣地招標": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 0,
       "state": "自動擷取 "
     },
     "屋宇署 · 已批新建樓宇圖則": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://portal.csdi.gov.hk/server/services/common/bd_rcd_1629267205235_1286/MapServer/WFSServer?service=wfs&request=GetFeature&typename=BDMD53&outputFormat=CSV",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 229,
       "state": "自動擷取 "
     },
     "城規會 · 季度審議結果": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.ozp.tpb.gov.hk/api/APPStatistic?year=2026&quarter=3&type=xml",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 197,
       "state": "自動擷取 2026 Q3"
     },
     "十八鄉及大旗嶺 · 收地公報": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.info.gov.hk/gia/general/202607/16/P2026071600267.htm",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "私樓 · 元朗改劃公告": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000195.htm",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "恆香旁 · Y/YL/19 原方案": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "筱廬 · A/YL/302 原方案": {
-      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "checked_at": "2026-12-12T20:58:29.291703+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/A_YL_302/A_YL_302_MainPaper.pdf",
-      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T20:58:29.291703+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     }
   },
   "changes": [
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "官方資料變更",
+      "title": "房屋局 · 建屋預測 · 新增或修訂 1 項，移除 1 項",
+      "project_id": "feed:房屋局 · 建屋預測"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2028/29 年度預計建成 · 洪水橋/厦村新發展區專用安置屋邨第二期 · 資助出售房屋 · 約 1000 伙",
+      "project_id": "feed:0436b4b25cf107a14849"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "來源不再列出（非完工證明）",
+      "title": "誠信大廈, 元朗青山公路－元朗段41-47號  ",
+      "project_id": "WSD Suspension:2026120516802"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "來源不再列出（非完工證明）",
+      "title": "愛琴海岸、帝御、棕月灣、滿名山、青山灣入境事務中心、入境事務學院、珠海學院、松苑、翠峰小築、南岸、青霞里、三聖邨、國際十字路會、部分青山公路青山灣段、三聖街、管青路、青榕街一帶 黃金海灣",
+      "project_id": "WSD Suspension:2026120916924"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "來源不再列出（非完工證明）",
+      "title": "石湖塘近燈柱FA8048一帶",
+      "project_id": "WSD Suspension:2026120916925"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "來源不再列出（非完工證明）",
+      "title": "油渣埔近燈柱VA9164一帶",
+      "project_id": "WSD Suspension:2026120916929"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "來源不再列出（非完工證明）",
+      "title": "打石湖",
+      "project_id": "WSD Suspension:2026120916930"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "來源不再列出（非完工證明）",
+      "title": "上村 近燈柱 VD6000 一帶",
+      "project_id": "WSD Suspension:2026120916948"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "來源不再列出（非完工證明）",
+      "title": "上村附近一帶",
+      "project_id": "WSD Suspension:2026120916960"
+    },
+    {
+      "at": "2026-12-12T20:58:29.291703+00:00",
+      "action": "資料變更",
+      "title": "兆康苑第三期、第四期",
+      "project_id": "WSD Suspension:2026121217086"
+    },
     {
       "at": "2026-12-12T12:10:34.770924+00:00",
       "action": "官方資料變更",
