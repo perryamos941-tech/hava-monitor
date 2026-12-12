@@ -1,5 +1,5 @@
 import unittest
-from sync import category,coord,record,geomdistance,CENTER,rows,permit_period,Blocks,compact_date,district_directory,enrich_xp,district_csv_notices
+from sync import category,coord,record,geomdistance,CENTER,rows,permit_period,Blocks,compact_date,district_directory,enrich_xp,district_csv_notices,project_key,project_changes,parse_water_csv,eia_v2
 class Test(unittest.TestCase):
  def test_class(self):
   for s,c in [('Water main replacement','water'),('地下電纜維修','power'),('drainage','drain'),('光纖','telecom'),('舗路','xp')]:self.assertEqual(category(s),c)
@@ -36,4 +36,24 @@ class Test(unittest.TestCase):
    self.assertNotIn('geometry',records[0])
   with patch('sync.fetch',return_value=b'DISTRICT,URL\nYuen Long,somewhere\n'):
    with self.assertRaises(ValueError):district_csv_notices(url,'Yuen Long')
+ def test_class_abbreviations(self):
+  for purpose,expected in [('COLD MILLING & RESURFACING WORKS','road'),('RECTIFY RN DEFECTS','road'),('LAY CABLE DUCTS','cable'),('LAY HV CABLE','power'),('LAY LV CABLE','power'),('LAY FW PIPE','water'),('GAS MAIN','gas'),('LAY MP MAIN','xp')]:self.assertEqual(category(purpose),expected)
+ def test_project_changes(self):
+  a={'id':'a','source':'HyD XP','title':'LAY CABLE','category':'xp','details':{'PLAN_ID':'123','REF_ID_1':'123-1','XP_Purpose':'LAY CABLE','OBJECTID':'1'},'valid_from':'2026-12-12','valid_to':'2027-01-01'}
+  b={**a,'id':'b','category':'cable','permit_status':'expired','details':{**a['details'],'OBJECTID':'2'}}
+  self.assertEqual(project_key(a),'HyD XP:123')
+  self.assertEqual(project_changes([a],[b],'now'),[])
+  self.assertEqual(len(project_changes([], [a,b],'now')),1)
+  self.assertEqual(len(project_changes([a],[{**b,'valid_to':'2027-02-01'}],'now')),1)
+ def test_water_full_csv(self):
+  raw=b'Affected Address,Start Date,End Date\nYuen Long,20261212,20261213\nKowloon,20261212,20261213\n'
+  self.assertEqual(len(parse_water_csv(raw,'https://example.test')),1)
+  with self.assertRaises(ValueError):parse_water_csv(b'District,URL\nYuen Long,test\n','https://example.test')
+ def test_ep_register(self):
+  from unittest.mock import patch
+  html=b'<div>Applications for Environmental Permits (EP)</div><div>Application No. : AEP-685/2026 Project Title : Yuen Long Granted on 13 Oct 2026 <a href="/eia/files/ep.pdf">EP-685/2026</a></div>'
+  with patch('sync.fetch',return_value=html):
+   result=eia_v2('EPD EP','ep','https://www.epd.gov.hk/eia/en/register/index.php?search_type=AEP')
+   self.assertEqual(len(result),1)
+   self.assertEqual(result[0]['id'],'EPD EP:AEP-685/2026')
 if __name__=='__main__':unittest.main()
