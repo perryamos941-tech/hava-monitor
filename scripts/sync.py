@@ -577,8 +577,7 @@ def monitor(name):
                 clean=re.sub(r'\s+','',body)
                 if not all(x in clean for x in ('元朗大旗嶺','元朗十八鄉','元朗南')):raise ValueError('用地表格格式已變，須重新核實')
                 rows=['文件文字版本 '+hashid(clean)]
-                for name0,n,yr in [["凹頭新發展區",3200,"2032-33"],["洪水橋／廈村新發展區餘下發展",4000,"2031-32"],["元朗攸洲路",1700,"2028-29"],["元朗牛潭尾",800,"2028-29"],["元朗十八鄉",4000,"2029-30"],["元朗大旗嶺",2100,"2029-30"],["天水圍天慈路",8400,"待定"],["元朗永寧村",4100,"2029-30"],["洪水橋／廈村新發展區4-6、4-22、4-28、5-16及5-17號地盤",13900,"2027-28"],["近丹桂村（部分）",3000,"2026-27"],["新田科技城第1B區",3400,"2030-31"],["新田科技城第1C區（部分）",1800,"2029-30"],["天水圍天華路（部分）",2400,"2028-29"],["元朗南第二階段2.1、2.3、2.4及2.5號地盤",13800,"2027-28"]]:
-                    if name0+str(n) not in clean:rows.append('請覆核用地容量 · '+name0)
+                if hashid(clean)!='d043e54419a626fa52c4':rows.append('文件文字已變，請覆核 14 組用地容量及年度')
                 print('LONG REVIEW',rows)
             elif name==HB:
                 text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,capture_output=True,timeout=25,check=True).stdout.decode()
@@ -611,10 +610,21 @@ def monitor(name):
                 rows=[x[-400:] for x in body.split('。') if any(k in x for k in ('個公營房屋單位','私人住宅','首批公營房屋'))]
                 if not rows:raise ValueError('未辨識公告內容')
     return {'url':url,'rows':rows,'period':period}
+def due(name,status,event):
+    # Allow for delivery jitter. A delayed trigger must not postpone the daily check.
+    interval=30 if name=='WSD Suspension' else 60 if name in ('EPD CNP','TD Roadworks','HyD XP') else 1440
+    status['interval_minutes']=interval
+    if event!='schedule' or status.get('error') or not status.get('success_at'):return True
+    try:last=dt.datetime.fromisoformat(status['success_at'])
+    except (ValueError,TypeError):return True
+    if not last.tzinfo:return True
+    if interval==1440:return last.astimezone(ZoneInfo('Asia/Hong_Kong')).date()!=HK_DAY
+    return (dt.datetime.fromisoformat(NOW)-last).total_seconds()>=(interval-7)*60
+
 def update_feeds(old,sources,changes):
     feeds=dict(old.get('feeds',{}))
     with ThreadPoolExecutor(max_workers=5) as pool:
-        tasks={k:pool.submit(monitor,k) for k in FEEDS}
+        tasks={k:pool.submit(monitor,k) for k in FEEDS if due(k,sources.setdefault(k,{}),os.getenv('GITHUB_EVENT_NAME')) or k not in feeds}
         for k,f in tasks.items():
             s=sources.setdefault(k,{});s.update(checked_at=NOW,url=FEEDS[k])
             try:
@@ -656,13 +666,17 @@ def main():
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
     jobs=[(TPB_NAME,planning),('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
     jobs += [('空間數據 · '+label,lambda l=label:housing_geo(l)) for label in HCP]
+    selected={name for name,_ in jobs if due(name,sources.setdefault(name,{}),os.getenv('GITHUB_EVENT_NAME'))}
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
         try:return retry_call(job,attempts=2),None
         except Exception as exc:return None,str(exc)[:700]
     with ThreadPoolExecutor(max_workers=5) as executor:
-        futures={name:executor.submit(safe,job) for name,job in jobs}
+        futures={name:executor.submit(safe,job) for name,job in jobs if name in selected}
     for name,job in jobs:
+        if name not in selected:
+            result.extend(r for r in prev.values() if r['source']==name)
+            continue
         status=sources.setdefault(name,{});status['checked_at']=NOW
         if name.startswith('Watch '):status['url']=next(i[3] for i in WATCH if 'Watch '+i[0]==name)
         if name.startswith('空間數據 · '):status['url']='https://portal.csdi.gov.hk/csdi-webpage/dataset/'+HCP[name.split()[-1]]
@@ -673,7 +687,7 @@ def main():
             if error is not None:raise ValueError(error)
             if name=='WSD Suspension':
                 items,route=items
-            unique={r['id']:r for r in items};rr=list(unique.values());guard_count(name,len(rr),len(prior));result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
+            unique={r['id']:r for r in items};rr=list(unique.values());guard_count(name,len(rr),len(prior));result.extend(rr);status.update(state='已讀取 · 零項紀錄' if not rr else '已讀取',success_at=NOW,count=len(rr));status.pop('error',None)
             if name=='WSD Suspension':
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
@@ -696,6 +710,6 @@ def main():
     feeds=update_feeds(old,sources,changes)
     event=os.getenv('GITHUB_EVENT_NAME','local')
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
-    history.append(dict(at=NOW,event=event,failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
+    history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
     payload={'version':'0.7','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
