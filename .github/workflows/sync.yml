@@ -1,0 +1,51 @@
+name: Hourly public data sync
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'style.css', 'app.js', 'scripts/**', '.github/workflows/sync.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hava-monitor-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_sync.py && python scripts/sync.py
+      - name: Save snapshot
+        run: |
+          git config user.name 'hava-monitor[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/current.json
+          git diff --cached --quiet || git commit -m 'Refresh public data snapshot'
+          git push
+      - name: Prepare website
+        run: |
+          mkdir -p _site/data
+          cp index.html style.css app.js _site/
+          cp data/current.json _site/data/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

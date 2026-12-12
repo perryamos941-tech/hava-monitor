@@ -1,0 +1,35 @@
+{
+  "generated_at": null,
+  "records": [],
+  "changes": [],
+  "sources": {
+    "EPD CNP": {
+      "state": "待首次同步",
+      "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit"
+    },
+    "HyD XP": {
+      "state": "待首次同步",
+      "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data"
+    },
+    "TD Roadworks": {
+      "state": "待首次同步",
+      "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location"
+    },
+    "WSD Suspension": {
+      "state": "待首次同步",
+      "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices"
+    },
+    "EPD EIA": {
+      "state": "待首次同步",
+      "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA"
+    },
+    "TPB": {
+      "state": "尚未接駁",
+      "url": "https://www.ozp.tpb.gov.hk/"
+    },
+    "BD / CEDD / HA": {
+      "state": "尚未接駁",
+      "url": "https://www.cedd.gov.hk/"
+    }
+  }
+}
