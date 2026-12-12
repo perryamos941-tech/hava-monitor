@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.7.1 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.7.2 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -700,7 +700,7 @@ def main():
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -719,5 +719,5 @@ def main():
     event=os.getenv('GITHUB_EVENT_NAME','local')
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
     history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'version':'0.7.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'version':'0.7.2','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
