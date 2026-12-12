@@ -10,7 +10,17 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')",timeout=15000)
         p.click("#showHousing")
-        assert p.locator(".housingApprox").count()==6
+        def sites():
+            return p.locator(".homePin span").evaluate_all("els=>els.reduce((n,e)=>n+Number(e.dataset.sites),0)")
+        assert sites() >= 6
+        for radius in ["0.5","1","3","5","1"]:
+            p.click('[data-radius="'+radius+'"]')
+            print("radius",radius,sites(),flush=True)
+            assert sites() >= 4
+        assert p.locator("#toolbar").bounding_box()["width"]<=width
+        p.click('[data-page="sources"]')
+        p.click('[data-page="home"]')
+        p.click("#showHousing")
         rect = p.locator("#map").bounding_box()
         print(width,rect,flush=True)
         if width<760:
@@ -25,11 +35,14 @@ with sync_playwright() as pw:
         else:
             assert .68 <= rect["width"]/width <= .72
         p.select_option("#mode","life")
-        assert not p.locator(".housingApprox").count()
+        assert sites()==0
         p.click('[data-page="planning"]')
         print(p.locator("#other h3").all_text_contents(),flush=True)
         p.click('[data-page="home"]')
         p.click("#showHousing")
+        p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
+        p.wait_for_selector(".leaflet-popup-content")
+        assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
         assert not errors, errors
         p.close()
     browser.close()
