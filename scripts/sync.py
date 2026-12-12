@@ -449,15 +449,17 @@ def main():
     with ThreadPoolExecutor(max_workers=5) as executor:
         futures={name:executor.submit(safe,job) for name,job in jobs}
     for name,job in jobs:
-        status=sources.setdefault(name,{});status['checked_at']=NOW;prior=[r for r in prev.values() if r['source']==name]
+        status=sources.setdefault(name,{});status['checked_at']=NOW
+        if name.startswith('Watch '):status['url']=next(i[3] for i in WATCH if 'Watch '+i[0]==name)
+        prior=[r for r in prev.values() if r['source']==name]
         try:
             items,error=futures[name].result()
             if error is not None:raise ValueError(error)
             unique={r['id']:r for r in items};rr=list(unique.values());result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
             if old.get('version') in ('0.3','0.3.1'):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
-            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:700],count=len(prior))
-            if not prior:status.pop('success_at',None)
+            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
+            if not prior and not status.get('success_at'):status.pop('success_at',None)
             print(name,repr(exc))
     retired={'HyD XP Emergency','HyD XP Small works','HyD XP Capital works','HyD XP Extension'}
     for name in retired:
