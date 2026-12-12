@@ -49,12 +49,23 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.7.1#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=0.7.2#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
+        p.evaluate("""() => {
+          data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
+          hkToday=()=> '2026-12-27'
+          renderEve()
+        }""")
+        assert '12/28' in p.locator('#eve').inner_text()
+        p.evaluate("document.querySelector('#eve').click()")
+        assert p.locator('#eveList').is_visible()
+        p.evaluate("hkToday=()=> '2026-12-28';renderEve()")
+        assert p.locator('#eve').is_hidden() and p.locator('#eveList').is_hidden()
+        print("Eve dialog OK",width,flush=True)
         assert not errors, errors
         p.close()
     browser.close()
