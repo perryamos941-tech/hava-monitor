@@ -543,7 +543,7 @@ def decisions():
             fields=[v for k,v in d.items() if re.search('decision|result|app_?no|application_?no|date|status',k,re.I) and v]
             if len(fields)<2:fields=list(filter(None,d.values()))
             rows.append(' · '.join(dict.fromkeys(fields))[:650])
-        print('TPB XML',yr,n+1,raw[:420],len(rows))
+        print('TPB XML',yr,n+1,len(rows))
         if rows:return url,sorted(set(rows)),f'{yr} Q{n+1}'
     raise ValueError('近三個完整季度未能辨識元朗審議結果')
 def monitor(name):
@@ -555,19 +555,21 @@ def monitor(name):
             if not raw.startswith(b'%PDF'):raise ValueError('未取得 PDF')
             if name==HB:
                 text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,capture_output=True,timeout=25,check=True).stdout.decode()
-                print('HB',[l for l in text.splitlines() if '十八鄉' in l or '年度預計' in l][:10])
+
                 rows=forecast(text)
             else:rows=['文件版本 '+hashlib.sha256(raw).hexdigest()[:16]]
         elif name==BD:
             rd=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
             if len(rd.fieldnames or [])<4:raise ValueError('屋宇署 CSV 格式未確認')
-            print('BD',rd.fieldnames)
+            if not {'AddressEN','Year_EN','Month_EN','Building_Type_EN'}<=set(rd.fieldnames):raise ValueError('屋宇署欄位已變更')
             rows=[]
             for d in rd:
-                if LOCAL.search(flatten(d)):
-                    rows.append(' · '.join(str(v) for k,v in d.items() if v and not re.search('shape|geometry|objectid|wkt',k,re.I))[:500])
+                addr=d.get('AddressEN') or d.get('AddressTC') or ''
+                if LOCAL.search(addr):
+                    fields=[f"{d['Year_EN']}-{str(d['Month_EN']).zfill(2)}",addr,plain(html.unescape(d['Building_Type_EN'] or '')),str(d.get('No_of_Blocks_EN') or '未列明')+' 幢']
+                    rows.append(' · '.join(fields))
             if not rows:raise ValueError('未辨識到元朗圖則')
-            rows=sorted(set(rows))
+            rows=sorted(rows,reverse=True)
         else:
             page=raw.decode('utf-8-sig')
             if name in (ACQ,SALE):
@@ -588,9 +590,12 @@ def update_feeds(old,sources,changes):
             s=sources.setdefault(k,{});s.update(checked_at=NOW,url=FEEDS[k])
             try:
                 d=f.result();prior=feeds.get(k)
-                if prior and d['rows']!=prior['rows']:
+                if k==DEC and prior and d['period']<prior['period']:raise ValueError('未有較新季度，保留原有紀錄')
+                if prior and d['rows']!=prior['rows'] and not (k==BD and prior['rows'] and prior['rows'][0].startswith('BDMD53.')):
                     diff=sorted(set(d['rows'])-set(prior['rows']))
                     desc=(prior['rows'][0]+' → '+d['rows'][0]) if k==HB else ('新增或修訂 '+str(len(diff))+' 項，移除 '+str(len(set(prior['rows'])-set(d['rows'])))+' 項')
+                    for item in diff[:15] if k in (BD,DEC,SALE,ACQ) else []:
+                        changes.insert(0,dict(at=NOW,action='新增或修訂',title=k+' · '+item[:200],project_id='feed:'+hashid(item)))
                     changes.insert(0,dict(at=NOW,action='官方資料變更',title=k+' · '+desc,project_id='feed:'+k))
                 feeds[k]=d;s.update(url=d['url'],success_at=NOW,count=len(d['rows']),state='自動擷取 '+d['period'] if k in (ACQ,SALE,DEC,BD,HB) else '指定文件變更監察')
                 s.pop('error',None);print('V05',k,len(d['rows']),str(d['rows'][:1])[:160])
