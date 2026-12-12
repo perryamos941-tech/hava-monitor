@@ -79,4 +79,18 @@ class Test(unittest.TestCase):
   self.assertIn('18 June 2026',s)
   self.assertNotIn('Ignore',s)
   with self.assertRaises(ValueError):contract_summary(b'<p>Not found</p>')
+ def test_wsd_hong_kong_encoding(self):
+  from unittest.mock import patch
+  from sync import wsd_primary
+  raw='SUSPENSION_ID,LONG_ADDRESS_ZHT,SUSPENSION_DATE_TIME\nA,元朗大棠路,20261212'
+  for enc in ('big5hkscs','utf-8-sig'):
+   with patch('sync.secure_curl',return_value=raw.encode(enc)),patch('sync.fetch',side_effect=AssertionError):
+    records,route=wsd_primary()
+    self.assertEqual(records[0]['title'],'元朗大棠路')
+    self.assertEqual(route,'WSD curl')
+ def test_wsd_both_districts_required(self):
+  from unittest.mock import patch
+  from sync import wsd_primary
+  with patch('sync.secure_curl',side_effect=ValueError),patch('sync.fetch',side_effect=ValueError),patch('sync.district_csv_notices',side_effect=[[],TimeoutError()]):
+   with self.assertRaises(ValueError):wsd_primary()
 if __name__=='__main__':unittest.main()
