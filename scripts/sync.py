@@ -292,7 +292,9 @@ def parse_water_csv(raw,url,district=None):
     out=[]
     for row in reader:
         if not any(str(v or '').strip() for v in row.values()):continue
-        if None in row:raise ValueError('malformed water suspension CSV row')
+        if None in row:
+            print('WSD CSV structure',fields, list(row.values())[:20].__repr__()[:650])
+            raise ValueError('malformed water suspension CSV row')
         d={str(k):str(v) for k,v in row.items() if v is not None and str(v).strip()}
         if not district and not (LOCAL.search(flatten(d)) or re.search(r'tuen mun|屯門',flatten(d),re.I)):continue
         title=get(d,'LONG_ADDRESS_ZHT','LONG_ADDRESS') or next((d[f] for f in address_fields if d.get(f)),None)
