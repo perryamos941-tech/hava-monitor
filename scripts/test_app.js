@@ -14,5 +14,6 @@ assert.equal(r.groups,2);assert.equal(r.parts,2);assert.equal(r.nearest,80);
 assert.equal(r.key,'HyD XP:42');assert.equal(r.cnp,'EPD CNP:C1');
 assert.equal(r.badDate,null);assert.equal(r.range[0],'2026-12-13');assert.equal(r.range[1],'2027-01-02');
 assert.equal(r.health,'失敗／無可用資料');assert.equal((Date.parse(r.limit)-Date.parse(r.today))/86400000,7);
-const html=fs.readFileSync('index.html','utf8');for(const id of ['health','forecast','layers','moreRecords','map','permitFilter'])assert.ok(html.includes('id="'+id+'"'),id);
-console.log('V0.3 frontend regression assertions passed');
+const html=fs.readFileSync('index.html','utf8');for(const id of ['health','forecast','layers','moreRecords','map','permitFilter','sourceErrors'])assert.ok(html.includes('id="'+id+'"'),id);
+assert.equal(vm.runInContext("errorSources({a:{error:'TLS'},b:{count:0}}).length",ctx),1);
+console.log('V0.3.1 frontend regression assertions passed');

@@ -1,5 +1,5 @@
 import unittest
-from sync import category,coord,record,geomdistance,CENTER,rows,permit_period,Blocks,compact_date,district_directory,enrich_xp,district_csv_notices,project_key,project_changes,parse_water_csv,eia_v2
+from sync import category,coord,record,geomdistance,CENTER,rows,permit_period,Blocks,compact_date,district_directory,enrich_xp,district_csv_notices,project_key,project_changes,parse_water_csv,eia_v2,retry_call,contract_summary
 class Test(unittest.TestCase):
  def test_class(self):
   for s,c in [('Water main replacement','water'),('地下電纜維修','power'),('drainage','drain'),('光纖','telecom'),('舗路','xp')]:self.assertEqual(category(s),c)
@@ -56,4 +56,27 @@ class Test(unittest.TestCase):
    result=eia_v2('EPD EP','ep','https://www.epd.gov.hk/eia/en/register/index.php?search_type=AEP')
    self.assertEqual(len(result),1)
    self.assertEqual(result[0]['id'],'EPD EP:AEP-685/2026')
+ def test_retry(self):
+  from unittest.mock import patch,Mock
+  from urllib.error import URLError,HTTPError
+  fn=Mock(side_effect=[URLError('temporary'),b'ok'])
+  with patch('sync.time.sleep'):
+   self.assertEqual(retry_call(fn),b'ok')
+   self.assertEqual(fn.call_count,2)
+  fn=Mock(side_effect=HTTPError('https://example.test',404,'not found',None,None))
+  with self.assertRaises(HTTPError):retry_call(fn)
+  self.assertEqual(fn.call_count,1)
+ def test_wsd_official_schema(self):
+  raw=('SUSPENSION_ID,DISTRICT_ENG,LONG_ADDRESS,LONG_ADDRESS_ZHT,SUSPENSION_DATE_TIME,STATUS\nA123,Yuen Long,Tai Tong Road,大棠道,12-12-2026 09:00,Planned\n').encode()
+  rs=parse_water_csv(raw,'https://example.test')
+  self.assertEqual(len(rs),1)
+  self.assertEqual(rs[0]['id'],'WSD Suspension:A123')
+  self.assertEqual(rs[0]['title'],'大棠道')
+  self.assertIsNone(rs[0]['distance_m'])
+ def test_cedd_contract_section(self):
+  raw=b'<h2>Contract No. YL/2024/03</h2><p>Road Improvement Works at Tai Kei Leng Road</p><p>Commencement Date: 18 June 2026</p><h2>Other Related Information</h2>Ignore'
+  s=contract_summary(raw)
+  self.assertIn('18 June 2026',s)
+  self.assertNotIn('Ignore',s)
+  with self.assertRaises(ValueError):contract_summary(b'<p>Not found</p>')
 if __name__=='__main__':unittest.main()

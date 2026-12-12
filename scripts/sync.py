@@ -1,5 +1,5 @@
 """Hourly public-data ingestion; fail closed on unknown schemas."""
-import csv, datetime as dt, hashlib, io, json, math, pathlib, re, urllib.request, urllib.parse
+import csv, datetime as dt, hashlib, io, json, math, pathlib, re, urllib.request, urllib.parse, urllib.error, time, subprocess
 from html.parser import HTMLParser
 FILE=pathlib.Path(__file__).resolve().parents[1]/'data/current.json'
 CENTER=(22.43761,114.0303)
@@ -11,11 +11,25 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.3 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.3.1 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
         return b
+def retry_call(fn, attempts=3, delays=(1,3)):
+    for i in range(attempts):
+        try:return fn()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if isinstance(exc,urllib.error.HTTPError) and exc.code not in (408,429,500,502,503,504):raise
+            if i==attempts-1:raise
+            time.sleep(delays[min(i,len(delays)-1)])
+def secure_curl(url):
+    # Alternate TLS client, HTTPS and certificate validation remain mandatory.
+    if urllib.parse.urlsplit(url).scheme!='https':raise ValueError('HTTPS required')
+    p=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--tlsv1.2','--connect-timeout','8','--max-time','20','--max-filesize','40000000','--user-agent','HAVA-Monitor/0.3.1','--url',url],capture_output=True,timeout=25)
+    if p.returncode:raise ValueError('curl: '+p.stderr.decode(errors='replace')[:160])
+    if len(p.stdout)>40000000:raise ValueError('response exceeds limit')
+    return p.stdout
 def js(url):return json.loads(fetch(url))
 def key(k):return re.sub(r'[^a-z0-9]','',str(k).lower())
 def get(d,*names):
@@ -278,11 +292,11 @@ def parse_water_csv(raw,url,district=None):
         if not any(str(v or '').strip() for v in row.values()):continue
         if None in row:raise ValueError('malformed water suspension CSV row')
         d={str(k):str(v) for k,v in row.items() if v is not None and str(v).strip()}
-        if not district and not LOCAL.search(flatten(d)):continue
-        title=next((d[f] for f in address_fields if d.get(f)),None)
+        if not district and not (LOCAL.search(flatten(d)) or re.search(r'tuen mun|屯門',flatten(d),re.I)):continue
+        title=get(d,'LONG_ADDRESS_ZHT','LONG_ADDRESS') or next((d[f] for f in address_fields if d.get(f)),None)
         if not title:raise ValueError('water suspension notice missing affected address')
         if not any(d.get(f) for f in date_fields):raise ValueError('water suspension notice missing dates')
-        rec=record('WSD Suspension','wsd',hashid(title+'|'+flatten(d)),title,d,url,coord(d),status='官方暫停供水通告；須核對受影響地址及日期',regional=True)
+        rec=record('WSD Suspension','wsd',get(d,'SUSPENSION_ID') or hashid(title+'|'+flatten(d)),title,d,url,coord(d),status='官方暫停供水通告；須核對受影響地址及日期',regional=True)
         if rec:out.append(rec)
     return out
 def district_csv_notices(url,district):
@@ -291,15 +305,17 @@ def district_csv_notices(url,district):
         raise ValueError('unrecognised district CSV URL')
     return parse_water_csv(fetch(url),url,district)
 def wsd_primary():
-    # Full dataset first, then official DATA.GOV.HK filter API, then both district CSVs.
-    # Never bypass TLS or treat the district index as an outage.
+    # Only real notice CSVs; district directory polygons are never treated as notices.
     errors=[]
-    api='https://api.data.gov.hk/v2/filter?'+urllib.parse.urlencode({'q':json.dumps({'resource':WSD,'format':'csv'})})
-    for url in (WSD,api):
-        try:return parse_water_csv(fetch(url),url)
-        except Exception as e:errors.append(str(e)[:100])
+    api='https://api.data.gov.hk/v2/filter?'+urllib.parse.urlencode({'q':json.dumps({'resource':WSD,'section':1,'format':'csv'})})
+    for label,fn,url in [('direct',lambda u:retry_call(lambda:fetch(u),2),WSD),('curl HTTPS',secure_curl,WSD),('DATA.GOV.HK',fetch,api)]:
+        try:
+            records=parse_water_csv(fn(url),url)
+            return records
+        except Exception as e:errors.append(label+': '+str(e)[:140])
     try:return [r for code,district in [('YL','元朗區'),('TM','屯門區')] for r in district_csv_notices('https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA('+code+').csv',district)]
-    except Exception as e:raise ValueError('WSD direct / official API / district: '+' | '.join(errors+[str(e)[:100]]))
+    except Exception as e:errors.append('district: '+str(e)[:140])
+    raise ValueError(' | '.join(errors))
 class Blocks(HTMLParser):
     """Collect bounded document blocks and their original links; never invent locations."""
     tags={'tr','li','article','section','div','p'}
@@ -359,15 +375,33 @@ def eia_v2(source,cat,url):
     # No matching result may be legitimate, but do not report a fully validated register.
     return list(out.values())
 WATCH=[
- ('CEDD YL/2024/03','road','大旗嶺路及元政路道路改善工程','https://www.cedd.gov.hk/eng/tender-notices/contracts/contracts-awarded/index-id-2408.html','工程合約已批出；實際進度以部門資料為準'),
+ ('CEDD YL/2024/03','road','大旗嶺路及元政路道路改善工程','https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html','官方合約資料；實際進度以部門資料為準'),
  ('CEDD YLS Phase 2','plan','元朗南新發展區第二期','https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html','發展工程資料'),
  ('TPB S/YL/29','plan','元朗分區計劃大綱核准圖公告（2026-04-10）','https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm','已公布核准圖；個別地盤須查閱法定圖則'),
  ('TPB 2026-12-11','plan','流浮山新圖則及四份圖則修訂公告','https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm','區域規劃公告'),
  ('EPD AEIAR-215/2017','eia','元朗南房屋用地環評及相關環境許可證','https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246','環評登記冊項目；不代表最新許可證狀態'),
  ('EPD YLS EPP','ep','元朗南淨水設施環境許可證文件','https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm','官方許可證文件；須核對其後修訂')
 ]
+class VisibleText(HTMLParser):
+    def __init__(self):super().__init__(convert_charrefs=True);self.parts=[];self.ignore=0
+    def handle_starttag(self,t,a):
+        if t in ('script','style'):self.ignore+=1
+    def handle_endtag(self,t):
+        if t in ('script','style') and self.ignore:self.ignore-=1
+    def handle_data(self,s):
+        if not self.ignore:self.parts.append(s)
+def contract_summary(raw):
+    p=VisibleText();p.feed(raw.decode('utf-8',errors='replace'));text=' '.join(' '.join(p.parts).split())
+    m=re.search(r'Contract\s+No\.?\s*:?\s*YL/2024/03\b',text,re.I)
+    if not m:raise ValueError('CEDD contract YL/2024/03 not found')
+    excerpt=re.split(r'Other Related Information|Contract\s+No\.?\s*:?\s*YL/\d{4}/\d+',text[m.end():],maxsplit=1,flags=re.I)[0].strip()
+    if not re.search(r'Tai Kei Leng Road',excerpt,re.I) or not re.search(r'Commencement Date',excerpt,re.I):raise ValueError('CEDD contract section incomplete')
+    return 'YL/2024/03 '+excerpt[:4000]
 def watched(item):
-    rid,cat,title,url,status=item;raw=fetch(url)
+    rid,cat,title,url,status=item;raw=retry_call(lambda:fetch(url))
+    if rid=='CEDD YL/2024/03':
+        excerpt=contract_summary(raw)
+        return [record('Watch '+rid,cat,rid,title,{'資料性質':'官方合約專節；未核實工程精確邊界','官方合約摘要':excerpt,'頁面文字指紋':hashid(excerpt)},url,status=status,regional=True)]
     p=Blocks(url);p.feed(raw.decode('utf-8',errors='replace'))
     # Use normalized visible blocks; if unsupported, retain verified reference and mark failed.
     visible=' '.join(s for s,_ in p.blocks)
@@ -415,23 +449,26 @@ def main():
     with ThreadPoolExecutor(max_workers=5) as executor:
         futures={name:executor.submit(safe,job) for name,job in jobs}
     for name,job in jobs:
-        status=sources.setdefault(name,{});status['checked_at']=NOW;prior=[r for r in prev.values() if r['source']==name]
+        status=sources.setdefault(name,{});status['checked_at']=NOW
+        if name.startswith('Watch '):status['url']=next(i[3] for i in WATCH if 'Watch '+i[0]==name)
+        prior=[r for r in prev.values() if r['source']==name]
         try:
             items,error=futures[name].result()
             if error is not None:raise ValueError(error)
             unique={r['id']:r for r in items};rr=list(unique.values());result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
-            if old.get('version')=='0.3':changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1'):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
-            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:250],count=len(prior))
-            if not prior:status.pop('success_at',None);print(name,repr(exc))
+            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
+            if not prior and not status.get('success_at'):status.pop('success_at',None)
+            print(name,repr(exc))
     retired={'HyD XP Emergency','HyD XP Small works','HyD XP Capital works','HyD XP Extension'}
     for name in retired:
         if name in sources:sources[name]['state']='已合併至 HyD XP；舊紀錄保留至新來源成功';sources[name].pop('error',None)
     handled={n for n,_ in jobs}|{'Reference links'}
     result.extend(r for r in prev.values() if r['source'] not in handled and (r['source'] not in retired or sources['HyD XP'].get('error')))
     # Keep one verified reference for a watched page only if no live record is available.
-    present={r['url'] for r in result}
-    result.extend(r for r in reference_records() if r['url'] not in present)
+    present={r['id'].split(':',1)[1] for r in result if r['source'].startswith('Watch ')}
+    result.extend(r for r in reference_records() if r['id'].split(':',1)[1] not in present)
     sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
-    payload={'version':'0.3','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'version':'0.3.1','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
