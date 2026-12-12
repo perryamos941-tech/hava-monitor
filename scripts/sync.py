@@ -508,7 +508,9 @@ ACQ='地政總署 · 收地公告'
 SALE='地政總署 · 賣地招標'
 BD='屋宇署 · 已批新建樓宇圖則'
 DEC='城規會 · 季度審議結果'
+LONG='發展局 · 中長期用地容量'
 FEEDS={
+ LONG:'https://www.devb.gov.hk/filemanager/tc/content_1322/2nd%20five%20year%20%28tc%29.pdf',
  HB:'https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf',
  ACQ:f'https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_{HK_DAY.year}.html',
  SALE:'https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html',
@@ -567,10 +569,18 @@ def monitor(name):
     url=FEEDS[name];period=''
     if name==DEC:url,rows,period=decisions()
     else:
-        raw=fetch(url)
+        raw=retry_call(lambda:fetch(url),attempts=2)
         if url.endswith('.pdf'):
             if not raw.startswith(b'%PDF'):raise ValueError('未取得 PDF')
-            if name==HB:
+            if name==LONG:
+                body=subprocess.run(['pdftotext','-layout','-','-'],input=raw,capture_output=True,timeout=25,check=True).stdout.decode()
+                clean=re.sub(r'\s+','',body)
+                if not all(x in clean for x in ('元朗大旗嶺','元朗十八鄉','元朗南')):raise ValueError('用地表格格式已變，須重新核實')
+                rows=['文件文字版本 '+hashid(clean)]
+                for name0,n,yr in [["凹頭新發展區",3200,"2032-33"],["洪水橋／廈村新發展區餘下發展",4000,"2031-32"],["元朗攸洲路",1700,"2028-29"],["元朗牛潭尾",800,"2028-29"],["元朗十八鄉",4000,"2029-30"],["元朗大旗嶺",2100,"2029-30"],["天水圍天慈路",8400,"待定"],["元朗永寧村",4100,"2029-30"],["洪水橋／廈村新發展區4-6、4-22、4-28、5-16及5-17號地盤",13900,"2027-28"],["近丹桂村（部分）",3000,"2026-27"],["新田科技城第1B區",3400,"2030-31"],["新田科技城第1C區（部分）",1800,"2029-30"],["天水圍天華路（部分）",2400,"2028-29"],["元朗南第二階段2.1、2.3、2.4及2.5號地盤",13800,"2027-28"]]:
+                    if name0+str(n) not in clean:rows.append('請覆核用地容量 · '+name0)
+                print('LONG REVIEW',rows)
+            elif name==HB:
                 text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,capture_output=True,timeout=25,check=True).stdout.decode()
 
                 rows=forecast(text)
@@ -632,12 +642,14 @@ def housing_geo(label):
         if not g:continue
         a=f.get('properties') or {}
         r=record('空間數據 · '+label,'plan',str(lid)+'-'+str(get(a,oid) or hashid(f)),label+'建屋用地',a,'https://portal.csdi.gov.hk/csdi-webpage/dataset/'+HCP[label],geometry=g,status='官方空間資料 · 另列，不與預測伙數相加')
-        if r:out.append(r)
-    print('HCP',label,len(out),[x['details'] for x in out][:2])
+        if r:
+            r['title']=a.get('PROJECT_TITLE_TC') or a.get('Project_Title_TC') or a.get('Site_tc') or r['title']
+            out.append(r)
+    print('HCP',label,len(out))
     return out
 
 def guard_count(name,n,prior):
-    if name in (TPB_NAME,'EPD CNP','HyD XP') and prior>=20 and n<prior*.55:
+    if (name in (TPB_NAME,'EPD CNP','HyD XP') and prior>=20 or name.startswith('空間數據 · ') and prior>=2) and n<prior*.55:
         raise ValueError(f'項目由 {prior} 減至 {n}，保留舊資料待核對')
 
 def main():
@@ -646,7 +658,7 @@ def main():
     jobs += [('空間數據 · '+label,lambda l=label:housing_geo(l)) for label in HCP]
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
-        try:return job(),None
+        try:return retry_call(job,attempts=2),None
         except Exception as exc:return None,str(exc)[:700]
     with ThreadPoolExecutor(max_workers=5) as executor:
         futures={name:executor.submit(safe,job) for name,job in jobs}
@@ -663,7 +675,7 @@ def main():
                 items,route=items
             unique={r['id']:r for r in items};rr=list(unique.values());guard_count(name,len(rr),len(prior));result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
             if name=='WSD Suspension':
-                status['state']='已讀取 '+route
+                status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
             if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
