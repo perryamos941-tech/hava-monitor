@@ -1,6 +1,14 @@
 {
-  "version": "0.6",
-  "run_id": "49025438671",
+  "version": "0.7",
+  "history": [
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "event": "push",
+      "failed": [],
+      "count": 2803
+    }
+  ],
+  "run_id": "49026434545",
   "last_schedule_id": null,
   "feeds": {
     "房屋局 · 建屋預測": {
@@ -524,7 +532,7 @@
   },
   "trigger": "push",
   "last_schedule": null,
-  "generated_at": "2026-12-12T20:58:29.291703+00:00",
+  "generated_at": "2026-12-12T21:08:11.161704+00:00",
   "records": [
     {
       "source": "城規會 · 處理中的規劃申請",
@@ -273461,12 +273469,51 @@
       "url": "https://www.epd.gov.hk/eia/en/adver/adv.php?id=6502&type=EIA"
     },
     {
+      "source": "Watch CEDD CV/2026/01",
+      "category": "plan",
+      "id": "Watch CEDD CV/2026/01:CEDD CV/2026/01",
+      "title": "大旗嶺及十八鄉平整工程 · 十八鄉交匯處、朗河路擴闊 CV/2026/01",
+      "distance_m": null,
+      "status": "招標公告預計 2026 年 12 月展開，約 48 個月 · 未核實開工",
+      "details": {
+        "資料性質": "指定官方頁面監察；未核實工程精確邊界",
+        "頁面文字指紋": "bd9c0e6f82395427cb34"
+      },
+      "url": "https://www.info.gov.hk/gia/general/202605/22/P2026052200374.htm"
+    },
+    {
+      "source": "Watch CEDD YL/2024/04",
+      "category": "plan",
+      "id": "Watch CEDD YL/2024/04:CEDD YL/2024/04",
+      "title": "元朗南第二期合約六 · 工地平整及基建框架 YL/2024/04/F1–F4",
+      "distance_m": null,
+      "status": "2026-09-25 招標 · 按施工要求委派，未核實開工",
+      "details": {
+        "資料性質": "指定官方頁面監察；未核實工程精確邊界",
+        "頁面文字指紋": "d3fe86d9ec2be7430ca2"
+      },
+      "url": "https://www.info.gov.hk/gia/general/202609/25/P2026092500218.htm"
+    },
+    {
+      "source": "Watch HyD Long Ping",
+      "category": "plan",
+      "id": "Watch HyD Long Ping:HyD Long Ping",
+      "title": "朗屏站至教育路以南 · 元朗市高架行人通道",
+      "distance_m": null,
+      "status": "約 540 米 · 動工及啟用時間檢討中",
+      "details": {
+        "資料性質": "指定官方頁面監察；未核實工程精確邊界",
+        "頁面文字指紋": "43db5fb18aaf91dcbf3b"
+      },
+      "url": "https://www.hyd.gov.hk/tc/our_projects/walkability_projects/district_facilities/long_ping/index.html"
+    },
+    {
       "source": "Watch CEDD YL/2024/03",
       "category": "road",
       "id": "Watch CEDD YL/2024/03:CEDD YL/2024/03",
       "title": "大旗嶺路及元政路道路改善工程",
       "distance_m": null,
-      "status": "官方合約資料；實際進度以部門資料為準",
+      "status": "2026-06-18 已展開 · 預計 2029 年完成，實際進度待核實",
       "details": {
         "資料性質": "官方合約專節；未核實工程精確邊界",
         "官方合約摘要": "YL/2024/03 - Yuen Long South New Development Area Second Phase Development - Contract 5 - Road Improvement Works at Tai Kei Leng Road and Yuen Ching Road Scope: (a) site clearance and formation (including land decontamination works), together with the provision of associated engineering infrastructure; (b) re-alignment and widening of the existing Tai Kei Leng Road; (c) extension of the existing Yuen Ching Road to connect Long Ho Road; (d) construction of associated works including Pai Laus, noise barriers, junction improvement works, cycle tracks, footpaths, water supply system, sewerage system, drainage system, nullah deckings, slope works, retaining walls, landscaping works, electrical and mechanical works and other ancillary works; and (e) implementation of environmental mitigation measures for the works mentioned above. Commencement Date: 18 June 2026 Completion Date: 2029 Contract Sum: $301.78 million Contractor: Tung Lee Civil Engineering Limited",
@@ -273538,42 +273585,1133 @@
         "頁面文字指紋": "805816058941993fe73f"
       },
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-21",
+      "title": "房委會建屋用地",
+      "distance_m": 3751.6,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 21,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "WUI HEI COURT",
+        "PROJECT_TITLE_TC": "匯熙苑",
+        "PROJECT_TITLE_SC": "汇熙苑",
+        "HOUSING_TYPE_EN": "OTHER SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "其他資助出售房屋",
+        "HOUSING_TYPE_SC": "其他資助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 1000,
+        "COMPLETION_YEAR": "2026-27"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.06653062458408,
+            22.433505326872545
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-22",
+      "title": "房委會建屋用地",
+      "distance_m": 3885.5,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 22,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "KAM SHEUNG ROAD SITE 1 PHASE 2",
+        "PROJECT_TITLE_TC": "錦上路1號地盤第二期",
+        "PROJECT_TITLE_SC": "锦上路1号地盘第二期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING",
+        "HOUSING_TYPE_TC": "公共租住房屋",
+        "HOUSING_TYPE_SC": "公共租住房屋",
+        "ESTIMATED_FLAT_NUMBER": 2800,
+        "COMPLETION_YEAR": "2026-27"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.06747632885383,
+            22.431268016995205
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-23",
+      "title": "房委會建屋用地",
+      "distance_m": 3487.9,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 23,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "KAM SHEUNG ROAD SITE 6 PHASE 1",
+        "PROJECT_TITLE_TC": "錦上路6號地盤第一期",
+        "PROJECT_TITLE_SC": "锦上路6号地盘第一期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 700,
+        "COMPLETION_YEAR": "2026-27"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.06372649726484,
+            22.432193832111185
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-34",
+      "title": "房委會建屋用地",
+      "distance_m": 3934.8,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 34,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "KAM SHEUNG ROAD SITE 4a PHASE 1",
+        "PROJECT_TITLE_TC": "錦上路4a號地盤第一期",
+        "PROJECT_TITLE_SC": "锦上路4a号地盘第一期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING",
+        "HOUSING_TYPE_TC": "公共租住房屋",
+        "HOUSING_TYPE_SC": "公共租住房屋",
+        "ESTIMATED_FLAT_NUMBER": 1400,
+        "COMPLETION_YEAR": "2027-28"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.06838523487409,
+            22.434002827283717
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-35",
+      "title": "房委會建屋用地",
+      "distance_m": 3545.1,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 35,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "KAM SHEUNG ROAD SITE 6 PHASE 2",
+        "PROJECT_TITLE_TC": "錦上路6號地盤第二期",
+        "PROJECT_TITLE_SC": "锦上路6号地盘第二期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 900,
+        "COMPLETION_YEAR": "2027-28"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.06410080293249,
+            22.431258457244432
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-41",
+      "title": "房委會建屋用地",
+      "distance_m": 1821.2,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 41,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "LONG FUNG COURT",
+        "PROJECT_TITLE_TC": "朗風苑",
+        "PROJECT_TITLE_SC": "朗风苑",
+        "HOUSING_TYPE_EN": "OTHER SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "其他資助出售房屋",
+        "HOUSING_TYPE_SC": "其他资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 1900,
+        "COMPLETION_YEAR": "2027-28"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.01879882871329,
+            22.45007042024488
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-53",
+      "title": "房委會建屋用地",
+      "distance_m": 1709.6,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 53,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "WANG CHAU SITE A",
+        "PROJECT_TITLE_TC": "橫洲 A 號地盤",
+        "PROJECT_TITLE_SC": "横洲 A 号地盘",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 2300,
+        "COMPLETION_YEAR": "2028-29"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.02198117573035,
+            22.450923716704903
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-54",
+      "title": "房委會建屋用地",
+      "distance_m": 3842.5,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 54,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "KAM SHEUNG ROAD SITE 4a PHASE 2",
+        "PROJECT_TITLE_TC": "錦上路4a號地盤第二期",
+        "PROJECT_TITLE_SC": "锦上路4a号地盘第二期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 1700,
+        "COMPLETION_YEAR": "2028-29"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.06757298746936,
+            22.434919357626104
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-63",
+      "title": "房委會建屋用地",
+      "distance_m": 752.3,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 63,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "SHAP PAT HEUNG ROAD",
+        "PROJECT_TITLE_TC": "十八鄉路",
+        "PROJECT_TITLE_SC": "十八乡路",
+        "HOUSING_TYPE_EN": "OTHER SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "其他資助出售房屋",
+        "HOUSING_TYPE_SC": "其他资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 900,
+        "COMPLETION_YEAR": "2028-29"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.02298034772018,
+            22.437582396249358
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-75",
+      "title": "房委會建屋用地",
+      "distance_m": 4728.3,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 75,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "TIN WAH ROAD PHASE 1",
+        "PROJECT_TITLE_TC": "天華路第一期",
+        "PROJECT_TITLE_SC": "天华路第一期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 1400,
+        "COMPLETION_YEAR": "2029-30"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            113.99286737791795,
+            22.462335221626176
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-76",
+      "title": "房委會建屋用地",
+      "distance_m": 1077.7,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 76,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "YUEN LONG SOUTH SITE 2.2",
+        "PROJECT_TITLE_TC": "元朗南2.2號地盤",
+        "PROJECT_TITLE_SC": "元朗南2.2号地盘",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 5000,
+        "COMPLETION_YEAR": "2029-30"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.02150177761798,
+            22.43233797120303
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-90",
+      "title": "房委會建屋用地",
+      "distance_m": 3985.0,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 90,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "KAM SHEUNG ROAD SITE 4a PHASE 3",
+        "PROJECT_TITLE_TC": "錦上路4a號地盤第三期",
+        "PROJECT_TITLE_SC": "锦上路4a号地盘第三期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 700,
+        "COMPLETION_YEAR": "2030-31"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.06867015704991,
+            22.432462772061594
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-95",
+      "title": "房委會建屋用地",
+      "distance_m": 3378.3,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 95,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "NEAR TAN KWAI TSUEN PHASE 1",
+        "PROJECT_TITLE_TC": "近丹桂村第一期",
+        "PROJECT_TITLE_SC": "近丹桂村第一期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 2000,
+        "COMPLETION_YEAR": "2030-31"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.00151526559745,
+            22.42294360474115
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-96",
+      "title": "房委會建屋用地",
+      "distance_m": 3453.0,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 96,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "NEAR TAN KWAI TSUEN PHASE 2",
+        "PROJECT_TITLE_TC": "近丹桂村第二期",
+        "PROJECT_TITLE_SC": "近丹桂村第二期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 2400,
+        "COMPLETION_YEAR": "2030-31"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.00041592750738,
+            22.423421648429485
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-98",
+      "title": "房委會建屋用地",
+      "distance_m": 1583.7,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 98,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "LONG BIN PHASE 2",
+        "PROJECT_TITLE_TC": "朗邊第二期",
+        "PROJECT_TITLE_SC": "朗边第二期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 5300,
+        "COMPLETION_YEAR": "2030-31"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.01513984460877,
+            22.44015829028573
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-110",
+      "title": "房委會建屋用地",
+      "distance_m": 1665.6,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 110,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "LONG BIN PHASE 3",
+        "PROJECT_TITLE_TC": "朗邊第三期",
+        "PROJECT_TITLE_SC": "朗边第三期",
+        "HOUSING_TYPE_EN": "PUBLIC RENTAL HOUSING/GREEN FORM SUBSIDISED HOME OWNERSHIP SCHEME",
+        "HOUSING_TYPE_TC": "公共租住房屋/綠表置居計劃",
+        "HOUSING_TYPE_SC": "公共租住房屋/绿表置居计划",
+        "ESTIMATED_FLAT_NUMBER": 2900,
+        "COMPLETION_YEAR": "2031-32"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            114.0146558918782,
+            22.441522058584876
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-116",
+      "title": "房委會建屋用地",
+      "distance_m": 4451.6,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 116,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "HUNG SHUI KIU/HA TSUEN NDA SITE 4-3",
+        "PROJECT_TITLE_TC": "洪水橋/厦村新發展區4-3號地盤",
+        "PROJECT_TITLE_SC": "洪水桥/厦村新发展区4-3号地盘",
+        "HOUSING_TYPE_EN": "OTHER SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "其他資助出售房屋",
+        "HOUSING_TYPE_SC": "其他资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 1700,
+        "COMPLETION_YEAR": "2031-32"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            113.98699242713492,
+            22.43695603714039
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-117",
+      "title": "房委會建屋用地",
+      "distance_m": 4551.6,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 117,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "HUNG SHUI KIU/HA TSUEN NDA SITE 4-4",
+        "PROJECT_TITLE_TC": "洪水橋/厦村新發展區4-4號地盤",
+        "PROJECT_TITLE_SC": "洪水桥/厦村新发展区4-4号地盘",
+        "HOUSING_TYPE_EN": "OTHER SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "其他資助出售房屋",
+        "HOUSING_TYPE_SC": "其他资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 2400,
+        "COMPLETION_YEAR": "2031-32"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            113.98606389252815,
+            22.435667831377685
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-118",
+      "title": "房委會建屋用地",
+      "distance_m": 4618.5,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 118,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "HUNG SHUI KIU/HA TSUEN NDA SITE 4-5",
+        "PROJECT_TITLE_TC": "洪水橋/厦村新發展區4-5號地盤",
+        "PROJECT_TITLE_SC": "洪水桥/厦村新发展区4-5号地盘",
+        "HOUSING_TYPE_EN": "OTHER SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "其他資助出售房屋",
+        "HOUSING_TYPE_SC": "其他资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 3200,
+        "COMPLETION_YEAR": "2031-32"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            113.98550827890203,
+            22.43427570316911
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房委會",
+      "category": "plan",
+      "id": "空間數據 · 房委會:0-119",
+      "title": "房委會建屋用地",
+      "distance_m": 3998.9,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 119,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "PROJECT_TITLE_EN": "HUNG SHUI KIU/HA TSUEN NDA SITE 4-24",
+        "PROJECT_TITLE_TC": "洪水橋/厦村新發展區4-24號地盤",
+        "PROJECT_TITLE_SC": "洪水桥/厦村新发展区4-24号地盘",
+        "HOUSING_TYPE_EN": "OTHER SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "其他資助出售房屋",
+        "HOUSING_TYPE_SC": "其他资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 2700,
+        "COMPLETION_YEAR": "2031-32"
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            113.99194400235866,
+            22.43157328486881
+          ]
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房協",
+      "category": "plan",
+      "id": "空間數據 · 房協:0-11",
+      "title": "房協建屋用地",
+      "distance_m": 3488.9,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 11,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "Project_Title_EN": "HUNG SHUI KIU/HA TSUEN NEW DEVELOPMENT DEDICATED REHOUSING ESTATE PHASE II",
+        "Project_Title_TC": "洪水橋/厦村新發展區專用安置屋邨第二期",
+        "Project_Title_SC": "洪水桥/厦村新发展区专用安置屋邨第二期",
+        "HOUSING_TYPE_EN": "SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "資助出售房屋",
+        "HOUSING_TYPE_SC": "资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 1000,
+        "COMPLETION_YEAR": "2028-29",
+        "REMARK_EN": null,
+        "REMARK_TC": null,
+        "REMARK_SC": null
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672734160466_43745",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.99637310356205,
+          22.43655231758264
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 房協",
+      "category": "plan",
+      "id": "空間數據 · 房協:0-24",
+      "title": "房協建屋用地",
+      "distance_m": 849.5,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "OBJECTID": 24,
+        "DISTRICT_COUNCIL_DISTRICTS_EN": "YUEN LONG",
+        "DISTRICT_COUNCIL_DISTRICTS_TC": "元朗區",
+        "DISTRICT_COUNCIL_DISTRICTS_SC": "元朗区",
+        "Project_Title_EN": "YUEN LUNG STREET",
+        "Project_Title_TC": "元龍街",
+        "Project_Title_SC": "元龙街",
+        "HOUSING_TYPE_EN": "SUBSIDISED SALE FLATS",
+        "HOUSING_TYPE_TC": "資助出售房屋",
+        "HOUSING_TYPE_SC": "资助出售房屋",
+        "ESTIMATED_FLAT_NUMBER": 700,
+        "COMPLETION_YEAR": "2029-30",
+        "REMARK_EN": null,
+        "REMARK_TC": null,
+        "REMARK_SC": null
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672734160466_43745",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.0357555888045,
+          22.443348697534418
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-3",
+      "title": "發展局建屋用地",
+      "distance_m": 2010.2,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "819705.455",
+        "Coordinate_Northing": "834505.346",
+        "Site_en": "Wing Ning Tsuen, Yuen Long",
+        "Site_sc": "元朗永宁村",
+        "Site_tc": "元朗永寧村",
+        "Stage_en": "Technical studies and planning stage",
+        "Stage_sc": "处于技术研究及规划阶段",
+        "Stage_tc": "處於技術研究及規劃階段",
+        "Status_en": "Rezoning stage",
+        "Status_sc": "改划阶段",
+        "Status_tc": "改劃階段",
+        "Estimated_Flat_Number_About": "4100",
+        "Land_Area_in_ha": "3.1",
+        "Estimated_Land_Availability_Year_en": "2029-30",
+        "Estimated_Land_Availability_Year_sc": "2029-30",
+        "Estimated_Land_Availability_Year_tc": "2029-30",
+        "OBJECTID": 3
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.01596900000004,
+          22.449913000000038
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-8",
+      "title": "發展局建屋用地",
+      "distance_m": 2134.2,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "822551.901",
+        "Coordinate_Northing": "834770.687",
+        "Site_en": "Ho Chau Road, Yuen Long",
+        "Site_sc": "元朗蚝洲路",
+        "Site_tc": "元朗蠔洲路",
+        "Stage_en": "Technical studies and planning stage",
+        "Stage_sc": "处于技术研究及规划阶段",
+        "Stage_tc": "處於技術研究及規劃階段",
+        "Status_en": "Land resumption/detailed design stage",
+        "Status_sc": "收地╱详细设计阶段",
+        "Status_tc": "收地╱詳細設計階段",
+        "Estimated_Flat_Number_About": "1700",
+        "Land_Area_in_ha": "2.1",
+        "Estimated_Land_Availability_Year_en": "2028-29",
+        "Estimated_Land_Availability_Year_sc": "2028-29",
+        "Estimated_Land_Availability_Year_tc": "2028-29",
+        "OBJECTID": 8
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.04362000000003,
+          22.452335000000062
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-15",
+      "title": "發展局建屋用地",
+      "distance_m": 752.3,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "820425.761",
+        "Coordinate_Northing": "833139.092",
+        "Site_en": "Shap Pat Heung, Yuen Long",
+        "Site_sc": "元朗十八乡",
+        "Site_tc": "元朗十八鄉",
+        "Stage_en": "Technical studies and planning stage",
+        "Stage_sc": "处于技术研究及规划阶段",
+        "Stage_tc": "處於技術研究及規劃階段",
+        "Status_en": "Land resumption/detailed design stage",
+        "Status_sc": "收地╱详细设计阶段",
+        "Status_tc": "收地╱詳細設計階段",
+        "Estimated_Flat_Number_About": "4000",
+        "Land_Area_in_ha": "4",
+        "Estimated_Land_Availability_Year_en": "2029-30",
+        "Estimated_Land_Availability_Year_sc": "2029-30",
+        "Estimated_Land_Availability_Year_tc": "2029-30",
+        "OBJECTID": 15
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.02298000000008,
+          22.437582000000077
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-17",
+      "title": "發展局建屋用地",
+      "distance_m": 368.8,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "821492.516",
+        "Coordinate_Northing": "832946.737",
+        "Site_en": "Tai Kei Leng, Yuen Long",
+        "Site_sc": "元朗大旗岭",
+        "Site_tc": "元朗大旗嶺",
+        "Stage_en": "Technical studies and planning stage",
+        "Stage_sc": "处于技术研究及规划阶段",
+        "Stage_tc": "處於技術研究及規劃階段",
+        "Status_en": "Land resumption/detailed design stage",
+        "Status_sc": "收地╱详细设计阶段",
+        "Status_tc": "收地╱詳細設計階段",
+        "Estimated_Flat_Number_About": "2100",
+        "Land_Area_in_ha": "2.1",
+        "Estimated_Land_Availability_Year_en": "2029-30",
+        "Estimated_Land_Availability_Year_sc": "2029-30",
+        "Estimated_Land_Availability_Year_tc": "2029-30",
+        "OBJECTID": 17
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.03334500000005,
+          22.43585500000006
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-19",
+      "title": "發展局建屋用地",
+      "distance_m": 2901.3,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "819178.804",
+        "Coordinate_Northing": "835237.22",
+        "Site_en": "Tin Tsz Road, Tin Shui Wai",
+        "Site_sc": "天水围天慈路",
+        "Site_tc": "天水圍天慈路",
+        "Stage_en": "Technical studies and planning stage",
+        "Stage_sc": "处于技术研究及规划阶段",
+        "Stage_tc": "處於技術研究及規劃階段",
+        "Status_en": "Land resumption/detailed design stage",
+        "Status_sc": "收地╱详细设计阶段",
+        "Status_tc": "收地╱詳細設計階段",
+        "Estimated_Flat_Number_About": "8400",
+        "Land_Area_in_ha": "9",
+        "Estimated_Land_Availability_Year_en": "2031-32",
+        "Estimated_Land_Availability_Year_sc": "2031-32",
+        "Estimated_Land_Availability_Year_tc": "2031-32",
+        "OBJECTID": 19
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.01084500000002,
+          22.456517000000076
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-37",
+      "title": "發展局建屋用地",
+      "distance_m": 4569.2,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "816621.31",
+        "Coordinate_Northing": "832732.582",
+        "Site_en": "Hung Shui Kiu/Ha Tsuen (HSK/HT) NDA Sites 4-3, 4-4, 4-5, 4-6, 4-22, 4-24, 4-28, 5-16 and 5-17",
+        "Site_sc": "洪水桥╱厦村新发展区  4-3、4-4、4-5、4-6、4-22、4-24、4-28、5-16 及 5-17 号地盘",
+        "Site_tc": "洪水橋╱厦村新發展區  4-3、4-4、4-5、4-6、4-22、4-24、4-28、5-16 及 5-17 號地盤",
+        "Stage_en": "Site formation/other site preparation works soon to commence/in progress",
+        "Stage_sc": "工地平整╱其他地盘整理工程即将展开╱进行中",
+        "Stage_tc": "工地平整╱其他地盤整理工程即將展開╱進行中",
+        "Status_en": "Funding approved and site formation/other works soon to commence/in progress",
+        "Status_sc": "拨款已获批准及工地平整╱其他工程即将展开╱进行中",
+        "Status_tc": "撥款已獲批准及工地平整╱其他工程即將展開╱進行中",
+        "Estimated_Flat_Number_About": "24500",
+        "Land_Area_in_ha": "18.7",
+        "Estimated_Land_Availability_Year_en": "2027-28",
+        "Estimated_Land_Availability_Year_sc": "2027-28",
+        "Estimated_Land_Availability_Year_tc": "2027-28",
+        "OBJECTID": 37
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.98602800000003,
+          22.433872000000065
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-38",
+      "title": "發展局建屋用地",
+      "distance_m": 3520.5,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "817653.938",
+        "Coordinate_Northing": "833066.762",
+        "Site_en": "HSK/HT New Development Dedicated Rehousing Estate (Part)",
+        "Site_sc": "洪水桥╱厦村新发展区专用安置屋邨 (部分)",
+        "Site_tc": "洪水橋╱厦村新發展區專用安置屋邨 (部分)",
+        "Stage_en": "Site formation/other site preparation works soon to commence/in progress",
+        "Stage_sc": "工地平整╱其他地盘整理工程即将展开╱进行中",
+        "Stage_tc": "工地平整╱其他地盤整理工程即將展開╱進行中",
+        "Status_en": "Funding approved and site formation/other works soon to commence/in progress",
+        "Status_sc": "拨款已获批准及工地平整╱其他工程即将展开╱进行中",
+        "Status_tc": "撥款已獲批准及工地平整╱其他工程即將展開╱進行中",
+        "Estimated_Flat_Number_About": "1000",
+        "Land_Area_in_ha": "0.7",
+        "Estimated_Land_Availability_Year_en": "2026-27",
+        "Estimated_Land_Availability_Year_sc": "2026-27",
+        "Estimated_Land_Availability_Year_tc": "2026-27",
+        "OBJECTID": 38
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.99605500000007,
+          22.436901000000034
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-41",
+      "title": "發展局建屋用地",
+      "distance_m": 1598.2,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "819631",
+        "Coordinate_Northing": "833546",
+        "Site_en": "Long Bin (Part)",
+        "Site_sc": "朗边 (部分)",
+        "Site_tc": "朗邊 (部分)",
+        "Stage_en": "Site formation/other site preparation works soon to commence/in progress",
+        "Stage_sc": "工地平整╱其他地盘整理工程即将展开╱进行中",
+        "Stage_tc": "工地平整╱其他地盤整理工程即將展開╱進行中",
+        "Status_en": "Funding approved and site formation/other works soon to commence/in progress",
+        "Status_sc": "拨款已获批准及工地平整╱其他工程即将展开╱进行中",
+        "Status_tc": "撥款已獲批准及工地平整╱其他工程即將展開╱進行中",
+        "Estimated_Flat_Number_About": "2900",
+        "Land_Area_in_ha": "2.1",
+        "Estimated_Land_Availability_Year_en": "2025-26",
+        "Estimated_Land_Availability_Year_sc": "2025-26",
+        "Estimated_Land_Availability_Year_tc": "2025-26",
+        "OBJECTID": 41
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.01525600000002,
+          22.441249000000028
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-42",
+      "title": "發展局建屋用地",
+      "distance_m": 3465.7,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "818083",
+        "Coordinate_Northing": "831581",
+        "Site_en": "Near Tan Kwai Tsuen (Part)",
+        "Site_sc": "近丹桂村 (部分)",
+        "Site_tc": "近丹桂村 (部分)",
+        "Stage_en": "Site formation/other site preparation works soon to commence/in progress",
+        "Stage_sc": "工地平整╱其他地盘整理工程即将展开╱进行中",
+        "Stage_tc": "工地平整╱其他地盤整理工程即將展開╱進行中",
+        "Status_en": "Funding approved and site formation/other works soon to commence/in progress",
+        "Status_sc": "拨款已获批准及工地平整╱其他工程即将展开╱进行中",
+        "Status_tc": "撥款已獲批准及工地平整╱其他工程即將展開╱進行中",
+        "Estimated_Flat_Number_About": "3000",
+        "Land_Area_in_ha": "2.1",
+        "Estimated_Land_Availability_Year_en": "2026-27",
+        "Estimated_Land_Availability_Year_sc": "2026-27",
+        "Estimated_Land_Availability_Year_tc": "2026-27",
+        "OBJECTID": 42
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.00024000000008,
+          22.423489000000075
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-46",
+      "title": "發展局建屋用地",
+      "distance_m": 4806.0,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "817258.17",
+        "Coordinate_Northing": "835917.813",
+        "Site_en": "Tin Wah Road, Tin Shui Wai (Part)",
+        "Site_sc": "天水围天华路 (部分)",
+        "Site_tc": "天水圍天華路 (部分)",
+        "Stage_en": "Site formation/other site preparation works soon to commence/in progress",
+        "Stage_sc": "工地平整╱其他地盘整理工程即将展开╱进行中",
+        "Stage_tc": "工地平整╱其他地盤整理工程即將展開╱進行中",
+        "Status_en": "Funding approved and site formation/other works soon to commence/in progress",
+        "Status_sc": "拨款已获批准及工地平整╱其他工程即将展开╱进行中",
+        "Status_tc": "撥款已獲批准及工地平整╱其他工程即將展開╱進行中",
+        "Estimated_Flat_Number_About": "2400",
+        "Land_Area_in_ha": "1.9",
+        "Estimated_Land_Availability_Year_en": "2028-29",
+        "Estimated_Land_Availability_Year_sc": "2028-29",
+        "Estimated_Land_Availability_Year_tc": "2028-29",
+        "OBJECTID": 46
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.99217700000008,
+          22.46264300000007
+        ]
+      }
+    },
+    {
+      "source": "空間數據 · 發展局",
+      "category": "plan",
+      "id": "空間數據 · 發展局:0-50",
+      "title": "發展局建屋用地",
+      "distance_m": 1347.4,
+      "status": "官方空間資料 · 另列，不與預測伙數相加",
+      "details": {
+        "Coordinate_Easting": "820116",
+        "Coordinate_Northing": "832315",
+        "Site_en": "Yuen Long South Stage 2 Sites 2.1a, 2.1b, 2.3, 2.4 and 2.5",
+        "Site_sc": "元朗南第二阶段  2.1a、2.1b、2.3、2.4 及 2.5 号地盘",
+        "Site_tc": "元朗南第二階段  2.1a、2.1b、2.3、2.4 及 2.5 號地盤",
+        "Stage_en": "Site formation/other site preparation works soon to commence/in progress",
+        "Stage_sc": "工地平整╱其他地盘整理工程即将展开╱进行中",
+        "Stage_tc": "工地平整╱其他地盤整理工程即將展開╱進行中",
+        "Status_en": "Funding approved and site formation/other works soon to commence/in progress",
+        "Status_sc": "拨款已获批准及工地平整╱其他工程即将展开╱进行中",
+        "Status_tc": "撥款已獲批准及工地平整╱其他工程即將展開╱進行中",
+        "Estimated_Flat_Number_About": "11500",
+        "Land_Area_in_ha": "9.6",
+        "Estimated_Land_Availability_Year_en": "2027-28",
+        "Estimated_Land_Availability_Year_sc": "2027-28",
+        "Estimated_Land_Availability_Year_tc": "2027-28",
+        "OBJECTID": 50
+      },
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.01998000000003,
+          22.430138000000056
+        ]
+      }
     }
   ],
   "sources": {
     "EPD CNP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 213
     },
     "HyD XP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 2333
     },
     "TD Roadworks": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 0
     },
     "WSD Suspension": {
       "state": "已讀取 WSD curl",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 28,
-      "success_at": "2026-12-12T20:58:29.291703+00:00"
+      "success_at": "2026-12-12T21:08:11.161704+00:00"
     },
     "EPD EIA": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 4
     },
     "HyD XP Emergency": {
@@ -273593,56 +274731,56 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-      "success_at": "2026-12-12T20:58:29.291703+00:00"
+      "success_at": "2026-12-12T21:08:11.161704+00:00"
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm"
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm"
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246"
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
     },
@@ -273651,77 +274789,335 @@
       "url": "https://www.cedd.gov.hk/"
     },
     "城規會 · 處理中的規劃申請": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.tpb.gov.hk/tc/plan_application/application_comment.html",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 181
     },
     "房屋局 · 建屋預測": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 24,
       "state": "自動擷取 "
     },
     "地政總署 · 收地公告": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2026.html",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 11,
       "state": "自動擷取 "
     },
     "地政總署 · 賣地招標": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 0,
       "state": "自動擷取 "
     },
     "屋宇署 · 已批新建樓宇圖則": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://portal.csdi.gov.hk/server/services/common/bd_rcd_1629267205235_1286/MapServer/WFSServer?service=wfs&request=GetFeature&typename=BDMD53&outputFormat=CSV",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 229,
       "state": "自動擷取 "
     },
     "城規會 · 季度審議結果": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.ozp.tpb.gov.hk/api/APPStatistic?year=2026&quarter=3&type=xml",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 197,
       "state": "自動擷取 2026 Q3"
     },
     "十八鄉及大旗嶺 · 收地公報": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.info.gov.hk/gia/general/202607/16/P2026071600267.htm",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "私樓 · 元朗改劃公告": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000195.htm",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "恆香旁 · Y/YL/19 原方案": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "筱廬 · A/YL/302 原方案": {
-      "checked_at": "2026-12-12T20:58:29.291703+00:00",
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/A_YL_302/A_YL_302_MainPaper.pdf",
-      "success_at": "2026-12-12T20:58:29.291703+00:00",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
       "count": 1,
       "state": "指定文件變更監察"
+    },
+    "Watch CEDD CV/2026/01": {
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "url": "https://www.info.gov.hk/gia/general/202605/22/P2026052200374.htm",
+      "state": "已同步（來源格式仍須驗收）",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "count": 1
+    },
+    "Watch CEDD YL/2024/04": {
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "url": "https://www.info.gov.hk/gia/general/202609/25/P2026092500218.htm",
+      "state": "已同步（來源格式仍須驗收）",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "count": 1
+    },
+    "Watch HyD Long Ping": {
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "url": "https://www.hyd.gov.hk/tc/our_projects/walkability_projects/district_facilities/long_ping/index.html",
+      "state": "已同步（來源格式仍須驗收）",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "count": 1
+    },
+    "空間數據 · 房委會": {
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
+      "state": "已同步（來源格式仍須驗收）",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "count": 20
+    },
+    "空間數據 · 房協": {
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672734160466_43745",
+      "state": "已同步（來源格式仍須驗收）",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "count": 2
+    },
+    "空間數據 · 發展局": {
+      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
+      "state": "已同步（來源格式仍須驗收）",
+      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "count": 11
     }
   },
   "changes": [
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-15"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-17"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-19"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-3"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-37"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-38"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-41"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-42"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-46"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-50"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "發展局建屋用地",
+      "project_id": "空間數據 · 發展局:0-8"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房協建屋用地",
+      "project_id": "空間數據 · 房協:0-11"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房協建屋用地",
+      "project_id": "空間數據 · 房協:0-24"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-110"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-116"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-117"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-118"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-119"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-21"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-22"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-23"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-34"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-35"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-41"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-53"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-54"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-63"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-75"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-76"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-90"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-95"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-96"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "房委會建屋用地",
+      "project_id": "空間數據 · 房委會:0-98"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "朗屏站至教育路以南 · 元朗市高架行人通道",
+      "project_id": "Watch HyD Long Ping:HyD Long Ping"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "元朗南第二期合約六 · 工地平整及基建框架 YL/2024/04/F1–F4",
+      "project_id": "Watch CEDD YL/2024/04:CEDD YL/2024/04"
+    },
+    {
+      "at": "2026-12-12T21:08:11.161704+00:00",
+      "action": "新增",
+      "title": "大旗嶺及十八鄉平整工程 · 十八鄉交匯處、朗河路擴闊 CV/2026/01",
+      "project_id": "Watch CEDD CV/2026/01:CEDD CV/2026/01"
+    },
     {
       "at": "2026-12-12T20:58:29.291703+00:00",
       "action": "官方資料變更",
