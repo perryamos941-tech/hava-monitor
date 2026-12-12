@@ -1,6 +1,6 @@
 {
   "version": "0.3.1",
-  "generated_at": "2026-12-12T10:32:33.159453+00:00",
+  "generated_at": "2026-12-12T10:35:02.455092+00:00",
   "records": [
     {
       "source": "EPD CNP",
@@ -269043,36 +269043,36 @@
     "EPD CNP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 213
     },
     "HyD XP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 2333
     },
     "TD Roadworks": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 0
     },
     "WSD Suspension": {
       "state": "同步失敗；未有可用資料",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 0,
-      "error": "WSD: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)> | DATA.GOV.HK: HTTP 422 {\"code\": \"422\", \"message\": \"Not a valid resource\"} | curl HTTPS: 'utf-8' codec can't decode byte 0xad in position 271: invalid start byte | archive: HTTP Error 400: Bad Request | district: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>"
+      "error": "WSD curl: curl: curl: (28) Connection timed out after 8000 milliseconds\n | WSD: <urlopen error timed out> | district: curl: curl: (28) Connection timed out after 8002 milliseconds\n"
     },
     "EPD EIA": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 4
     },
     "TPB": {
@@ -269100,56 +269100,56 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 1
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-      "success_at": "2026-12-12T10:32:33.159453+00:00"
+      "success_at": "2026-12-12T10:35:02.455092+00:00"
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm"
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm"
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246"
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T10:32:33.159453+00:00",
+      "checked_at": "2026-12-12T10:35:02.455092+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T10:32:33.159453+00:00",
+      "success_at": "2026-12-12T10:35:02.455092+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
     },
