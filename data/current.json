@@ -1,10 +1,35 @@
 {
-  "version": "0.5",
+  "version": "0.6",
+  "run_id": "48972539651",
+  "last_schedule_id": null,
   "feeds": {
     "房屋局 · 建屋預測": {
       "url": "https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
       "rows": [
-        "2028/29 年度預計建成 · 十八鄉路 · 其他資助出售房屋 · 約 900 伙"
+        "2028/29 年度預計建成 · 十八鄉路 · 其他資助出售房屋 · 約 900 伙",
+        "2026/27 年度預計建成 · 匯熙苑 · 其他資助出售房屋 · 約 1000 伙",
+        "2026/27 年度預計建成 · 錦上路1號地盤第二期 · 公屋 · 約 2800 伙",
+        "2026/27 年度預計建成 · 錦上路6號地盤第一期+ · 公屋/「綠置居」 · 約 700 伙",
+        "2027/28 年度預計建成 · 朗風苑 · 其他資助出售房屋 · 約 1900 伙",
+        "2027/28 年度預計建成 · 錦上路4a號地盤第一期 · 公屋 · 約 1400 伙",
+        "2027/28 年度預計建成 · 錦上路6號地盤第二期+ · 公屋/「綠置居」 · 約 900 伙",
+        "2028/29 年度預計建成 · 橫洲A號地盤 · 公屋/「綠置居」 · 約 2300 伙",
+        "2028/29 年度預計建成 · 洪水橋/厦村新發展區專用安置屋邨 · 資助出售房屋 · 約 1000 伙",
+        "2028/29 年度預計建成 · 錦上路4a號地盤第二期 · 公屋/「綠置居」 · 約 1700 伙",
+        "2029/30 年度預計建成 · 元朗南2.2號地盤 · 公屋/「綠置居」 · 約 5000 伙",
+        "2029/30 年度預計建成 · 元龍街 · 資助出售房屋 · 約 700 伙",
+        "2029/30 年度預計建成 · 天華路第一期 · 公屋/「綠置居」 · 約 1400 伙",
+        "2030/31 年度預計建成 · 朗邊第二期 · 公屋/「綠置居」 · 約 5300 伙",
+        "2030/31 年度預計建成 · 近丹桂村第一期 · 公屋/「綠置居」 · 約 2000 伙",
+        "2030/31 年度預計建成 · 近丹桂村第二期 · 公屋/「綠置居」 · 約 2400 伙",
+        "2030/31 年度預計建成 · 錦上路4a號地盤第三期 · 公屋/「綠置居」 · 約 700 伙",
+        "2031/32 年度預計建成 · 新田科技城第1C區第一期 · 公屋 · 約 300 伙",
+        "2031/32 年度預計建成 · 新田科技城第1C區第一期 · 資助出售房屋 · 約 800 伙",
+        "2031/32 年度預計建成 · 朗邊第三期 · 公屋/「綠置居」 · 約 2900 伙",
+        "2031/32 年度預計建成 · 洪水橋/厦村新發展區4-24號地盤 · 其他資助出售房屋 · 約 2700 伙",
+        "2031/32 年度預計建成 · 洪水橋/厦村新發展區4-3號地盤 · 其他資助出售房屋 · 約 1700 伙",
+        "2031/32 年度預計建成 · 洪水橋/厦村新發展區4-4號地盤 · 其他資助出售房屋 · 約 2400 伙",
+        "2031/32 年度預計建成 · 洪水橋/厦村新發展區4-5號地盤 · 其他資助出售房屋 · 約 3200 伙"
       ],
       "period": ""
     },
@@ -499,7 +524,7 @@
   },
   "trigger": "push",
   "last_schedule": null,
-  "generated_at": "2026-12-12T11:44:10.537417+00:00",
+  "generated_at": "2026-12-12T12:10:34.770924+00:00",
   "records": [
     {
       "source": "城規會 · 處理中的規劃申請",
@@ -9060,7 +9085,7 @@
       "source": "WSD Suspension",
       "category": "wsd",
       "id": "WSD Suspension:2026121117064",
-      "title": "景峰徑、青菱徑、青翠徑、新華里、新秀街、景秀里、景新徑、屯富路；新墟村、皇家圍、良田村、井頭中村、富泰邨、五柳路、青柏徑",
+      "title": "景峰徑、青菱徑、青翠徑、新華里、新秀街、景秀里、景新徑、屯富路、新墟村、皇家圍、良田村、井頭中村、富泰邨、五柳路、青柏徑、青山公路 - 嶺南段、青山公路 - 新墟段",
       "distance_m": null,
       "status": "官方暫停供水通告；須核對受影響地址及日期",
       "details": {
@@ -9072,8 +9097,8 @@
         "NATURE_DESCRIPTION": "Emergency",
         "NATURE_DESCRIPTION_ZHT": "緊急停水",
         "SUSPENSION_DATE_TIME": "11-12-2026 19:00",
-        "LONG_ADDRESS": "KING FUNG PATH, TSING LING PATH, TSING CHUI PATH, SAN WAH LANE, SAN SAU STREET, KING SAU LANE, KING SAN PATH, TUEN FU ROAD ; SAN HUI VILLAGE, WONG KA WAI, LEUNG TIN TSUEN, TSENG TAU CHUNG TSUEN, FU TAI ESTATE, NG LAU ROAD,  TSING PAK PATH",
-        "LONG_ADDRESS_ZHT": "景峰徑、青菱徑、青翠徑、新華里、新秀街、景秀里、景新徑、屯富路；新墟村、皇家圍、良田村、井頭中村、富泰邨、五柳路、青柏徑",
+        "LONG_ADDRESS": "KING FUNG PATH, TSING LING PATH, TSING CHUI PATH, SAN WAH LANE, SAN SAU STREET, KING SAU LANE, KING SAN PATH, TUEN FU ROAD, SAN HUI VILLAGE, WONG KA WAI, LEUNG TIN TSUEN, TSENG TAU CHUNG TSUEN, FU TAI ESTATE, NG LAU ROAD,  TSING PAK PATH, CASTLE PEAK ROAD - LINGNAN, CASTLE PEAK ROAD - SAN HUI",
+        "LONG_ADDRESS_ZHT": "景峰徑、青菱徑、青翠徑、新華里、新秀街、景秀里、景新徑、屯富路、新墟村、皇家圍、良田村、井頭中村、富泰邨、五柳路、青柏徑、青山公路 - 嶺南段、青山公路 - 新墟段",
         "CAUSE": "Emergency repairing of water main/installation",
         "CAUSE_ZHT": "緊急維修水管工程",
         "STATUS": "Supply being suspended",
@@ -9104,6 +9129,31 @@
         "CAUSE_ZHT": "緊急維修水管工程",
         "STATUS": "Supply resumed",
         "STATUS_ZHT": "供水已恢復"
+      },
+      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
+    },
+    {
+      "source": "WSD Suspension",
+      "category": "wsd",
+      "id": "WSD Suspension:2026121217086",
+      "title": "兆康苑第三期、第四期",
+      "distance_m": null,
+      "status": "官方暫停供水通告；須核對受影響地址及日期",
+      "details": {
+        "SUSPENSION_ID": "2026121217086",
+        "WATER_TYPE_DESCRIPTION": "Salt Water",
+        "WATER_TYPE_DESCRIPTION_ZHT": "鹹水",
+        "DISTRICT_ENG": "Tuen Mun",
+        "DISTRICT_ZHT": "屯門區",
+        "NATURE_DESCRIPTION": "Emergency",
+        "NATURE_DESCRIPTION_ZHT": "緊急停水",
+        "SUSPENSION_DATE_TIME": "12-12-2026 18:00",
+        "LONG_ADDRESS": "PHASE 3, 4 SIU HONG COURT",
+        "LONG_ADDRESS_ZHT": "兆康苑第三期、第四期",
+        "CAUSE": "Emergency repairing of water main/installation",
+        "CAUSE_ZHT": "緊急維修水管工程",
+        "STATUS": "Supply being suspended",
+        "STATUS_ZHT": "現正停水"
       },
       "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
     },
@@ -273675,36 +273725,36 @@
     "EPD CNP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 213
     },
     "HyD XP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 2333
     },
     "TD Roadworks": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 0
     },
     "WSD Suspension": {
       "state": "已讀取 WSD curl",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
-      "count": 34,
-      "success_at": "2026-12-12T11:44:10.537417+00:00"
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "count": 35,
+      "success_at": "2026-12-12T12:10:34.770924+00:00"
     },
     "EPD EIA": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 4
     },
     "HyD XP Emergency": {
@@ -273724,56 +273774,56 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-      "success_at": "2026-12-12T11:44:10.537417+00:00"
+      "success_at": "2026-12-12T12:10:34.770924+00:00"
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm"
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm"
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246"
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
     },
@@ -273782,77 +273832,185 @@
       "url": "https://www.cedd.gov.hk/"
     },
     "城規會 · 處理中的規劃申請": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.tpb.gov.hk/tc/plan_application/application_comment.html",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 181
     },
     "房屋局 · 建屋預測": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
-      "count": 1,
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
+      "count": 24,
       "state": "自動擷取 "
     },
     "地政總署 · 收地公告": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2026.html",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 11,
       "state": "自動擷取 "
     },
     "地政總署 · 賣地招標": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 0,
       "state": "自動擷取 "
     },
     "屋宇署 · 已批新建樓宇圖則": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://portal.csdi.gov.hk/server/services/common/bd_rcd_1629267205235_1286/MapServer/WFSServer?service=wfs&request=GetFeature&typename=BDMD53&outputFormat=CSV",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 229,
       "state": "自動擷取 "
     },
     "城規會 · 季度審議結果": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.ozp.tpb.gov.hk/api/APPStatistic?year=2026&quarter=3&type=xml",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 197,
       "state": "自動擷取 2026 Q3"
     },
     "十八鄉及大旗嶺 · 收地公報": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.info.gov.hk/gia/general/202607/16/P2026071600267.htm",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "私樓 · 元朗改劃公告": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000195.htm",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "恆香旁 · Y/YL/19 原方案": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "筱廬 · A/YL/302 原方案": {
-      "checked_at": "2026-12-12T11:44:10.537417+00:00",
+      "checked_at": "2026-12-12T12:10:34.770924+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/A_YL_302/A_YL_302_MainPaper.pdf",
-      "success_at": "2026-12-12T11:44:10.537417+00:00",
+      "success_at": "2026-12-12T12:10:34.770924+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     }
   },
   "changes": [
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "官方資料變更",
+      "title": "房屋局 · 建屋預測 · 新增或修訂 23 項，移除 0 項",
+      "project_id": "feed:房屋局 · 建屋預測"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2030/31 年度預計建成 · 近丹桂村第二期 · 公屋/「綠置居」 · 約 2400 伙",
+      "project_id": "feed:1e0a1247bee34d7160ae"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2030/31 年度預計建成 · 近丹桂村第一期 · 公屋/「綠置居」 · 約 2000 伙",
+      "project_id": "feed:7b9ae4b10f8caf339fa6"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2030/31 年度預計建成 · 朗邊第二期 · 公屋/「綠置居」 · 約 5300 伙",
+      "project_id": "feed:c0035ef92b83b32f1f32"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2029/30 年度預計建成 · 天華路第一期 · 公屋/「綠置居」 · 約 1400 伙",
+      "project_id": "feed:5429757789be73ee60b4"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2029/30 年度預計建成 · 元龍街 · 資助出售房屋 · 約 700 伙",
+      "project_id": "feed:ce4d49ad1b75a141d611"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2029/30 年度預計建成 · 元朗南2.2號地盤 · 公屋/「綠置居」 · 約 5000 伙",
+      "project_id": "feed:97ddd85bc602827889c4"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2028/29 年度預計建成 · 錦上路4a號地盤第二期 · 公屋/「綠置居」 · 約 1700 伙",
+      "project_id": "feed:326024c3dde736604991"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2028/29 年度預計建成 · 洪水橋/厦村新發展區專用安置屋邨 · 資助出售房屋 · 約 1000 伙",
+      "project_id": "feed:f2173f42da9f9c5ef3da"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2028/29 年度預計建成 · 橫洲A號地盤 · 公屋/「綠置居」 · 約 2300 伙",
+      "project_id": "feed:767fe8b3545c1e2d3182"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2027/28 年度預計建成 · 錦上路6號地盤第二期+ · 公屋/「綠置居」 · 約 900 伙",
+      "project_id": "feed:4784c800ca5907b63032"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2027/28 年度預計建成 · 錦上路4a號地盤第一期 · 公屋 · 約 1400 伙",
+      "project_id": "feed:63ba5a79d29479d2a725"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2027/28 年度預計建成 · 朗風苑 · 其他資助出售房屋 · 約 1900 伙",
+      "project_id": "feed:4db71fb0a8139a948542"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2026/27 年度預計建成 · 錦上路6號地盤第一期+ · 公屋/「綠置居」 · 約 700 伙",
+      "project_id": "feed:43d3e962cccf0d43b2de"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2026/27 年度預計建成 · 錦上路1號地盤第二期 · 公屋 · 約 2800 伙",
+      "project_id": "feed:88b3cf310b00b1f014e9"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增或修訂",
+      "title": "房屋局 · 建屋預測 · 2026/27 年度預計建成 · 匯熙苑 · 其他資助出售房屋 · 約 1000 伙",
+      "project_id": "feed:ddc14cc7dd3b68aed59f"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "資料變更",
+      "title": "景峰徑、青菱徑、青翠徑、新華里、新秀街、景秀里、景新徑、屯富路、新墟村、皇家圍、良田村、井頭中村、富泰邨、五柳路、青柏徑、青山公路 - 嶺南段、青山公路 - 新墟段",
+      "project_id": "WSD Suspension:2026121117064"
+    },
+    {
+      "at": "2026-12-12T12:10:34.770924+00:00",
+      "action": "新增",
+      "title": "兆康苑第三期、第四期",
+      "project_id": "WSD Suspension:2026121217086"
+    },
     {
       "at": "2026-12-12T11:44:10.537417+00:00",
       "action": "來源不再列出（非完工證明）",
