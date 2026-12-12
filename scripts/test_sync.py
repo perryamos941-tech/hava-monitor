@@ -120,4 +120,13 @@ class Test(unittest.TestCase):
   self.assertEqual(len(rows),4)
   self.assertTrue(any('元朗南2.2' in x and '5000' in x for x in rows))
   self.assertTrue(any('安置屋邨第二期' in x for x in rows))
+ def test_counts_and_legitimate_empty_water(self):
+  from sync import guard_count
+  for key in ('HyD XP','EPD CNP','空間數據 · 房委會'):
+   with self.assertRaises(ValueError):guard_count(key,0,25)
+  guard_count('WSD Suspension',0,35)
+ def test_housing_wrapped_phase(self):
+  from sync import forecast
+  for row in ['專用安置屋邨 資助出售房屋 1 000\n第二期','專用安置屋邨\n第二期 資助出售房屋 1 000']:
+   self.assertIn('屋邨第二期',forecast('2028/29年度\n元朗區 洪水橋/厦村新發展區'+row)[0])
 if __name__=='__main__':unittest.main()
