@@ -139,4 +139,11 @@ class Test(unittest.TestCase):
   self.assertFalse(sync.due('Watch example',{'success_at':sync.NOW},'schedule'))
   self.assertTrue(sync.due('Watch example',s,'workflow_dispatch'))
   self.assertTrue(sync.due('Watch example',dict(s,error='timeout'),'schedule'))
+ def test_housing_footnotes(self):
+  from sync import forecast
+  notes={}
+  rows=forecast('2031/32年度\n元朗區 新田科技城第1C區第一期^ 公屋 300\n新田科技城第1C區第一期＾ 資助出售房屋 800\n錦上路6號地盤第一期+ 公屋/「綠置居」 700\n元龍街 資助出售房屋 700',notes)
+  self.assertEqual(len(rows),4)
+  self.assertEqual(sorted(notes.values()),['+','^','^'])
+  self.assertFalse(any('元龍街' in row for row in notes))
 if __name__=='__main__':unittest.main()

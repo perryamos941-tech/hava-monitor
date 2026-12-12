@@ -13,6 +13,8 @@ with sync_playwright() as pw:
         def sites():
             return p.locator(".homePin span").evaluate_all("els=>els.reduce((n,e)=>n+Number(e.dataset.sites),0)")
         assert sites() >= 6
+        assert p.locator(".pinCaption").count()>0
+        print("Labels",p.locator(".pinCaption").all_text_contents(),flush=True)
         for radius in ["0.5","1","3","5","1"]:
             p.click('[data-radius="'+radius+'"]')
             print("radius",radius,sites(),flush=True)
@@ -47,6 +49,12 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
+        p.goto("http://127.0.0.1:8765/?v=0.7.1#yuen-lung-street")
+        p.wait_for_selector(".leaflet-popup-content")
+        info=p.locator(".leaflet-popup-content").inner_text()
+        assert "房協資助出售" in info and "720" in info and "錦上路" not in info
+        p.get_by_role('button',name='查看詳情').click()
+        assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
         assert not errors, errors
         p.close()
     browser.close()
