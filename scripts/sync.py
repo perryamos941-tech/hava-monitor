@@ -447,7 +447,7 @@ def project_changes(before,after,now):
         out.append({'at':now,'action':action,'title':(b.get(k) or a[k])['title'],'project_id':k})
     return out
 
-TPB='https://www.tpb.gov.hk/tc/plan_application/application_comment_list.html'
+TPB='https://www.tpb.gov.hk/tc/plan_application/application_comment.html'
 TPB_NAME='城規會 · 處理中的規劃申請'
 class PlanningRows(HTMLParser):
     def __init__(self):
@@ -475,7 +475,7 @@ def planning_rows(raw):
         m=re.search(r'[AY]/[A-Z0-9-]+/\d+',cells[0])
         if not m:continue
         no=m.group()
-        if not (no.startswith(('A/YL','Y/YL')) or len(cells)>1 and LOCAL.search(cells[1])):continue
+        if not (no.startswith(('A/YL','Y/YL','A/HSK/','Y/HSK/')) or len(cells)>1 and LOCAL.search(cells[1])):continue
         if len(cells)<4 or not cells[1] or not cells[2]:raise ValueError('城規會申請欄位不全 '+no)
         address,use=cells[1:3]
         kind='修訂圖則申請' if no.startswith('Y/') else '覆核申請' if section=='覆核申請' else '規劃許可申請'
@@ -488,9 +488,15 @@ def planning_rows(raw):
     if not out:raise ValueError('未辨識到元朗區申請，請核對城規會清單格式')
     return out
 def planning():
-    try:raw=fetch(TPB)
-    except OSError:raw=secure_curl(TPB)
-    return planning_rows(raw)
+    out=[]
+    for area in ('tmylw','fsyle'):
+        url=TPB.replace('comment.html','comment_'+area+'.html')
+        try:raw=fetch(url)
+        except OSError:raw=secure_curl(url)
+        items=planning_rows(raw)
+        print(area,len(items))
+        out.extend(items)
+    return out
 
 def main():
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
