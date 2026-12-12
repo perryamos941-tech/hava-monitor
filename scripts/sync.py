@@ -11,8 +11,8 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.1 (public data reader)','Accept':'*/*'})
-    with urllib.request.urlopen(req,timeout=30) as r:
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.2 (public data reader)','Accept':'*/*'})
+    with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
         return b
@@ -159,19 +159,194 @@ def eia(source,cat,url):
         name=next((c for c in cells if LOCAL.search(c)),text);rid=re.search(r'\b(?:EIA|AEIAR|VEP|AEP|EP|ESB)-[\w/-]+',text)
         out.append(record(source,cat,rid.group() if rid else hashid(text),name[:300],{'官方公告欄位':text,'定位':'區域名稱配對，未確認地盤邊界'},links[0],status='以官方公告及日期為準',regional=True))
     return [x for x in out if x]
+
+# V0.2: alternate official spatial services; no TLS verification bypass.
+from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
+CSDI='https://portal.csdi.gov.hk/server/rest/services/common/'
+XP_ID='hyd_rcd_1629267205230_65124'
+WSD_ID='wsd_rcd_1696485865245_52313'
+HK_DAY=dt.datetime.now(ZoneInfo('Asia/Hong_Kong')).date()
+def permit_period(value, today=HK_DAY):
+    m=re.fullmatch(r'\s*(\d{4}-\d{2}-\d{2})\s*(?:-|–|to|至)\s*(\d{4}-\d{2}-\d{2})\s*',value or '',re.I)
+    if not m:return 'unknown',None,None
+    try:a,b=map(dt.date.fromisoformat,m.groups())
+    except ValueError:return 'unknown',None,None
+    if b<a:return 'unknown',None,None
+    return ('future' if today<a else 'expired' if today>b else 'valid'),a.isoformat(),b.isoformat()
+def enrich_cnp(r):
+    status,a,b=permit_period(r.get('details',{}).get('有效期',''))
+    r.update(permit_status=status,valid_from=a,valid_to=b)
+    r['status']='許可日期：'+{'valid':'有效期內','future':'尚未生效','expired':'已過期','unknown':'日期未能辨識'}[status]+'；不代表實際施工'
+    return r
+def spatial_layers(dataset):
+    errors=[]
+    for kind in ('FeatureServer','MapServer'):
+        base=CSDI+dataset+'/'+kind
+        try:
+            meta=js(base+'?f=json')
+            layers=[x for x in meta.get('layers',[]) if x.get('subLayerIds') in (None,[]) and 'id' in x]
+            if layers:return base,layers
+            raise ValueError('no published query layers')
+        except Exception as e:errors.append(str(e))
+    raise ValueError('CSDI service discovery failed: '+' | '.join(errors)[:180])
+def spatial_features(dataset):
+    base,layers=spatial_layers(dataset);out=[]
+    # Slightly larger envelope, then exact minimum distance filter.
+    bbox=f'{CENTER[1]-.055},{CENTER[0]-.05},{CENTER[1]+.055},{CENTER[0]+.05}'
+    for layer in layers:
+        url=base+'/'+str(layer['id']);meta=js(url+'?f=json')
+        if not meta.get('geometryType'):continue
+        query={'where':'1=1','geometry':bbox,'geometryType':'esriGeometryEnvelope','inSR':'4326','spatialRel':'esriSpatialRelIntersects','f':'json','returnIdsOnly':'true'}
+        ids=js(url+'/query?'+urllib.parse.urlencode(query))
+        if not isinstance(ids.get('objectIds'),list):
+            if ids.get('objectIds') is None and 'objectIdFieldName' in ids:continue
+            raise ValueError('CSDI object ID query failed')
+        oid=ids.get('objectIdFieldName') or meta.get('objectIdField') or 'OBJECTID'
+        step=min(200,int(meta.get('maxRecordCount') or 200))
+        for i in range(0,len(ids['objectIds']),step):
+            chunk=ids['objectIds'][i:i+step]
+            args={'objectIds':','.join(map(str,chunk)),'outFields':'*','returnGeometry':'true','outSR':'4326','f':'geojson'}
+            d=js(url+'/query?'+urllib.parse.urlencode(args))
+            if d.get('type')!='FeatureCollection' or len(d.get('features',[]))!=len(chunk):raise ValueError('CSDI incomplete feature batch')
+            for f in d['features']:out.append((layer['id'],oid,f,url))
+    return out
+def csdi_records(dataset,source,cat):
+    out=[]
+    for lid,oid,f,url in spatial_features(dataset):
+        a=f.get('properties') or {};g=f.get('geometry')
+        if not g:continue
+        rid=get(a,oid,'OBJECTID','FID') or f.get('id') or hashid(f)
+        if cat=='xp':
+            permit=get(a,'XP_NO','PERMIT_NO','PERMIT_NUMBER','XPNumber','PermitNo','ExcavationPermitNo','PLAN_ID','PLAN_NO','XP_ID','PLANID')
+            purpose=get(a,'PURPOSE','WORKS_TYPE','WORK_TYPE','EXCAVATION_PURPOSE','PurposeOfExcavation','Description','WorksDescription','WORKS_PURPOSE','PURPOSE_EN','PURPOSE_TC')
+            address=get(a,'LOCATION','SITE_ADDRESS','WORK_LOCATION','STREET_NAME','ROAD_NAME','ADDRESS','LocationEnglish','LocationChinese','StreetName','Location_EN','Location_TC','STREET_NAME_EN','STREET_NAME_TC')
+            title=' · '.join(x for x in (address,purpose,permit) if x) or '挖掘准許證地理紀錄'
+            category_name=category(purpose or flatten(a))
+        else:
+            title=get(a,'Affected Address','Address','District Affected','District','Location','DISTRICT_AFFECTED','AFFECTED_ADDRESS') or '暫停供水通告'
+            category_name=cat
+        details={str(k):str(v) for k,v in a.items() if isinstance(v,(str,int,float)) and v!=''}
+        if cat=='xp':details['分類提示']='按官方欄位文字分類，須核對原始紀錄'
+        rec=record(source,category_name,str(lid)+'-'+str(rid),title,details,'https://portal.csdi.gov.hk/geoportal/?datasetId='+dataset+'&lang=en',coord(a),g,status='官方空間資料；須核對有效日期及範圍')
+        if rec:out.append(rec)
+    return out
+def xp_primary():
+    try:return csdi_records(XP_ID,'HyD XP','xp')
+    except Exception as primary:
+        out=[]
+        try:
+            for suffix in ('','_EO','_SSW','_CW','_EXTN'):
+                out.extend(xp(suffix,'HyD XP'))
+            return out
+        except Exception as backup:raise ValueError('CSDI: '+str(primary)[:100]+'; JSON: '+str(backup)[:100])
+def wsd_primary():
+    try:return csdi_records(WSD_ID,'WSD Suspension','wsd')
+    except Exception as primary:
+        try:return water()
+        except Exception as backup:raise ValueError('CSDI: '+str(primary)[:100]+'; CSV: '+str(backup)[:100])
+class Blocks(HTMLParser):
+    """Collect bounded document blocks and their original links; never invent locations."""
+    tags={'tr','li','article','section','div','p'}
+    def __init__(self,url):
+        super().__init__(convert_charrefs=True);self.url=url;self.stack=[];self.blocks=[];self.ignore=0;self.link=None;self.links=[]
+    def handle_starttag(self,tag,attrs):
+        if tag in ('script','style'):self.ignore+=1
+        if self.ignore:return
+        if tag in self.tags:self.stack.append([tag,[],[]])
+        if tag=='a':
+            href=dict(attrs).get('href','');u=urllib.parse.urljoin(self.url,href)
+            self.link=[u,[]] if href and urllib.parse.urlsplit(u).hostname=='www.epd.gov.hk' and u.startswith('https:') else None
+            if self.link:
+                for b in self.stack:b[2].append(u)
+    def handle_data(self,s):
+        if self.ignore:return
+        for b in self.stack:b[1].append(s)
+        if self.link:self.link[1].append(s)
+    def handle_endtag(self,tag):
+        if tag in ('script','style') and self.ignore:self.ignore-=1;return
+        if self.ignore:return
+        if tag=='a' and self.link:
+            self.links.append((self.link[0],' '.join(' '.join(self.link[1]).split())));self.link=None
+        if tag in self.tags:
+            for i in range(len(self.stack)-1,-1,-1):
+                if self.stack[i][0]==tag:
+                    for b in self.stack[i:]:
+                        s=' '.join(' '.join(b[1]).split())
+                        if 8<len(s)<3500:self.blocks.append((s,list(dict.fromkeys(b[2]))))
+                    del self.stack[i:];break
+def eia_v2(source,cat,url):
+    out={};recognized=False
+    pages=1 if cat=='notice' else 3
+    for page in range(1,pages+1):
+        u=url if page==1 else url+'&page='+str(page)
+        p=Blocks(u);p.feed(fetch(u).decode('utf-8',errors='replace'))
+        text=' '.join(s for s,_ in p.blocks)
+        if re.search(r'EIAO Application Documents|Public Inspection|Environmental Impact Assessment',text,re.I):recognized=True
+        if not p.blocks:raise ValueError('EIA content unavailable')
+        for s,links in sorted(p.blocks,key=lambda x:len(x[0])):
+            if not LOCAL.search(s):continue
+            links=[l for l in links if re.search(r'/eia/(?:files/|en/(?:alpha/aspd|adver/adv|register/))',l,re.I) and l!=u and not re.search(r'page=|search_type=',l)]
+            if not links:continue
+            ids=re.findall(r'\b(?:AEIAR|EIA|VEP|AEP|EP|ESB)-\d[\w/-]*',s,re.I)
+            if len(set(ids))>4:continue
+            if cat!='notice' and not ids:continue
+            if cat=='notice' and not any('/adver/adv' in l for l in links):continue
+            link=next((l for l in links if '/adver/adv' in l),links[0])
+            rid=ids[0] if ids else hashid(link)
+            if rid in out:continue
+            title=s[:240]
+            out[rid]=record(source,cat,rid,title,{'官方內容摘要':s[:1800],'覆蓋':'最新最多三頁；區域關鍵字配對，非完整登記冊'},link,status='須核對官方文件及公告期限',regional=True)
+    if not recognized:raise ValueError('EIA page structure not verified')
+    # No matching result may be legitimate, but do not report a fully validated register.
+    return list(out.values())
+WATCH=[
+ ('CEDD YL/2024/03','road','大旗嶺路及元政路道路改善工程','https://www.cedd.gov.hk/eng/tender-notices/contracts/contracts-awarded/index-id-2408.html','工程合約已批出；實際進度以部門資料為準'),
+ ('CEDD YLS Phase 2','plan','元朗南新發展區第二期','https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html','發展工程資料'),
+ ('TPB S/YL/29','plan','元朗分區計劃大綱核准圖公告（2026-04-10）','https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm','已公布核准圖；個別地盤須查閱法定圖則'),
+ ('TPB 2026-12-11','plan','流浮山新圖則及四份圖則修訂公告','https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm','區域規劃公告'),
+ ('EPD AEIAR-215/2017','eia','元朗南房屋用地環評及相關環境許可證','https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246','環評登記冊項目；不代表最新許可證狀態'),
+ ('EPD YLS EPP','ep','元朗南淨水設施環境許可證文件','https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm','官方許可證文件；須核對其後修訂')
+]
+def watched(item):
+    rid,cat,title,url,status=item;raw=fetch(url)
+    p=Blocks(url);p.feed(raw.decode('utf-8',errors='replace'))
+    # Use normalized visible blocks; if unsupported, retain verified reference and mark failed.
+    visible=' '.join(s for s,_ in p.blocks)
+    if len(visible)<80:raise ValueError('official page content not recognised')
+    return [record('Watch '+rid,cat,rid,title,{'資料性質':'指定官方頁面監察；未核實工程精確邊界','頁面文字指紋':hashid(visible)},url,status=status,regional=True)]
+def reference_records():
+    return [record('Reference links',cat,rid,title,{'資料性質':'2026-12-12 核對的官方文件入口；未核實精確位置，不屬自動同步結果'},url,status=status,regional=True) for rid,cat,title,url,status in WATCH]
+
 def main():
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records']};sources=old['sources'];result=[];changes=list(old.get('changes',[]))
-    jobs=[('EPD CNP',cnp),('TD Roadworks',road),('WSD Suspension',water)]+[(name,lambda s=s,n=name:xp(s,n)) for s,name in [('', 'HyD XP'),('_EO','HyD XP Emergency'),('_SSW','HyD XP Small works'),('_CW','HyD XP Capital works'),('_EXTN','HyD XP Extension')]]+[(name,lambda n=name,c=c,u=u:eia(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]
+    jobs=[('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',xp_primary)]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
+    # Individual sources run concurrently; one slow host must not block all other data.
+    def safe(job):
+        try:return job(),None
+        except Exception as exc:return None,str(exc)[:250]
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        futures={name:executor.submit(safe,job) for name,job in jobs}
     for name,job in jobs:
         status=sources.setdefault(name,{});status['checked_at']=NOW;prior=[r for r in prev.values() if r['source']==name]
         try:
-            unique={r['id']:r for r in job()};rr=list(unique.values());result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
+            items,error=futures[name].result()
+            if error is not None:raise ValueError(error)
+            unique={r['id']:r for r in items};rr=list(unique.values());result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
             for r in rr:
                 if r['id'] not in prev or r!=prev[r['id']]:changes.insert(0,{'at':NOW,'action':'新增' if r['id'] not in prev else '資料變更','title':r['title']})
             for r in prior:
                 if r['id'] not in unique:changes.insert(0,{'at':NOW,'action':'來源不再列出（非完工證明）','title':r['title']})
         except Exception as exc:
-            result.extend(prior);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:250]);print(name,repr(exc))
-    handled={n for n,_ in jobs};result.extend(r for r in prev.values() if r['source'] not in handled)
-    payload={'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+            result.extend([enrich_cnp(r) if r['category']=='cnp' else r for r in prior]);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:250]);print(name,repr(exc))
+    retired={'HyD XP Emergency','HyD XP Small works','HyD XP Capital works','HyD XP Extension'}
+    for name in retired:
+        if name in sources:sources[name]['state']='已合併至 HyD XP；舊紀錄保留至新來源成功';sources[name].pop('error',None)
+    handled={n for n,_ in jobs}|{'Reference links'}
+    result.extend(r for r in prev.values() if r['source'] not in handled and (r['source'] not in retired or sources['HyD XP'].get('error')))
+    # Keep one verified reference for a watched page only if no live record is available.
+    present={r['url'] for r in result}
+    result.extend(r for r in reference_records() if r['url'] not in present)
+    sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
+    payload={'version':'0.2','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
