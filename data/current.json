@@ -1,5 +1,5 @@
 {
-  "version": "0.7.2",
+  "version": "0.7.3",
   "history": [
     {
       "at": "2026-12-12T21:08:11.161704+00:00",
@@ -33,9 +33,18 @@
       "checked": 30,
       "failed": [],
       "count": 2803
+    },
+    {
+      "at": "2026-12-12T22:49:32.959721+00:00",
+      "event": "push",
+      "checked": 30,
+      "failed": [
+        "WSD Suspension"
+      ],
+      "count": 2803
     }
   ],
-  "run_id": "49035802282",
+  "run_id": "49036481364",
   "last_schedule_id": null,
   "feeds": {
     "房屋局 · 建屋預測": {
@@ -579,7 +588,7 @@
   },
   "trigger": "push",
   "last_schedule": null,
-  "generated_at": "2026-12-12T22:42:02.710174+00:00",
+  "generated_at": "2026-12-12T22:49:32.959721+00:00",
   "records": [
     {
       "source": "城規會 · 處理中的規劃申請",
@@ -274729,40 +274738,41 @@
     "EPD CNP": {
       "state": "已讀取",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 213,
       "interval_minutes": 60
     },
     "HyD XP": {
       "state": "已讀取",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 2333,
       "interval_minutes": 60
     },
     "TD Roadworks": {
       "state": "已讀取 · 零項紀錄",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 0,
       "interval_minutes": 60
     },
     "WSD Suspension": {
-      "state": "已讀取 WSD curl",
+      "state": "同步失敗；保留上次成功資料",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 28,
       "success_at": "2026-12-12T22:42:02.710174+00:00",
-      "interval_minutes": 30
+      "interval_minutes": 30,
+      "error": "WSD curl: curl: curl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10 | WSD: <urlopen error timed out> | district: curl: curl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10"
     },
     "EPD EIA": {
       "state": "已讀取",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 4,
       "interval_minutes": 1440
     },
@@ -274783,63 +274793,63 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "interval_minutes": 1440
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "interval_minutes": 1440
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "interval_minutes": 1440
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
       "interval_minutes": 1440
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm",
       "interval_minutes": 1440
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm",
       "interval_minutes": 1440
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246",
       "interval_minutes": 1440
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm",
       "interval_minutes": 1440
@@ -274849,137 +274859,137 @@
       "url": "https://www.cedd.gov.hk/"
     },
     "城規會 · 處理中的規劃申請": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.tpb.gov.hk/tc/plan_application/application_comment.html",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 181,
       "interval_minutes": 1440
     },
     "房屋局 · 建屋預測": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 24,
       "state": "自動擷取 ",
       "interval_minutes": 1440
     },
     "地政總署 · 收地公告": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2026.html",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 11,
       "state": "自動擷取 ",
       "interval_minutes": 1440
     },
     "地政總署 · 賣地招標": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 0,
       "state": "自動擷取 ",
       "interval_minutes": 1440
     },
     "屋宇署 · 已批新建樓宇圖則": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://portal.csdi.gov.hk/server/services/common/bd_rcd_1629267205235_1286/MapServer/WFSServer?service=wfs&request=GetFeature&typename=BDMD53&outputFormat=CSV",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 229,
       "state": "自動擷取 ",
       "interval_minutes": 1440
     },
     "城規會 · 季度審議結果": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.ozp.tpb.gov.hk/api/APPStatistic?year=2026&quarter=3&type=xml",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 197,
       "state": "自動擷取 2026 Q3",
       "interval_minutes": 1440
     },
     "十八鄉及大旗嶺 · 收地公報": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.info.gov.hk/gia/general/202607/16/P2026071600267.htm",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "state": "指定文件變更監察",
       "interval_minutes": 1440
     },
     "私樓 · 元朗改劃公告": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000195.htm",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "state": "指定文件變更監察",
       "interval_minutes": 1440
     },
     "恆香旁 · Y/YL/19 原方案": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "state": "指定文件變更監察",
       "interval_minutes": 1440
     },
     "筱廬 · A/YL/302 原方案": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/A_YL_302/A_YL_302_MainPaper.pdf",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "state": "指定文件變更監察",
       "interval_minutes": 1440
     },
     "Watch CEDD CV/2026/01": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.info.gov.hk/gia/general/202605/22/P2026052200374.htm",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "interval_minutes": 1440
     },
     "Watch CEDD YL/2024/04": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.info.gov.hk/gia/general/202609/25/P2026092500218.htm",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "interval_minutes": 1440
     },
     "Watch HyD Long Ping": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.hyd.gov.hk/tc/our_projects/walkability_projects/district_facilities/long_ping/index.html",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "interval_minutes": 1440
     },
     "空間數據 · 房委會": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 20,
       "interval_minutes": 1440
     },
     "空間數據 · 房協": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672734160466_43745",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 2,
       "interval_minutes": 1440
     },
     "空間數據 · 發展局": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
       "state": "已讀取",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 11,
       "interval_minutes": 1440
     },
     "發展局 · 中長期用地容量": {
-      "checked_at": "2026-12-12T22:42:02.710174+00:00",
+      "checked_at": "2026-12-12T22:49:32.959721+00:00",
       "url": "https://www.devb.gov.hk/filemanager/tc/content_1322/2nd%20five%20year%20%28tc%29.pdf",
-      "success_at": "2026-12-12T22:42:02.710174+00:00",
+      "success_at": "2026-12-12T22:49:32.959721+00:00",
       "count": 1,
       "state": "指定文件變更監察",
       "interval_minutes": 1440
