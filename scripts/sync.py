@@ -26,7 +26,7 @@ def retry_call(fn, attempts=3, delays=(1,3)):
 def secure_curl(url):
     # Alternate TLS client, HTTPS and certificate validation remain mandatory.
     if urllib.parse.urlsplit(url).scheme!='https':raise ValueError('HTTPS required')
-    p=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--tlsv1.2','--retry','2','--retry-delay','2','--connect-timeout','10','--max-time','20','--max-filesize','40000000','--user-agent','HAVA-Monitor/0.3.1','--url',url],capture_output=True,timeout=68)
+    p=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--tlsv1.2','--retry','2','--retry-delay','2','--connect-timeout','10','--max-time','20','--max-filesize','40000000','--user-agent','HAVA-Monitor/0.6','--url',url],capture_output=True,timeout=68)
     if p.returncode:raise ValueError('curl: '+p.stderr.decode(errors='replace')[:160])
     if len(p.stdout)>40000000:raise ValueError('response exceeds limit')
     return p.stdout
@@ -518,14 +518,26 @@ FEEDS={
 def plain(s):
     return ' '.join(html.unescape(re.sub('<[^>]+>',' ',s)).split())
 def forecast(text):
-    year=''
+    year='';rows=[];pending='';district=False
+    local=r'錦上路|匯熙苑|朗風苑|十八鄉路|橫洲|元朗南|朗邊|洪水橋|元龍街|天華路|大旗嶺|天水圍|屏山|錦田|流浮山|厦村|廈村'
     for line in text.splitlines():
-        s=re.sub(r'\s','',line)
-        m=re.search(r'(20\d\d)[-/–](\d{2})年度',s)
-        if m:year='/'.join(m.groups())
-        m=re.search(r'十八鄉路(其他資助出售房屋|公屋.*?綠置居.?.?)\D*?([\d,]+)$',s)
-        if m and year:return [year+' 年度預計建成 · 十八鄉路 · '+m[1]+' · 約 '+m[2]+' 伙']
-    raise ValueError('未能核實十八鄉路的年度及伙數')
+        s=re.sub(r'[\s^#*＊]','',line).replace('／','/')
+        if not s:continue
+        m=re.search(r'(20\d\d)[-/–](?:20)?(\d{2})年度',s)
+        if m:year='/'.join(m.groups());pending='';district=False
+        if not year or '合共' in s or '總計' in s or '年度' in s:continue
+        if re.match(r'^.{1,6}區(?!地盤)',s) and not s.startswith('洪水橋'):district=s.startswith('元朗區')
+        if s.startswith('元朗區'):s=s[3:]
+        if re.match(r'洪水橋.*專用安置屋邨',s) and not re.search(r'\d$',s):pending=s;continue
+        if pending and re.fullmatch('第.期',s):pending+=s;continue
+        m=re.fullmatch(r'(.*?)(其他資助出售房屋|資助出售房屋|公屋(?:/「?綠置居」?)?)([\d,]+)',s)
+        if not m:continue
+        name=m[1] or pending;pending=''
+        if not name or not (district or re.match(local,name)):continue
+        units=int(m[3].replace(',',''))
+        if 0<units<100000:rows.append(f'{year} 年度預計建成 · {name} · {m[2]} · 約 {units} 伙')
+    if not rows:raise ValueError('未辨識元朗區建屋預測')
+    return sorted(set(rows),key=lambda t:(' · 十八鄉路 · ' not in t,t))
 def decisions():
     q=HK_DAY.year*4+(HK_DAY.month-1)//3
     for i in range(q-1,q-4,-1):
@@ -557,6 +569,8 @@ def monitor(name):
                 text=subprocess.run(['pdftotext','-layout','-','-'],input=raw,capture_output=True,timeout=25,check=True).stdout.decode()
 
                 rows=forecast(text)
+                print("HOUSING",rows)
+                if len(rows)<5:raise ValueError('元朗區預測項目異常偏少，保留舊資料')
             else:rows=['文件版本 '+hashlib.sha256(raw).hexdigest()[:16]]
         elif name==BD:
             rd=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
@@ -590,15 +604,16 @@ def update_feeds(old,sources,changes):
             s=sources.setdefault(k,{});s.update(checked_at=NOW,url=FEEDS[k])
             try:
                 d=f.result();prior=feeds.get(k)
+                if k==HB and prior and len(d['rows'])<len(prior['rows'])*.65:raise ValueError('建屋預測缺行，須核對來源')
                 if k==DEC and prior and d['period']<prior['period']:raise ValueError('未有較新季度，保留原有紀錄')
                 if prior and d['rows']!=prior['rows'] and not (k==BD and prior['rows'] and prior['rows'][0].startswith('BDMD53.')):
                     diff=sorted(set(d['rows'])-set(prior['rows']))
-                    desc=(prior['rows'][0]+' → '+d['rows'][0]) if k==HB else ('新增或修訂 '+str(len(diff))+' 項，移除 '+str(len(set(prior['rows'])-set(d['rows'])))+' 項')
-                    for item in diff[:15] if k in (BD,DEC,SALE,ACQ) else []:
+                    desc=('新增或修訂 '+str(len(diff))+' 項，移除 '+str(len(set(prior['rows'])-set(d['rows'])))+' 項')
+                    for item in diff[:15] if k in (HB,BD,DEC,SALE,ACQ) else []:
                         changes.insert(0,dict(at=NOW,action='新增或修訂',title=k+' · '+item[:200],project_id='feed:'+hashid(item)))
                     changes.insert(0,dict(at=NOW,action='官方資料變更',title=k+' · '+desc,project_id='feed:'+k))
                 feeds[k]=d;s.update(url=d['url'],success_at=NOW,count=len(d['rows']),state='自動擷取 '+d['period'] if k in (ACQ,SALE,DEC,BD,HB) else '指定文件變更監察')
-                s.pop('error',None);print('V05',k,len(d['rows']),str(d['rows'][:1])[:160])
+                s.pop('error',None);print('V06',k,len(d['rows']),str(d['rows'][:1])[:160])
             except Exception as e:
                 s.update(error=str(e)[:240],state='同步失敗；保留上次資料' if k in feeds else '未取得可核實資料')
                 print('V05 ERROR',k,repr(e))
@@ -628,7 +643,7 @@ def main():
                 status['state']='已讀取 '+route
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -645,5 +660,5 @@ def main():
     sources.pop('TPB',None);sources.pop('BD / CEDD / HA',None)
     feeds=update_feeds(old,sources,changes)
     event=os.getenv('GITHUB_EVENT_NAME','local')
-    payload={'version':'0.5','feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'version':'0.6','run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
