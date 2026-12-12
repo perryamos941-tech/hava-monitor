@@ -17,3 +17,12 @@ assert.equal(r.health,'失敗／無可用資料');assert.equal((Date.parse(r.lim
 const html=fs.readFileSync('index.html','utf8');for(const id of ['health','forecast','layers','moreRecords','map','permitFilter','sourceErrors'])assert.ok(html.includes('id="'+id+'"'),id);
 assert.equal(vm.runInContext("errorSources({a:{error:'TLS'},b:{count:0}}).length",ctx),1);
 console.log('V0.3.1 frontend regression assertions passed');
+
+for(const [iso,n] of [['2026-12-26T15:59:59Z',0],['2026-12-26T16:00:00Z',2],['2026-12-27T15:59:59Z',2],['2026-12-27T16:00:00Z',0]]){
+ ctx.Date=class extends Date{constructor(...args){super(...(args.length?args:[iso]))}}
+ assert.equal(vm.runInContext(`(()=>{
+ const r={...a,valid_from:'2026-12-28'}
+ return eveGroups([r,{...r,id:'segment'},{...r,id:'noise',source:'EPD CNP',category:'cnp',details:{}},{...c,valid_from:r.valid_from,distance_m:1001},{...c,valid_from:r.valid_from,distance_m:null},{...c,valid_from:r.valid_from,source:'TD'}],1).length
+ })()`,ctx),n,iso)
+}
+ctx.Date=Date
