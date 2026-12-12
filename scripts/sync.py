@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.5 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.7 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -382,7 +382,10 @@ def eia_v2(source,cat,url):
     # No matching result may be legitimate, but do not report a fully validated register.
     return list(out.values())
 WATCH=[
- ('CEDD YL/2024/03','road','大旗嶺路及元政路道路改善工程','https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html','官方合約資料；實際進度以部門資料為準'),
+ ('CEDD CV/2026/01','plan','大旗嶺及十八鄉平整工程 · 十八鄉交匯處、朗河路擴闊 CV/2026/01','https://www.info.gov.hk/gia/general/202605/22/P2026052200374.htm','招標公告預計 2026 年 12 月展開，約 48 個月 · 未核實開工'),
+ ('CEDD YL/2024/04','plan','元朗南第二期合約六 · 工地平整及基建框架 YL/2024/04/F1–F4','https://www.info.gov.hk/gia/general/202609/25/P2026092500218.htm','2026-09-25 招標 · 按施工要求委派，未核實開工'),
+ ('HyD Long Ping','plan','朗屏站至教育路以南 · 元朗市高架行人通道','https://www.hyd.gov.hk/tc/our_projects/walkability_projects/district_facilities/long_ping/index.html','約 540 米 · 動工及啟用時間檢討中'),
+ ('CEDD YL/2024/03','road','大旗嶺路及元政路道路改善工程','https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html','2026-06-18 已展開 · 預計 2029 年完成，實際進度待核實'),
  ('CEDD YLS Phase 2','plan','元朗南新發展區第二期','https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html','發展工程資料'),
  ('TPB S/YL/29','plan','元朗分區計劃大綱核准圖公告（2026-04-10）','https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm','已公布核准圖；個別地盤須查閱法定圖則'),
  ('TPB 2026-12-11','plan','流浮山新圖則及四份圖則修訂公告','https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm','區域規劃公告'),
@@ -415,7 +418,7 @@ def watched(item):
     if len(visible)<80:raise ValueError('official page content not recognised')
     return [record('Watch '+rid,cat,rid,title,{'資料性質':'指定官方頁面監察；未核實工程精確邊界','頁面文字指紋':hashid(visible)},url,status=status,regional=True)]
 def reference_records():
-    return [record('Reference links',cat,rid,title,{'資料性質':'2026-12-12 核對的官方文件入口；未核實精確位置，不屬自動同步結果'},url,status=status,regional=True) for rid,cat,title,url,status in WATCH]
+    return [record('Reference links',cat,rid,title,{'資料性質':'人工整理的官方文件入口；未核實精確位置，不屬自動同步結果'},url,status=status,regional=True) for rid,cat,title,url,status in WATCH]
 
 def project_key(r):
     d=r.get('details',{})
@@ -621,9 +624,26 @@ def update_feeds(old,sources,changes):
                 print('V05 ERROR',k,repr(e))
     return feeds
 
+HCP={'房委會':'housingauthority_rcd_1672733924730_16907','房協':'housingauthority_rcd_1672734160466_43745','發展局':'devb_plb_rcd_1670236864007_29270'}
+def housing_geo(label):
+    out=[]
+    for lid,oid,f,url in spatial_features(HCP[label]):
+        g=f.get('geometry')
+        if not g:continue
+        a=f.get('properties') or {}
+        r=record('空間數據 · '+label,'plan',str(lid)+'-'+str(get(a,oid) or hashid(f)),label+'建屋用地',a,'https://portal.csdi.gov.hk/csdi-webpage/dataset/'+HCP[label],geometry=g,status='官方空間資料 · 另列，不與預測伙數相加')
+        if r:out.append(r)
+    print('HCP',label,len(out),[x['details'] for x in out][:2])
+    return out
+
+def guard_count(name,n,prior):
+    if name in (TPB_NAME,'EPD CNP','HyD XP') and prior>=20 and n<prior*.55:
+        raise ValueError(f'項目由 {prior} 減至 {n}，保留舊資料待核對')
+
 def main():
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
     jobs=[(TPB_NAME,planning),('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
+    jobs += [('空間數據 · '+label,lambda l=label:housing_geo(l)) for label in HCP]
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
         try:return job(),None
@@ -633,6 +653,7 @@ def main():
     for name,job in jobs:
         status=sources.setdefault(name,{});status['checked_at']=NOW
         if name.startswith('Watch '):status['url']=next(i[3] for i in WATCH if 'Watch '+i[0]==name)
+        if name.startswith('空間數據 · '):status['url']='https://portal.csdi.gov.hk/csdi-webpage/dataset/'+HCP[name.split()[-1]]
         if name==TPB_NAME:status['url']=TPB
         prior=[r for r in prev.values() if r['source']==name]
         try:
@@ -640,12 +661,12 @@ def main():
             if error is not None:raise ValueError(error)
             if name=='WSD Suspension':
                 items,route=items
-            unique={r['id']:r for r in items};rr=list(unique.values());result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
+            unique={r['id']:r for r in items};rr=list(unique.values());guard_count(name,len(rr),len(prior));result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
             if name=='WSD Suspension':
                 status['state']='已讀取 '+route
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -662,5 +683,7 @@ def main():
     sources.pop('TPB',None);sources.pop('BD / CEDD / HA',None)
     feeds=update_feeds(old,sources,changes)
     event=os.getenv('GITHUB_EVENT_NAME','local')
-    payload={'version':'0.6','run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
+    history.append(dict(at=NOW,event=event,failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
+    payload={'version':'0.7','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
