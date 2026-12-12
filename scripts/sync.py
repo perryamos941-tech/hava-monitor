@@ -26,7 +26,7 @@ def retry_call(fn, attempts=3, delays=(1,3)):
 def secure_curl(url):
     # Alternate TLS client, HTTPS and certificate validation remain mandatory.
     if urllib.parse.urlsplit(url).scheme!='https':raise ValueError('HTTPS required')
-    p=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--tlsv1.2','--connect-timeout','8','--max-time','20','--max-filesize','40000000','--user-agent','HAVA-Monitor/0.3.1','--url',url],capture_output=True,timeout=25)
+    p=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--tlsv1.2','--retry','2','--retry-delay','2','--connect-timeout','10','--max-time','20','--max-filesize','40000000','--user-agent','HAVA-Monitor/0.3.1','--url',url],capture_output=True,timeout=68)
     if p.returncode:raise ValueError('curl: '+p.stderr.decode(errors='replace')[:160])
     if len(p.stdout)>40000000:raise ValueError('response exceeds limit')
     return p.stdout
