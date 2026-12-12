@@ -446,9 +446,55 @@ def project_changes(before,after,now):
         action='新增' if k not in a else '來源不再列出（非完工證明）' if k not in b else '資料變更'
         out.append({'at':now,'action':action,'title':(b.get(k) or a[k])['title'],'project_id':k})
     return out
+
+TPB='https://www.tpb.gov.hk/tc/plan_application/application_comment_list.html'
+TPB_NAME='城規會 · 處理中的規劃申請'
+class PlanningRows(HTMLParser):
+    def __init__(self):
+        super().__init__();self.rows=[];self.cells=[];self.cell=None;self.links=[];self.section=''
+    def handle_starttag(self,t,attrs):
+        if t=='tr':self.cells=[];self.links=[]
+        if t in ('td','th'):self.cell=[]
+        if t=='a' and self.cell is not None:
+            url=urllib.parse.urljoin(TPB,dict(attrs).get('href',''))
+            if re.fullmatch(r'https://www\.tpb\.gov\.hk/tc/plan_application/[\w-]+\.html',url):self.links.append(url)
+    def handle_data(self,v):
+        if self.cell is not None:self.cell.append(v)
+        elif re.search(r'第\s*17\s*條',v):self.section='覆核申請'
+        elif re.search(r'第\s*16\s*條',v):self.section='規劃許可申請'
+        elif re.search(r'第\s*12A\s*條',v):self.section='修訂圖則申請'
+    def handle_endtag(self,t):
+        if t in ('td','th') and self.cell is not None:
+            self.cells.append(' '.join(''.join(self.cell).split()));self.cell=None
+        if t=='tr' and self.cells:self.rows.append((self.cells,self.links,self.section))
+def plan_use(s):
+    return '、'.join(k for k,p in [('住宅','住宅|屋宇|房屋|分層樓宇'),('商業','商業|商店|食肆|寫字樓|酒店'),('社區及政府設施','政府|社會福利|學校|社區|醫院'),('鐵路','鐵路|港鐵|輕鐵'),('道路及交通','道路|停車|運輸|車路'),('工業及物流','倉庫|貯物|工場|物流|工業')] if re.search(p,s)) or '其他用途'
+def planning_rows(raw):
+    parser=PlanningRows();parser.feed(raw.decode('utf-8-sig'));out=[]
+    for cells,links,section in parser.rows:
+        m=re.search(r'[AY]/[A-Z0-9-]+/\d+',cells[0])
+        if not m:continue
+        no=m.group()
+        if not (no.startswith(('A/YL','Y/YL')) or len(cells)>1 and LOCAL.search(cells[1])):continue
+        if len(cells)<4 or not cells[1] or not cells[2]:raise ValueError('城規會申請欄位不全 '+no)
+        address,use=cells[1:3]
+        kind='修訂圖則申請' if no.startswith('Y/') else '覆核申請' if section=='覆核申請' else '規劃許可申請'
+        d={'申請編號':no,'程序':kind,'地點':address,'擬議用途':use,'用途分類':plan_use(use)}
+        for label,value in zip(('暫定會議日期','意見截止日期'),cells[3:5]):
+            match=re.search(r'\d{1,2}/\d{1,2}/\d{4}',value)
+            if match:d[label]=dt.datetime.strptime(match.group(),'%d/%m/%Y').date().isoformat()
+        url=next((u for u in links if no.replace('/','_') in u),TPB)
+        out.append(record(TPB_NAME,'plan',no,no+' · '+use,d,url,status='處理中 · '+kind,regional=True))
+    if not out:raise ValueError('未辨識到元朗區申請，請核對城規會清單格式')
+    return out
+def planning():
+    try:raw=fetch(TPB)
+    except OSError:raw=secure_curl(TPB)
+    return planning_rows(raw)
+
 def main():
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
-    jobs=[('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
+    jobs=[(TPB_NAME,planning),('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
         try:return job(),None
@@ -458,6 +504,7 @@ def main():
     for name,job in jobs:
         status=sources.setdefault(name,{});status['checked_at']=NOW
         if name.startswith('Watch '):status['url']=next(i[3] for i in WATCH if 'Watch '+i[0]==name)
+        if name==TPB_NAME:status['url']=TPB
         prior=[r for r in prev.values() if r['source']==name]
         try:
             items,error=futures[name].result()
@@ -468,7 +515,8 @@ def main():
             if name=='WSD Suspension':
                 status['state']='已讀取 '+route
                 print(name,status)
-            if old.get('version') in ('0.3','0.3.1'):changes=project_changes(prior,rr,NOW)+changes
+            if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
+            if old.get('version') in ('0.3','0.3.1','0.4') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -482,5 +530,5 @@ def main():
     present={r['id'].split(':',1)[1] for r in result if r['source'].startswith('Watch ')}
     result.extend(r for r in reference_records() if r['id'].split(':',1)[1] not in present)
     sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
-    payload={'version':'0.3.1','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'version':'0.4','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
