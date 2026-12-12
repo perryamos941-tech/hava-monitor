@@ -1,23 +1,33 @@
-<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>HAVA Monitor | 朗天峰周邊監察</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="style.css?v=0.5"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script defer src="app.js?v=0.5-yy19"></script><style>#other input[type=search]{width:100%;padding:12px;border:1px solid #a7beb6;border-radius:8px;font:inherit}#other select{max-width:100%;padding:8px;background:white;color:#184c40;border:1px solid #a7beb6;border-radius:7px}#other summary .meta{font-weight:400;margin-top:6px}#other summary{overflow-wrap:anywhere}#other h3{margin:22px 0 10px}@media(max-width:760px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:8px 1px;min-height:39px}body{padding-bottom:100px}}#showHousing{background:#155c4b;color:white;border-radius:8px;padding:9px 14px}.maptools{flex-wrap:wrap}#map .housingApprox span{outline:2px solid #fff;box-shadow:0 1px 6px #0009!important}#map{scroll-margin-top:60px}#other .source{overflow-wrap:anywhere}#health div{margin-top:5px;font-size:13px}#other summary{cursor:pointer}#other details a{display:inline-block;margin-bottom:8px}</style></head><body><header><div><small>DEVELOPMENT · ENVIRONMENT · INFRASTRUCTURE</small><h1>HAVA MONITOR <small>V0.5</small></h1><p>朗天峰周邊發展及工程監察</p></div><div class="syncBox"><div id="sync" role="status">讀取同步紀錄…</div><button id="sourceErrors" type="button" hidden>查看失敗來源</button></div></header><nav><button data-page="home" aria-current="page">總覽</button><button data-page="map">工程地圖</button><button data-page="planning">規劃發展</button><button data-page="environment">環評及許可證</button><button data-page="updates">最新動態</button><button data-page="sources">資料來源</button></nav><main><section id="controls"><div id="radius"><button data-radius="1" aria-pressed="true">1 km</button><button data-radius="3" aria-pressed="false">3 km</button><button data-radius="5" aria-pressed="false">5 km</button></div><p id="scope">居住環境</p></section><section id="health" role="status" class="health"></section><section id="stats" class="stats"></section><section id="forecast"></section><section id="mapArea"><div class="sectionhead"><h2>周邊工程分布</h2><span>直線距離 · 非環境影響界線</span></div><div class="maptools"><button id="showHousing" type="button">顯示住宅 1–6</button><button id="expandMap" type="button" aria-pressed="false">放大地圖</button><button id="resetMap" type="button">返回 HAVA</button></div><details id="layerPanel"><summary>地圖圖層開關</summary><div id="layers"></div></details><div id="map" aria-label="朗天峰周邊地圖"></div><aside id="mapDetails" hidden aria-label="工程詳情"><div class="mapdetailhead"><h2>工程詳情</h2><button id="closeDetails" type="button">關閉 ✕</button></div><div id="mapDetailBody"></div></aside></section><section id="recordsArea"><div class="sectionhead"><h2>工程及發展</h2><span id="count"></span></div><div id="filters"></div><label for="permitFilter">CNP／XP 許可日期：</label> <select id="permitFilter"><option value="current">有效／即將生效／未確認</option><option value="valid">有效期內</option><option value="future">尚未生效</option><option value="expired">已過期</option><option value="unknown">日期未確認</option><option value="all">全部</option></select><input id="search" type="search" placeholder="搜尋工程、許可證或地址" aria-label="搜尋紀錄"><div id="records"></div><button id="moreRecords" type="button" hidden>顯示更多計劃</button><details id="unlocated"><summary>區域公告及未能精確定位的紀錄</summary><div id="regional"></div></details></section><section id="other" hidden></section></main><footer>非官方社區資訊平台 · 許可證有效不代表正在施工 · 不收集住戶個人資料<br>地圖：© OpenStreetMap contributors · 政府資料以原始文件為準</footer><script>
-document.addEventListener('DOMContentLoaded',()=>{
- const btn=document.getElementById('showHousing');
- function revealHomes(){
-  document.querySelector('[data-page="map"]').click();
-  document.getElementById('search').value='';
-  const layerChoice=Array.from(document.querySelectorAll('#layers label')).find(x=>x.textContent.includes('規劃發展'))?.querySelector('input');
-  if(layerChoice&&!layerChoice.checked)layerChoice.click();
-  document.querySelector('#filters button').click();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   const control=Array.from(document.querySelectorAll('#planReferences button')).find(x=>x.textContent.startsWith('顯示全部房屋'));
-   if(control)control.click();
-   if(location.hash==='#Y-YL-19'){
-    const target=Array.from(document.querySelectorAll('#planReferences button')).find(x=>x.textContent.startsWith('4 ·'));
-    if(target)target.click()
-   }
-  }));
- }
- btn.addEventListener('click',revealHomes);
- if(['#housing','#Y-YL-19'].includes(location.hash))revealHomes();
- window.addEventListener('hashchange',()=>{if(['#housing','#Y-YL-19'].includes(location.hash))revealHomes()});
-});
-</script></body></html>
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>HAVA Monitor | 朗天峰周邊監察</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="style.css?v=0.6.0"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script defer src="app.js?v=0.6.0"></script></head><body class="mapView" data-sheet="low">
+<header><h1>HAVA <span>MONITOR</span> <small>V0.6</small></h1><div class="syncBox"><span id="sync" role="status">正在讀取</span><button id="sourceErrors" hidden></button></div></header>
+<nav aria-label="主要功能"><button data-page="home" aria-current="page">地圖</button><button data-page="planning">規劃發展</button><button data-page="updates">最新動態</button><button data-page="sources">更多</button></nav>
+<main>
+<section id="workspace">
+<section id="mapArea">
+<div id="map" aria-label="朗天峰周邊地圖"></div>
+<div id="toolbar">
+<section id="controls"><div id="radius"><button data-radius="1" aria-pressed="true">1 km</button><button data-radius="3" aria-pressed="false">3 km</button><button data-radius="5" aria-pressed="false">5 km</button></div><p id="scope">居住環境</p></section>
+<select id="mode" aria-label="地圖模式"><option value="all">全部圖層</option><option value="life">居住環境</option><option value="future">未來發展</option><option value="traffic">交通基建</option><option value="community">社區配套</option><option value="env">規劃環評</option></select>
+<button id="settings" aria-expanded="false" aria-controls="options">圖層</button>
+</div>
+<div id="quick"><button id="showHousing">住宅</button><button id="resetMap">回中心</button><button id="expandMap" aria-pressed="false">全圖</button></div>
+<div id="options" hidden><div class="sectionhead"><strong>圖層及參考點</strong><button id="dismiss">關閉 ✕</button></div>
+<div id="layers"></div><div id="planReferences"></div>
+<p class="meta">A 官方範圍 · B 官方點位／路段 · C 圖則推算約址 · D 地標參考 · 未定位只列於清單</p></div>
+<div id="mapHint" role="status"></div>
+</section>
+<aside id="dock">
+<div id="pull"><button id="handle" aria-label="展開或收起清單"><span></span><strong id="dockTitle">工程及發展</strong></button><button id="collapse">收起</button></div>
+<section id="mapDetails" hidden><div class="mapdetailhead"><h2>項目詳情</h2><button id="closeDetails">返回清單 ✕</button></div><div id="mapDetailBody"></div></section>
+<div id="browse">
+<input id="search" type="search" placeholder="搜尋地點、工程或申請編號" aria-label="搜尋地點、工程或申請編號">
+<section id="stats" class="stats"></section>
+<details id="forecastBox"><summary>未來 7／30 日許可生效預告</summary><section id="forecast"></section></details>
+<section id="recordsArea"><h2 id="count"></h2>
+<details id="fine"><summary>分類、有效期及歷史紀錄</summary><div id="filters"></div><label for="permitFilter">CNP／XP 許可日期：</label> <select id="permitFilter"><option value="current">有效／即將生效／未確認</option><option value="valid">有效期內</option><option value="future">尚未生效</option><option value="expired">已過期</option><option value="unknown">日期未確認</option><option value="all">全部</option></select><label class="check"><input id="restored" type="checkbox"> 包括已恢復供水</label></details>
+<div id="records"></div><button id="moreRecords" type="button" hidden>顯示更多計劃</button><details id="unlocated"><summary>區域公告及未能精確定位的紀錄</summary><div id="regional"></div></details></section>
+</div></aside></section>
+<section id="other" hidden></section><section id="health" role="status" class="health"></section>
+</main>
+<footer>非官方社區資訊平台 · 位置及日期以官方文件為準 · 地圖 © OpenStreetMap contributors</footer>
+</body></html>
