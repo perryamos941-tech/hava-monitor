@@ -18,3 +18,7 @@ body:not(.mapView){padding-bottom:var(--bottom)}nav{position:fixed;top:auto;bott
 @media(max-width:760px){#toolbar button,#toolbar select{font-size:12px;padding:5px}#toolbar{max-width:calc(100% - 10px)}#radius button{padding-inline:5px}#mode{min-width:0}#mapHint{max-width:83%}}
 @media(max-width:370px){#toolbar button,#toolbar select{font-size:11px;padding-inline:3px}#radius{gap:0}}
 @media(max-height:500px) and (orientation:landscape){#quick{gap:2px;top:55px}#quick button{min-height:31px}#mapHint{max-width:60%}}
+
+#map .pinCaption{position:absolute;display:block;background:#fffffff7;border:1px solid #ffffff;border-radius:7px;box-shadow:0 1px 4px #11292842;white-space:nowrap;font:700 12px/22px system-ui;text-align:center;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#map .homePin>span{position:relative}
+.housingNote{background:#e5f3ec;border-radius:6px;padding:5px 8px;font-size:12px;color:#164941;margin-top:6px}
