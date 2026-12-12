@@ -1,7 +1,7 @@
 name: Hourly public data sync
 on:
   schedule:
-    - cron: '46 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -12,18 +12,44 @@ concurrency:
   group: hava-monitor-sync
   cancel-in-progress: false
 jobs:
+  layout:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m http.server 8765 --bind 127.0.0.1 &
+          python scripts/test_layout.py
   sync:
+    outputs:
+      due: ${{ steps.check.outputs.due }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - id: check
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, json, os
+          last=json.load(open('data/current.json')).get('last_schedule')
+          recent=last and (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<2700
+          print('due=no' if os.environ['GITHUB_EVENT_NAME']=='schedule' and recent else 'due=yes')
+          PY
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.due == 'yes'
         with:
           python-version: '3.12'
       - name: Enable official PDF text extraction
+        if: steps.check.outputs.due == 'yes'
         run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
       - run: python -m py_compile scripts/sync.py scripts/test_sync.py && python scripts/test_sync.py && node --check app.js && node scripts/test_app.js && python scripts/sync.py
+        if: steps.check.outputs.due == 'yes'
       - name: Save snapshot
+        if: steps.check.outputs.due == 'yes'
         run: |
           git config user.name 'hava-monitor[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -32,15 +58,18 @@ jobs:
           git pull --rebase origin main
           git push
       - name: Prepare website
+        if: steps.check.outputs.due == 'yes'
         run: |
           mkdir -p _site/data
           cp index.html style.css app.js _site/
           cp data/current.json _site/data/
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.due == 'yes'
         with:
           path: _site
   deploy:
     needs: sync
+    if: needs.sync.outputs.due == 'yes'
     runs-on: ubuntu-latest
     permissions:
       pages: write
