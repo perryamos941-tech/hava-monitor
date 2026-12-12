@@ -1,4 +1,4 @@
-name: Hourly public data sync
+name: HAVA public data sync
 on:
   schedule:
     - cron: '13 * * * *'
@@ -37,7 +37,7 @@ jobs:
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import datetime as dt, json, os
           last=json.load(open('data/current.json')).get('last_schedule')
-          recent=last and (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<2700
+          recent=last and (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<1200
           print('due=no' if os.environ['GITHUB_EVENT_NAME']=='schedule' and recent else 'due=yes')
           PY
       - uses: actions/setup-python@v5
