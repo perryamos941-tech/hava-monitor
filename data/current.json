@@ -6,9 +6,15 @@
       "event": "push",
       "failed": [],
       "count": 2803
+    },
+    {
+      "at": "2026-12-12T21:13:29.247762+00:00",
+      "event": "push",
+      "failed": [],
+      "count": 2803
     }
   ],
-  "run_id": "49026434545",
+  "run_id": "49026951795",
   "last_schedule_id": null,
   "feeds": {
     "房屋局 · 建屋預測": {
@@ -528,11 +534,25 @@
         "文件版本 f816a9ef9d4cc6fd"
       ],
       "period": ""
+    },
+    "發展局 · 中長期用地容量": {
+      "url": "https://www.devb.gov.hk/filemanager/tc/content_1322/2nd%20five%20year%20%28tc%29.pdf",
+      "rows": [
+        "文件文字版本 d043e54419a626fa52c4",
+        "請覆核用地容量 · 洪水橋／廈村新發展區餘下發展",
+        "請覆核用地容量 · 元朗攸洲路",
+        "請覆核用地容量 · 洪水橋／廈村新發展區4-6、4-22、4-28、5-16及5-17號地盤",
+        "請覆核用地容量 · 近丹桂村（部分）",
+        "請覆核用地容量 · 新田科技城第1C區（部分）",
+        "請覆核用地容量 · 天水圍天華路（部分）",
+        "請覆核用地容量 · 元朗南第二階段2.1、2.3、2.4及2.5號地盤"
+      ],
+      "period": ""
     }
   },
   "trigger": "push",
   "last_schedule": null,
-  "generated_at": "2026-12-12T21:08:11.161704+00:00",
+  "generated_at": "2026-12-12T21:13:29.247762+00:00",
   "records": [
     {
       "source": "城規會 · 處理中的規劃申請",
@@ -273590,7 +273610,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-21",
-      "title": "房委會建屋用地",
+      "title": "匯熙苑",
       "distance_m": 3751.6,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273622,7 +273642,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-22",
-      "title": "房委會建屋用地",
+      "title": "錦上路1號地盤第二期",
       "distance_m": 3885.5,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273654,7 +273674,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-23",
-      "title": "房委會建屋用地",
+      "title": "錦上路6號地盤第一期",
       "distance_m": 3487.9,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273686,7 +273706,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-34",
-      "title": "房委會建屋用地",
+      "title": "錦上路4a號地盤第一期",
       "distance_m": 3934.8,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273718,7 +273738,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-35",
-      "title": "房委會建屋用地",
+      "title": "錦上路6號地盤第二期",
       "distance_m": 3545.1,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273750,7 +273770,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-41",
-      "title": "房委會建屋用地",
+      "title": "朗風苑",
       "distance_m": 1821.2,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273782,7 +273802,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-53",
-      "title": "房委會建屋用地",
+      "title": "橫洲 A 號地盤",
       "distance_m": 1709.6,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273814,7 +273834,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-54",
-      "title": "房委會建屋用地",
+      "title": "錦上路4a號地盤第二期",
       "distance_m": 3842.5,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273846,7 +273866,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-63",
-      "title": "房委會建屋用地",
+      "title": "十八鄉路",
       "distance_m": 752.3,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273878,7 +273898,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-75",
-      "title": "房委會建屋用地",
+      "title": "天華路第一期",
       "distance_m": 4728.3,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273910,7 +273930,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-76",
-      "title": "房委會建屋用地",
+      "title": "元朗南2.2號地盤",
       "distance_m": 1077.7,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273942,7 +273962,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-90",
-      "title": "房委會建屋用地",
+      "title": "錦上路4a號地盤第三期",
       "distance_m": 3985.0,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -273974,7 +273994,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-95",
-      "title": "房委會建屋用地",
+      "title": "近丹桂村第一期",
       "distance_m": 3378.3,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274006,7 +274026,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-96",
-      "title": "房委會建屋用地",
+      "title": "近丹桂村第二期",
       "distance_m": 3453.0,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274038,7 +274058,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-98",
-      "title": "房委會建屋用地",
+      "title": "朗邊第二期",
       "distance_m": 1583.7,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274070,7 +274090,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-110",
-      "title": "房委會建屋用地",
+      "title": "朗邊第三期",
       "distance_m": 1665.6,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274102,7 +274122,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-116",
-      "title": "房委會建屋用地",
+      "title": "洪水橋/厦村新發展區4-3號地盤",
       "distance_m": 4451.6,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274134,7 +274154,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-117",
-      "title": "房委會建屋用地",
+      "title": "洪水橋/厦村新發展區4-4號地盤",
       "distance_m": 4551.6,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274166,7 +274186,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-118",
-      "title": "房委會建屋用地",
+      "title": "洪水橋/厦村新發展區4-5號地盤",
       "distance_m": 4618.5,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274198,7 +274218,7 @@
       "source": "空間數據 · 房委會",
       "category": "plan",
       "id": "空間數據 · 房委會:0-119",
-      "title": "房委會建屋用地",
+      "title": "洪水橋/厦村新發展區4-24號地盤",
       "distance_m": 3998.9,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274230,7 +274250,7 @@
       "source": "空間數據 · 房協",
       "category": "plan",
       "id": "空間數據 · 房協:0-11",
-      "title": "房協建屋用地",
+      "title": "洪水橋/厦村新發展區專用安置屋邨第二期",
       "distance_m": 3488.9,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274263,7 +274283,7 @@
       "source": "空間數據 · 房協",
       "category": "plan",
       "id": "空間數據 · 房協:0-24",
-      "title": "房協建屋用地",
+      "title": "元龍街",
       "distance_m": 849.5,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274296,7 +274316,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-3",
-      "title": "發展局建屋用地",
+      "title": "元朗永寧村",
       "distance_m": 2010.2,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274331,7 +274351,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-8",
-      "title": "發展局建屋用地",
+      "title": "元朗蠔洲路",
       "distance_m": 2134.2,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274366,7 +274386,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-15",
-      "title": "發展局建屋用地",
+      "title": "元朗十八鄉",
       "distance_m": 752.3,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274401,7 +274421,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-17",
-      "title": "發展局建屋用地",
+      "title": "元朗大旗嶺",
       "distance_m": 368.8,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274436,7 +274456,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-19",
-      "title": "發展局建屋用地",
+      "title": "天水圍天慈路",
       "distance_m": 2901.3,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274471,7 +274491,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-37",
-      "title": "發展局建屋用地",
+      "title": "洪水橋╱厦村新發展區  4-3、4-4、4-5、4-6、4-22、4-24、4-28、5-16 及 5-17 號地盤",
       "distance_m": 4569.2,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274506,7 +274526,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-38",
-      "title": "發展局建屋用地",
+      "title": "洪水橋╱厦村新發展區專用安置屋邨 (部分)",
       "distance_m": 3520.5,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274541,7 +274561,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-41",
-      "title": "發展局建屋用地",
+      "title": "朗邊 (部分)",
       "distance_m": 1598.2,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274576,7 +274596,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-42",
-      "title": "發展局建屋用地",
+      "title": "近丹桂村 (部分)",
       "distance_m": 3465.7,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274611,7 +274631,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-46",
-      "title": "發展局建屋用地",
+      "title": "天水圍天華路 (部分)",
       "distance_m": 4806.0,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274646,7 +274666,7 @@
       "source": "空間數據 · 發展局",
       "category": "plan",
       "id": "空間數據 · 發展局:0-50",
-      "title": "發展局建屋用地",
+      "title": "元朗南第二階段  2.1a、2.1b、2.3、2.4 及 2.5 號地盤",
       "distance_m": 1347.4,
       "status": "官方空間資料 · 另列，不與預測伙數相加",
       "details": {
@@ -274682,36 +274702,36 @@
     "EPD CNP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 213
     },
     "HyD XP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 2333
     },
     "TD Roadworks": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 0
     },
     "WSD Suspension": {
       "state": "已讀取 WSD curl",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 28,
-      "success_at": "2026-12-12T21:08:11.161704+00:00"
+      "success_at": "2026-12-12T21:13:29.247762+00:00"
     },
     "EPD EIA": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 4
     },
     "HyD XP Emergency": {
@@ -274731,56 +274751,56 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-      "success_at": "2026-12-12T21:08:11.161704+00:00"
+      "success_at": "2026-12-12T21:13:29.247762+00:00"
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm"
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm"
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246"
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
     },
@@ -274789,116 +274809,123 @@
       "url": "https://www.cedd.gov.hk/"
     },
     "城規會 · 處理中的規劃申請": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.tpb.gov.hk/tc/plan_application/application_comment.html",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 181
     },
     "房屋局 · 建屋預測": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 24,
       "state": "自動擷取 "
     },
     "地政總署 · 收地公告": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2026.html",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 11,
       "state": "自動擷取 "
     },
     "地政總署 · 賣地招標": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 0,
       "state": "自動擷取 "
     },
     "屋宇署 · 已批新建樓宇圖則": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://portal.csdi.gov.hk/server/services/common/bd_rcd_1629267205235_1286/MapServer/WFSServer?service=wfs&request=GetFeature&typename=BDMD53&outputFormat=CSV",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 229,
       "state": "自動擷取 "
     },
     "城規會 · 季度審議結果": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.ozp.tpb.gov.hk/api/APPStatistic?year=2026&quarter=3&type=xml",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 197,
       "state": "自動擷取 2026 Q3"
     },
     "十八鄉及大旗嶺 · 收地公報": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.info.gov.hk/gia/general/202607/16/P2026071600267.htm",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "私樓 · 元朗改劃公告": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000195.htm",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "恆香旁 · Y/YL/19 原方案": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "筱廬 · A/YL/302 原方案": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/A_YL_302/A_YL_302_MainPaper.pdf",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1,
       "state": "指定文件變更監察"
     },
     "Watch CEDD CV/2026/01": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.info.gov.hk/gia/general/202605/22/P2026052200374.htm",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/04": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.info.gov.hk/gia/general/202609/25/P2026092500218.htm",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1
     },
     "Watch HyD Long Ping": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://www.hyd.gov.hk/tc/our_projects/walkability_projects/district_facilities/long_ping/index.html",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 1
     },
     "空間數據 · 房委會": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 20
     },
     "空間數據 · 房協": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672734160466_43745",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 2
     },
     "空間數據 · 發展局": {
-      "checked_at": "2026-12-12T21:08:11.161704+00:00",
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
       "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T21:08:11.161704+00:00",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
       "count": 11
+    },
+    "發展局 · 中長期用地容量": {
+      "checked_at": "2026-12-12T21:13:29.247762+00:00",
+      "url": "https://www.devb.gov.hk/filemanager/tc/content_1322/2nd%20five%20year%20%28tc%29.pdf",
+      "success_at": "2026-12-12T21:13:29.247762+00:00",
+      "count": 8,
+      "state": "指定文件變更監察"
     }
   },
   "changes": [
