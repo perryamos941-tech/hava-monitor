@@ -382,8 +382,8 @@ def project_key(r):
         p=get(d,'PLAN_ID','XP_NO','PERMIT_NO','PERMIT_NUMBER')
         if p:return 'HyD XP:'+p.strip()
     if r.get('category')=='cnp':
-        p=get(d,'許可證')
-        if p:return 'EPD CNP:'+p.strip()
+        p=d.get('許可證','')
+        if p:return 'EPD CNP:'+str(p).strip()
     return r['id']
 def project_signatures(records):
     groups={}
