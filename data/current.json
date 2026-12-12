@@ -1,6 +1,6 @@
 {
   "version": "0.4",
-  "generated_at": "2026-12-12T11:21:26.541605+00:00",
+  "generated_at": "2026-12-12T11:28:21.843617+00:00",
   "records": [
     {
       "source": "城規會 · 處理中的規劃申請",
@@ -8605,6 +8605,31 @@
         "CAUSE_ZHT": "緊急維修水管工程",
         "STATUS": "Supply resumed",
         "STATUS_ZHT": "供水已恢復"
+      },
+      "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
+    },
+    {
+      "source": "WSD Suspension",
+      "category": "wsd",
+      "id": "WSD Suspension:2026121217086",
+      "title": "兆康苑第三期、第四期",
+      "distance_m": null,
+      "status": "官方暫停供水通告；須核對受影響地址及日期",
+      "details": {
+        "SUSPENSION_ID": "2026121217086",
+        "WATER_TYPE_DESCRIPTION": "Salt Water",
+        "WATER_TYPE_DESCRIPTION_ZHT": "鹹水",
+        "DISTRICT_ENG": "Tuen Mun",
+        "DISTRICT_ZHT": "屯門區",
+        "NATURE_DESCRIPTION": "Emergency",
+        "NATURE_DESCRIPTION_ZHT": "緊急停水",
+        "SUSPENSION_DATE_TIME": "12-12-2026 18:00",
+        "LONG_ADDRESS": "PHASE 3, 4 SIU HONG COURT",
+        "LONG_ADDRESS_ZHT": "兆康苑第三期、第四期",
+        "CAUSE": "Emergency repairing of water main/installation",
+        "CAUSE_ZHT": "緊急維修水管工程",
+        "STATUS": "Supply being suspended",
+        "STATUS_ZHT": "現正停水"
       },
       "url": "https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
     },
@@ -273176,36 +273201,36 @@
     "EPD CNP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 213
     },
     "HyD XP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 2333
     },
     "TD Roadworks": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 0
     },
     "WSD Suspension": {
       "state": "已讀取 WSD curl",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
-      "count": 34,
-      "success_at": "2026-12-12T11:21:26.541605+00:00"
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
+      "count": 35,
+      "success_at": "2026-12-12T11:28:21.843617+00:00"
     },
     "EPD EIA": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 4
     },
     "TPB": {
@@ -273233,56 +273258,56 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 1
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-      "success_at": "2026-12-12T11:21:26.541605+00:00"
+      "success_at": "2026-12-12T11:28:21.843617+00:00"
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 1,
       "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm"
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 1,
       "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm"
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246"
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 1,
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
     },
@@ -273291,14 +273316,20 @@
       "url": "https://www.cedd.gov.hk/"
     },
     "城規會 · 處理中的規劃申請": {
-      "checked_at": "2026-12-12T11:21:26.541605+00:00",
+      "checked_at": "2026-12-12T11:28:21.843617+00:00",
       "url": "https://www.tpb.gov.hk/tc/plan_application/application_comment.html",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T11:21:26.541605+00:00",
+      "success_at": "2026-12-12T11:28:21.843617+00:00",
       "count": 181
     }
   },
   "changes": [
+    {
+      "at": "2026-12-12T11:28:21.843617+00:00",
+      "action": "新增",
+      "title": "兆康苑第三期、第四期",
+      "project_id": "WSD Suspension:2026121217086"
+    },
     {
       "at": "2026-12-12T10:55:14.963301+00:00",
       "action": "新增",
