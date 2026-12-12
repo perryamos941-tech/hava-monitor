@@ -285,16 +285,15 @@ def enrich_xp(r):
 def parse_water_csv(raw,url,district=None):
     try:decoded=raw.decode('utf-8-sig')
     except UnicodeDecodeError:decoded=raw.decode('big5hkscs')
-    reader=csv.DictReader(io.StringIO(decoded));fields=reader.fieldnames or []
+    delimiter='|' if decoded.partition('\n')[0].count('|')>=2 else ','
+    reader=csv.DictReader(io.StringIO(decoded),delimiter=delimiter);fields=reader.fieldnames or []
     address_fields=[f for f in fields if re.search(r'address|location|premises|street|building|affected|地址|地點|樓宇|街道|受影響',f,re.I)]
     date_fields=[f for f in fields if re.search(r'date|time|start|end|from|until|日期|時間|開始|完結',f,re.I)]
     if not address_fields or not date_fields:raise ValueError('water suspension CSV address/date fields not verified')
     out=[]
     for row in reader:
         if not any(str(v or '').strip() for v in row.values()):continue
-        if None in row:
-            print('WSD CSV structure',fields, list(row.values())[:20].__repr__()[:650])
-            raise ValueError('malformed water suspension CSV row')
+        if None in row or None in row.values():raise ValueError('malformed water suspension CSV row')
         d={str(k):str(v) for k,v in row.items() if v is not None and str(v).strip()}
         if not district and not (LOCAL.search(flatten(d)) or re.search(r'tuen mun|屯門',flatten(d),re.I)):continue
         title=get(d,'LONG_ADDRESS_ZHT','LONG_ADDRESS') or next((d[f] for f in address_fields if d.get(f)),None)
