@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.2.1 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.3 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -90,11 +90,14 @@ def cnp():
         if not fs or not d.get('exceededTransferLimit',False) and len(fs)<500:return [x for x in out if x]
     raise ValueError('CNP pagination limit reached')
 def category(s):
-    if re.search(r'water\s*(main|pipe|supply)|\b(?:FW|SW)\s+PIPE\b|水管|供水|水務署|water supplies',s,re.I):return 'water'
+    # Generic cable ducts cannot establish whether they carry power or telecom.
+    if re.search(r'water\s*(main|pipe|supply|works)|\b(?:FW|SW)\s+PIPE\b|水管|供水|水務署|water supplies',s,re.I):return 'water'
     if re.search(r'telecom|fibre|fiber|光纖|電訊|電話',s,re.I):return 'telecom'
     if re.search(r'power|electric|clp|\b(?:HV|LV)\s+CABLE\b|電纜|電力|中電|電欖',s,re.I):return 'power'
     if re.search(r'sewer|drain|渠務|污水|雨水渠',s,re.I):return 'drain'
-    if re.search(r'road\s*(works|improvement|re-alignment|repair|resurfacing)|道路維修|道路改善',s,re.I):return 'road'
+    if re.search(r'road\s*(works|construction|improvement|re-alignment|repair|resurfacing)|cold milling|resurfacing|\bRN DEFECTS\b|road collapse|road subsidence|道路維修|道路改善',s,re.I):return 'road'
+    if re.search(r'\bgas\b|煤氣',s,re.I):return 'gas'
+    if re.search(r'\bcable\b|\bducts?\b|jointing chamber|lead-in ducts',s,re.I):return 'cable'
     return 'xp'
 def rows(d):
     if isinstance(d,list) and all(isinstance(x,dict) for x in d):return d
@@ -265,25 +268,38 @@ def enrich_xp(r):
     r['permit_status']=status
     r['status']='准許日期：'+{'valid':'有效期內','future':'尚未生效','expired':'已過期','unknown':'日期未確認'}[status]+'；不代表實際施工'
     return r
+def parse_water_csv(raw,url,district=None):
+    reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')));fields=reader.fieldnames or []
+    address_fields=[f for f in fields if re.search(r'address|location|premises|street|building|affected|地址|地點|樓宇|街道|受影響',f,re.I)]
+    date_fields=[f for f in fields if re.search(r'date|time|start|end|from|until|日期|時間|開始|完結',f,re.I)]
+    if not address_fields or not date_fields:raise ValueError('water suspension CSV address/date fields not verified')
+    out=[]
+    for row in reader:
+        if not any(str(v or '').strip() for v in row.values()):continue
+        if None in row:raise ValueError('malformed water suspension CSV row')
+        d={str(k):str(v) for k,v in row.items() if v is not None and str(v).strip()}
+        if not district and not LOCAL.search(flatten(d)):continue
+        title=next((d[f] for f in address_fields if d.get(f)),None)
+        if not title:raise ValueError('water suspension notice missing affected address')
+        if not any(d.get(f) for f in date_fields):raise ValueError('water suspension notice missing dates')
+        rec=record('WSD Suspension','wsd',hashid(title+'|'+flatten(d)),title,d,url,coord(d),status='官方暫停供水通告；須核對受影響地址及日期',regional=True)
+        if rec:out.append(rec)
+    return out
 def district_csv_notices(url,district):
     u=urllib.parse.urlsplit(url)
     if u.scheme!='https' or u.hostname!='www.esd.wsd.gov.hk' or not re.fullmatch(r'/wsms_open_data/WSMS_OPEN_DATA\((?:YL|TM)\)\.csv',u.path):
         raise ValueError('unrecognised district CSV URL')
-    raw=fetch(url).decode('utf-8-sig')
-    reader=csv.DictReader(io.StringIO(raw));fields=reader.fieldnames or []
-    if not any(re.search(r'address|location|premises|street|building|affected|地址|地點|樓宇|街道|受影響',f,re.I) for f in fields) or not any(re.search(r'date|time|start|end|from|until|日期|時間|開始|完結',f,re.I) for f in fields):
-        raise ValueError('water suspension CSV address/date fields not verified')
-    out=[]
-    for a in reader:
-        if not any(str(v or '').strip() for v in a.values()):continue
-        if None in a:raise ValueError('malformed water suspension CSV row')
-        d={str(k):str(v) for k,v in a.items() if v is not None and str(v).strip()}
-        title=get(d,'Affected Address','Address','Location','Premises','Street','Building','AffectedArea','受影響地址','地址','地點') or district+' 暫停供水通告'
-        out.append(record('WSD Suspension','wsd',hashid(url+'|'+flatten(d)),title,d,url,coord(d),status='官方暫停供水通告；須核對受影響地址及日期',regional=True))
-    return [x for x in out if x]
+    return parse_water_csv(fetch(url),url,district)
 def wsd_primary():
-    # Administrative district polygons are CSV directories, not actual outage locations.
-    return [r for code,district in [('YL','元朗區'),('TM','屯門區')] for r in district_csv_notices('https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA('+code+').csv',district)]
+    # Full dataset first, then official DATA.GOV.HK filter API, then both district CSVs.
+    # Never bypass TLS or treat the district index as an outage.
+    errors=[]
+    api='https://api.data.gov.hk/v2/filter?'+urllib.parse.urlencode({'q':json.dumps({'resource':WSD,'format':'csv'})})
+    for url in (WSD,api):
+        try:return parse_water_csv(fetch(url),url)
+        except Exception as e:errors.append(str(e)[:100])
+    try:return [r for code,district in [('YL','元朗區'),('TM','屯門區')] for r in district_csv_notices('https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA('+code+').csv',district)]
+    except Exception as e:raise ValueError('WSD direct / official API / district: '+' | '.join(errors+[str(e)[:100]]))
 class Blocks(HTMLParser):
     """Collect bounded document blocks and their original links; never invent locations."""
     tags={'tr','li','article','section','div','p'}
@@ -321,7 +337,9 @@ def eia_v2(source,cat,url):
         u=url if page==1 else url+'&page='+str(page)
         p=Blocks(u);p.feed(fetch(u).decode('utf-8',errors='replace'))
         text=' '.join(s for s,_ in p.blocks)
-        if re.search(r'EIAO Application Documents|Public Inspection|Environmental Impact Assessment',text,re.I):recognized=True
+        if cat=='ep':
+            if re.search(r'\bAEP-\d+/\d{4}\b',text,re.I) and re.search(r'Environmental Permits|Application No\.|Project Title',text,re.I):recognized=True
+        elif re.search(r'EIAO Application Documents|Public Inspection|Environmental Impact Assessment',text,re.I):recognized=True
         if not p.blocks:raise ValueError('EIA content unavailable')
         for s,links in sorted(p.blocks,key=lambda x:len(x[0])):
             if not LOCAL.search(s):continue
@@ -329,10 +347,11 @@ def eia_v2(source,cat,url):
             if not links:continue
             ids=re.findall(r'\b(?:AEIAR|EIA|VEP|AEP|EP|ESB)-\d[\w/-]*',s,re.I)
             if len(set(ids))>4:continue
+            if cat=='ep' and not re.search(r'\bAEP-\d+/\d{4}\b',s,re.I):continue
             if cat!='notice' and not ids:continue
             if cat=='notice' and not any('/adver/adv' in l for l in links):continue
             link=next((l for l in links if '/adver/adv' in l),links[0])
-            rid=ids[0] if ids else hashid(link)
+            rid=next((x for x in ids if x.upper().startswith('AEP-')),ids[0] if ids else hashid(link)) if cat=='ep' else ids[0] if ids else hashid(link)
             if rid in out:continue
             title=s[:240]
             out[rid]=record(source,cat,rid,title,{'官方內容摘要':s[:1800],'覆蓋':'最新最多三頁；區域關鍵字配對，非完整登記冊'},link,status='須核對官方文件及公告期限',regional=True)
@@ -357,8 +376,37 @@ def watched(item):
 def reference_records():
     return [record('Reference links',cat,rid,title,{'資料性質':'2026-12-12 核對的官方文件入口；未核實精確位置，不屬自動同步結果'},url,status=status,regional=True) for rid,cat,title,url,status in WATCH]
 
+def project_key(r):
+    d=r.get('details',{})
+    if r.get('source','').startswith('HyD XP'):
+        p=get(d,'PLAN_ID','XP_NO','PERMIT_NO','PERMIT_NUMBER')
+        if p:return 'HyD XP:'+p.strip()
+    if r.get('category')=='cnp':
+        p=get(d,'許可證')
+        if p:return 'EPD CNP:'+p.strip()
+    return r['id']
+def project_signatures(records):
+    groups={}
+    for r in records:
+        k=project_key(r);d=r.get('details',{})
+        # Do not count derived status, category, formatting, or transient object IDs as real changes.
+        purpose=get(d,'XP_Purpose','PURPOSE','WORKS_TYPE','WORK_TYPE','EXCAVATION_PURPOSE','Description')
+        stable=get(d,'REF_ID_1','LINE_ID','POINT_ID','POLY_ID') if r.get('source','').startswith('HyD XP') else ''
+        fields={'segment':stable,'purpose':' '.join(purpose.lower().split()),'from':r.get('valid_from'),'to':r.get('valid_to'),'geometry':r.get('geometry'),'lat':r.get('lat'),'lon':r.get('lon')}
+        if not r.get('source','').startswith('HyD XP'):
+            fields['details']=d
+        sig=json.dumps(fields,sort_keys=True,ensure_ascii=False,separators=(',',':'))
+        groups.setdefault(k,{'title':r['title'],'parts':set()})['parts'].add(sig)
+    return groups
+def project_changes(before,after,now):
+    a,b=project_signatures(before),project_signatures(after);out=[]
+    for k in sorted(a.keys()|b.keys()):
+        if k in a and k in b and a[k]['parts']==b[k]['parts']:continue
+        action='新增' if k not in a else '來源不再列出（非完工證明）' if k not in b else '資料變更'
+        out.append({'at':now,'action':action,'title':(b.get(k) or a[k])['title'],'project_id':k})
+    return out
 def main():
-    old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=list(old.get('changes',[]))
+    old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
     jobs=[('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
@@ -372,12 +420,10 @@ def main():
             items,error=futures[name].result()
             if error is not None:raise ValueError(error)
             unique={r['id']:r for r in items};rr=list(unique.values());result.extend(rr);status.update(state='已同步（來源格式仍須驗收）',success_at=NOW,count=len(rr));status.pop('error',None)
-            for r in rr:
-                if r['id'] not in prev or r!=prev[r['id']]:changes.insert(0,{'at':NOW,'action':'新增' if r['id'] not in prev else '資料變更','title':r['title']})
-            for r in prior:
-                if r['id'] not in unique:changes.insert(0,{'at':NOW,'action':'來源不再列出（非完工證明）','title':r['title']})
+            if old.get('version')=='0.3':changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
-            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:250]);print(name,repr(exc))
+            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料',error=str(exc)[:250],count=len(prior))
+            if not prior:status.pop('success_at',None);print(name,repr(exc))
     retired={'HyD XP Emergency','HyD XP Small works','HyD XP Capital works','HyD XP Extension'}
     for name in retired:
         if name in sources:sources[name]['state']='已合併至 HyD XP；舊紀錄保留至新來源成功';sources[name].pop('error',None)
@@ -387,5 +433,5 @@ def main():
     present={r['url'] for r in result}
     result.extend(r for r in reference_records() if r['url'] not in present)
     sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
-    payload={'version':'0.2.1','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'version':'0.3','generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
