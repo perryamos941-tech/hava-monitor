@@ -22,7 +22,12 @@ function card(r){const d=el('details',undefined,'item');d.append(el('summary',re
   [...$('filters').children].find(b=>b.textContent===labels.plan).click();setPage('map');requestAnimationFrame(()=>focusHousing(r))
  };d.append(go,el('p'))}
 }d.append(el('p',modeFor(r),'meta'));
-if(r===scheme4)d.append(safeLink('https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf','城規會 Y/YL/19 原方案'),el('p'),safeLink('https://www.hk01.com/%E5%9C%B0%E7%94%A2%E6%A8%93%E5%B8%82/1092605/%E6%96%B0%E4%B8%96%E7%95%8C%E5%85%83%E6%9C%97%E6%81%86%E9%A6%99%E8%A3%BD%E9%A4%85%E5%BB%A0%E6%97%81%E9%96%92%E7%BD%AE30%E5%B9%B4%E5%9C%B0%E7%9A%AE-%E7%94%B3%E5%BB%BA1116%E4%BC%99-%E8%A6%8F%E5%8A%83%E7%BD%B2%E4%B8%8D%E5%8F%8D%E5%B0%8D','香港01 報道'),el('p'));
+if(r.housing||r===siuLo){
+ const key=r===siuLo?'筱廬 · A/YL/302 原方案':r.id==='housing:SPHR'?forecastKey:r.url===publicNotice?'十八鄉及大旗嶺 · 收地公報':'私樓 · 元朗改劃公告';
+ const feed=data.feeds?.[key],src=data.sources?.[key];
+ if(feed){const detail=el('details',undefined,'item');detail.append(el('summary','官方追蹤 · '+(src?.error?'沿用舊資料':time(src?.success_at))),...feed.rows.map(v=>el('p',v)),safeLink(feed.url,'查看監察文件'));d.append(detail)}
+}
+if(r===scheme4)d.append(safeLink('https://www.tpb.gov.hk/en/whats_new/Gist_Decision/757_rpc_Gist_e.pdf','2025-01-10 城規會決定摘要'),el('p'),safeLink('https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf','城規會 Y/YL/19 原方案'),el('p'),safeLink('https://www.hk01.com/%E5%9C%B0%E7%94%A2%E6%A8%93%E5%B8%82/1092605/%E6%96%B0%E4%B8%96%E7%95%8C%E5%85%83%E6%9C%97%E6%81%86%E9%A6%99%E8%A3%BD%E9%A4%85%E5%BB%A0%E6%97%81%E9%96%92%E7%BD%AE30%E5%B9%B4%E5%9C%B0%E7%9A%AE-%E7%94%B3%E5%BB%BA1116%E4%BC%99-%E8%A6%8F%E5%8A%83%E7%BD%B2%E4%B8%8D%E5%8F%8D%E5%B0%8D','香港01 報道'),el('p'));
 if(r.plan)d.append(safeLink(r.plan,r.url===publicNotice?'開啟地政總署收地圖（PDF）':'開啟區議會位置圖（PDF）'),el('p'));if(r.url)d.append(safeLink(r.url,'查閱官方資料'));return d}
 function projectKey(r){const d=r.details||{};if(r.source?.startsWith('HyD XP')){const p=d.PLAN_ID||d.XP_NO||d.PERMIT_NO||d.PERMIT_NUMBER;if(p)return 'HyD XP:'+String(p).trim()}if(r.category==='cnp'&&d['許可證'])return 'EPD CNP:'+String(d['許可證']).trim();return r.id}
 function groups(rs){const g=new Map();for(const r of rs){const k=projectKey(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)}return [...g.values()].map(parts=>({parts,first:parts[0],distance:Math.min(...parts.map(x=>x.distance_m??Infinity))})).sort((a,b)=>a.distance-b.distance)}
@@ -51,7 +56,7 @@ const housingPlans=[
 ].map(([id,title,type,loc,status,url,plan])=>({id:'housing:'+id,category:'plan',source:'房屋規劃專題',title,status,url,plan,housing:true,distance_m:null,details:{用途分類:'住宅、'+type,地點:loc,房屋類別:type==='公營房屋'?'公營房屋（未公布公屋或居屋分配）':type,資料性質:'2026-12-12 人工核對官方文件，非即時更新。未核實地界，不計入半徑統計。'}}));
 const scheme4=housingPlans.find(r=>r.id==='housing:RA9');
 scheme4.title='恆香製餅廠西面 · 十八鄉路與大樹下東路交界 · 私樓原方案 1,116 伙';
-Object.assign(scheme4.details,{改劃申請:'Y/YL/19 · 住宅（甲類）9',原方案:'新世界發展 · 1116 伙 · 兩期各一幢，29 至 35 層。屬示意方案，最終伙數及開工日待核實。',進度:'2025-01-10 規劃署原則上不反對。2026-04-10 政府公布核准圖，確認住宅改劃。'});
+Object.assign(scheme4.details,{改劃申請:'Y/YL/19 · 住宅（甲類）9',原方案:'新世界發展 · 1116 伙 · 兩期各一幢，29 至 35 層。屬示意方案，最終伙數及開工日待核實。',進度:'2025-01-10 城規會鄉郊及新市鎮規劃小組委員會部分同意申請。2026-04-10 政府公布核准圖，確認住宅改劃。'});
 const forecastKey='房屋局 · 建屋預測';
 function applyHousingFeed(){
  const row=data.feeds?.[forecastKey]?.rows?.[0],home=housingPlans[2];
