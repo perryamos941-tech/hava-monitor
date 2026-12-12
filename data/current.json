@@ -1,6 +1,6 @@
 {
-  "version": "0.3",
-  "generated_at": "2026-12-12T09:58:27.820281+00:00",
+  "version": "0.3.1",
+  "generated_at": "2026-12-12T10:26:18.994337+00:00",
   "records": [
     {
       "source": "EPD CNP",
@@ -268960,6 +268960,20 @@
       "url": "https://www.epd.gov.hk/eia/en/adver/adv.php?id=6502&type=EIA"
     },
     {
+      "source": "Watch CEDD YL/2024/03",
+      "category": "road",
+      "id": "Watch CEDD YL/2024/03:CEDD YL/2024/03",
+      "title": "大旗嶺路及元政路道路改善工程",
+      "distance_m": null,
+      "status": "官方合約資料；實際進度以部門資料為準",
+      "details": {
+        "資料性質": "官方合約專節；未核實工程精確邊界",
+        "官方合約摘要": "YL/2024/03 - Yuen Long South New Development Area Second Phase Development - Contract 5 - Road Improvement Works at Tai Kei Leng Road and Yuen Ching Road Scope: (a) site clearance and formation (including land decontamination works), together with the provision of associated engineering infrastructure; (b) re-alignment and widening of the existing Tai Kei Leng Road; (c) extension of the existing Yuen Ching Road to connect Long Ho Road; (d) construction of associated works including Pai Laus, noise barriers, junction improvement works, cycle tracks, footpaths, water supply system, sewerage system, drainage system, nullah deckings, slope works, retaining walls, landscaping works, electrical and mechanical works and other ancillary works; and (e) implementation of environmental mitigation measures for the works mentioned above. Commencement Date: 18 June 2026 Completion Date: 2029 Contract Sum: $301.78 million Contractor: Tung Lee Civil Engineering Limited",
+        "頁面文字指紋": "854befbd3bca515e8a64"
+      },
+      "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
+    },
+    {
       "source": "Watch CEDD YLS Phase 2",
       "category": "plan",
       "id": "Watch CEDD YLS Phase 2:CEDD YLS Phase 2",
@@ -269023,54 +269037,42 @@
         "頁面文字指紋": "805816058941993fe73f"
       },
       "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
-    },
-    {
-      "source": "Reference links",
-      "category": "road",
-      "id": "Reference links:CEDD YL/2024/03",
-      "title": "大旗嶺路及元政路道路改善工程",
-      "distance_m": null,
-      "status": "工程合約已批出；實際進度以部門資料為準",
-      "details": {
-        "資料性質": "2026-12-12 核對的官方文件入口；未核實精確位置，不屬自動同步結果"
-      },
-      "url": "https://www.cedd.gov.hk/eng/tender-notices/contracts/contracts-awarded/index-id-2408.html"
     }
   ],
   "sources": {
     "EPD CNP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
       "count": 213
     },
     "HyD XP": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
       "count": 2333
     },
     "TD Roadworks": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
       "count": 0
     },
     "WSD Suspension": {
-      "state": "同步失敗；保留上次成功資料",
+      "state": "同步失敗；未有可用資料",
       "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "count": 0,
-      "error": "WSD direct / official API / district: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)> | HTTP Error 422:  | <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:"
+      "error": "direct: <urlopen error timed out> | curl HTTPS: curl: curl: (28) Connection timed out after 8002 milliseconds\n | DATA.GOV.HK: HTTP Error 422:  | district: <urlopen error timed out>"
     },
     "EPD EIA": {
       "state": "已同步（來源格式仍須驗收）",
       "url": "https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
       "count": 4
     },
     "TPB": {
@@ -269098,57 +269100,70 @@
       "state": "已合併至 HyD XP；舊紀錄保留至新來源成功"
     },
     "EPD EP": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
       "count": 1
     },
     "EPD Public inspection": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
       "count": 1
     },
     "Watch CEDD YL/2024/03": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
-      "state": "同步失敗；保留上次成功資料",
-      "error": "HTTP Error 404: Not Found",
-      "count": 0
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
+      "state": "已同步（來源格式仍須驗收）",
+      "count": 1,
+      "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
+      "success_at": "2026-12-12T10:26:18.994337+00:00"
     },
     "Watch CEDD YLS Phase 2": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
-      "count": 1
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
+      "count": 1,
+      "url": "https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html"
     },
     "Watch TPB S/YL/29": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
-      "count": 1
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
+      "count": 1,
+      "url": "https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm"
     },
     "Watch TPB 2026-12-11": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
-      "count": 1
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
+      "count": 1,
+      "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm"
     },
     "Watch EPD AEIAR-215/2017": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
-      "count": 1
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
+      "count": 1,
+      "url": "https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246"
     },
     "Watch EPD YLS EPP": {
-      "checked_at": "2026-12-12T09:58:27.820281+00:00",
+      "checked_at": "2026-12-12T10:26:18.994337+00:00",
       "state": "已同步（來源格式仍須驗收）",
-      "success_at": "2026-12-12T09:58:27.820281+00:00",
-      "count": 1
+      "success_at": "2026-12-12T10:26:18.994337+00:00",
+      "count": 1,
+      "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm"
     },
     "Reference links": {
       "state": "人工核對官方入口；非實時數據",
       "url": "https://www.cedd.gov.hk/"
     }
   },
-  "changes": []
+  "changes": [
+    {
+      "at": "2026-12-12T10:26:18.994337+00:00",
+      "action": "新增",
+      "title": "大旗嶺路及元政路道路改善工程",
+      "project_id": "Watch CEDD YL/2024/03:CEDD YL/2024/03"
+    }
+  ]
 }
