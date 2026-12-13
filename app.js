@@ -115,7 +115,8 @@ function futureLimit(days){const d=new Date(hkToday()+'T00:00:00Z');d.setUTCDate
 function staleHours(s){return s.interval_minutes===1440?27:s.interval_minutes===30?1.5:3}
 function health(s){if(s.error)return s.success_at?'失敗／保留舊資料':'失敗／無可用資料';if(!s.success_at)return s.state||'未接駁';const hrs=(Date.now()-Date.parse(s.success_at))/3600000;return hrs>staleHours(s)?'同步逾時（超過 '+staleHours(s)+' 小時）':s.count===0?'已檢查／零項，需核查':'最近同步成功'}
 function errorSources(sources){return Object.entries(sources||{}).filter(([,s])=>s.error)}
-function renderHealth(){const failures=errorSources(data.sources);$('sourceErrors').hidden=!failures.length;$('sourceErrors').textContent='查看 '+failures.length+' 個失敗來源';const entries=Object.entries(data.sources||{}),fresh=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))<=staleHours(s)*3600000).length;const failed=entries.filter(([,s])=>s.error).length,stale=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))>staleHours(s)*3600000).length;$('health').textContent=loadError?'網頁資料讀取失敗；顯示上次資料':entries.length?'來源健康：'+fresh+' 最近成功 · '+failed+' 失敗 · '+stale+' 逾時；未接駁／人工參考另列於資料來源':'尚未取得資料來源';$('health').append(el('div',scheduleText()));$('mapHint').textContent=(loadError?'讀取失敗 · ':data.generated_at&&Date.now()-Date.parse(data.generated_at)>10800000?'⚠ 超過 3 小時未更新 · ':!data.last_schedule?'排程待驗證 · ':Date.now()-Date.parse(data.last_schedule)>10800000?'排程逾時 · ':'')+(stale?'資料逾時 · ':'')+(radius===.5?'500 m':radius+' km')+' · '+($('mode').value==='future'?'官方點位 '+homesInView.filter(r=>r.pin).length+' · 方形約址 '+homesInView.filter(r=>!r.pin).length:'點選標記看詳情');$('health').classList.toggle('warn',loadError||failed>0||stale>0||!data.last_schedule||Date.now()-Date.parse(data.last_schedule)>10800000)}
+function lastAuto(){return [data.last_schedule,data.last_backup].filter(Boolean).sort().pop()}
+function renderHealth(){const failures=errorSources(data.sources);$('sourceErrors').hidden=!failures.length;$('sourceErrors').textContent='查看 '+failures.length+' 個失敗來源';const entries=Object.entries(data.sources||{}),fresh=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))<=staleHours(s)*3600000).length;const failed=entries.filter(([,s])=>s.error).length,stale=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))>staleHours(s)*3600000).length;$('health').textContent=loadError?'網頁資料讀取失敗；顯示上次資料':entries.length?'來源健康：'+fresh+' 最近成功 · '+failed+' 失敗 · '+stale+' 逾時；未接駁／人工參考另列於資料來源':'尚未取得資料來源';$('health').append(el('div',scheduleText()));$('mapHint').textContent=(loadError?'讀取失敗 · ':data.generated_at&&Date.now()-Date.parse(data.generated_at)>10800000?'⚠ 超過 3 小時未更新 · ':!lastAuto()?'排程待驗證 · ':Date.now()-Date.parse(lastAuto())>10800000?'排程逾時 · ':lastAuto()===data.last_backup?'備援同步 · ':'')+(stale?'資料逾時 · ':'')+(radius===.5?'500 m':radius+' km')+' · '+($('mode').value==='future'?'官方點位 '+homesInView.filter(r=>r.pin).length+' · 方形約址 '+homesInView.filter(r=>!r.pin).length:'點選標記看詳情');$('health').classList.toggle('warn',loadError||failed>0||stale>0||!lastAuto()||Date.now()-Date.parse(lastAuto())>10800000)}
 function eveGroups(records,km,day=futureLimit(1)){
  return groups(records.filter(r=>isPermit(r)&&Number.isFinite(r.distance_m)&&r.distance_m>=0&&r.distance_m<=km*1000&&period(r)[0]===day))
 }
@@ -316,8 +317,8 @@ function review(host){
  host.append(b)
 }
 function historyPanel(host){
- const rows=(data.history||[]).filter(x=>Date.now()-Date.parse(x.at)<604800000),scheduled=rows.filter(x=>x.event==='schedule');
- const b=el('details',undefined,'review');b.open=true;b.append(el('summary','近 7 日 · 已保存同步 '+rows.length+' 次 · 排程 '+scheduled.length+' 次'),
+ const rows=(data.history||[]).filter(x=>Date.now()-Date.parse(x.at)<604800000),scheduled=rows.filter(x=>['schedule','watchdog'].includes(x.event));
+ const b=el('details',undefined,'review');b.open=true;b.append(el('summary','近 7 日 · 已保存同步 '+rows.length+' 次 · 自動同步 '+scheduled.length+' 次'),
  el('p',rows.length?'無來源報錯 '+rows.filter(x=>!x.failed.length).length+' 次（'+Math.round(100*rows.filter(x=>!x.failed.length).length/rows.length)+'%）':'未有新版本執行紀錄'),
  el('p','只計已寫入的快照。未觸發、中止或未部署的工作請到 GitHub 查閱。','meta'));
  for(const r of rows.slice().reverse())b.append(el('p',time(r.at)+' · '+({push:'提交',schedule:'排程',watchdog:'備援排程',workflow_dispatch:'手動'}[r.event]||r.event)+' · '+r.count+' 行 · '+(r.checked?'檢查 '+r.checked+' 來源 · ':'')+(r.failed.join('、')||'沒有已報錯誤'),'meta'));
@@ -425,7 +426,7 @@ function modeFor(r){
 function scheduleText(){
  const late=data.generated_at&&Date.now()-Date.parse(data.generated_at)>10800000;
  const last=data.last_schedule;
- return (late?'⚠ 超過 3 小時未更新 · ':'')+'最近觸發方式 '+({push:'程式提交',schedule:'定時更新',watchdog:'備援排程',workflow_dispatch:'手動執行'}[data.trigger]||'未記錄')+' · 主排程每小時 02、32 分，備援 17、47 分檢查。備援上次成功 '+(data.last_backup?time(data.last_backup):'未錄得')+' · '+(last?'上次排程 '+time(last)+(Date.now()-Date.parse(last)>10800000?'（已逾時）':''):'尚未錄得排程成功');
+ return (late?'⚠ 超過 3 小時未更新 · ':'')+'最近觸發方式 '+({push:'程式提交',schedule:'定時更新',watchdog:'備援排程',workflow_dispatch:'手動執行'}[data.trigger]||'未記錄')+' · 主排程每小時 02、32 分，GitHub 備援 17、47 分，Cloudflare 12、42 分檢查。備援上次成功 '+(data.last_backup?time(data.last_backup):'未錄得')+' · '+(last?'上次 GitHub 主排程 '+time(last)+(Date.now()-Date.parse(last)>10800000?'（已逾時）':''):'GitHub 主排程未錄得成功');
 }
 function feedPanel(host){
  const box=el('section');box.append(el('h3','官方資料追蹤'),el('p','元朗區及周邊 · 獨立於半徑統計。季度審議結果與處理中申請分開列出。指定文件只監察內容變更。','meta'));
