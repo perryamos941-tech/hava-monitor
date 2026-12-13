@@ -1,6 +1,6 @@
 {
 "audit":[],
-"last_backup":"2026-12-13T15:43:09.299645+00:00",
+"last_backup":"2026-12-13T16:12:51.691790+00:00",
 "version":"0.9.1",
 "history":[
 {
@@ -272,9 +272,16 @@
 "checked":6,
 "failed":[],
 "count":2806
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"event":"watchdog",
+"checked":35,
+"failed":[],
+"count":2795
 }
 ],
-"run_id":"49129343398",
+"run_id":"49132513676",
 "last_schedule_id":"49094411222",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -16897,7 +16904,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-13T09:46:08.400260+00:00",
-"generated_at":"2026-12-13T15:43:09.299645+00:00",
+"generated_at":"2026-12-13T16:12:51.691790+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -24748,32 +24755,6 @@
 {
 "source":"WSD Suspension",
 "category":"wsd",
-"id":"WSD Suspension:2026120316681",
-"title":"元朗鳳池村 , 元朗水田村一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026120316681",
-"WATER_TYPE_DESCRIPTION":"Fresh And Salt Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水及鹹水",
-"DISTRICT_ENG":"Yuen Long",
-"DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Planned",
-"NATURE_DESCRIPTION_ZHT":"計劃停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 10:00",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 15:00",
-"LONG_ADDRESS":"Area of  Fung Chi Tsuen and Shui Tin Tsuen ",
-"LONG_ADDRESS_ZHT":"元朗鳳池村 , 元朗水田村一帶",
-"CAUSE":"Improvement work of water main/installation",
-"CAUSE_ZHT":"水管改善工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
 "id":"WSD Suspension:2026120316690",
 "title":"海典軒 (備注: 只影響消防用水) ",
 "distance_m":null,
@@ -24791,6 +24772,31 @@
 "LONG_ADDRESS_ZHT":"海典軒 (備注: 只影響消防用水) ",
 "CAUSE":"水錶安裝工程",
 "CAUSE_ZHT":"Installation of Electromagnetic Flowmeter ",
+"STATUS":"Suspension not yet started",
+"STATUS_ZHT":"停水仍未開始"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026120416745",
+"title":"御景園  **只阻消防水**",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026120416745",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Yuen Long",
+"DISTRICT_ZHT":"元朗區",
+"NATURE_DESCRIPTION":"Planned",
+"NATURE_DESCRIPTION_ZHT":"計劃停水",
+"SUSPENSION_DATE_TIME":"21-12-2026 10:00",
+"LONG_ADDRESS":"Scenic Gardens **AFFECT FIRE SERVICE WATER SUPPLY ONLY**",
+"LONG_ADDRESS_ZHT":"御景園  **只阻消防水**",
+"CAUSE":"Installation of Electromagnetic Flowmeter  ",
+"CAUSE_ZHT":"水錶安裝工程 ",
 "STATUS":"Suspension not yet started",
 "STATUS_ZHT":"停水仍未開始"
 },
@@ -24849,312 +24855,25 @@
 {
 "source":"WSD Suspension",
 "category":"wsd",
-"id":"WSD Suspension:2026121016974",
-"title":"青山村",
+"id":"WSD Suspension:2026120816887",
+"title":"元朗蠔洲路以北,渠務署元朗排洪繞道充氣壩及旱流泵房一帶 (備註 - 沖廁用食水亦同時暫停)   ",
 "distance_m":null,
 "status":"官方暫停供水通告；須核對受影響地址及日期",
 "details":{
-"SUSPENSION_ID":"2026121016974",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 09:43",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 11:00",
-"LONG_ADDRESS":"TSING SHAN TSUEN",
-"LONG_ADDRESS_ZHT":"青山村",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121016979",
-"title":"元崗村近燈柱VA7682一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121016979",
+"SUSPENSION_ID":"2026120816887",
 "WATER_TYPE_DESCRIPTION":"Fresh Water",
 "WATER_TYPE_DESCRIPTION_ZHT":"食水",
 "DISTRICT_ENG":"Yuen Long",
 "DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 10:27",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 11:56",
-"LONG_ADDRESS":"AREA OF LAMP POST VA7682, YUEN KONG TSUEN",
-"LONG_ADDRESS_ZHT":"元崗村近燈柱VA7682一帶",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121016996",
-"title":"元崗村近燈柱VD9207附近一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121016996",
-"WATER_TYPE_DESCRIPTION":"Fresh And Salt Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水及鹹水",
-"DISTRICT_ENG":"Yuen Long",
-"DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 14:10",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 15:30",
-"LONG_ADDRESS":"AREA AROUND YUEN KONG VILALGE NEAR LAMP POST VD9207",
-"LONG_ADDRESS_ZHT":"元崗村近燈柱VD9207附近一帶",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017001",
-"title":"部份菜園村",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017001",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 14:30",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 15:30",
-"LONG_ADDRESS":"PART OF CHOI YUEN TSUEN",
-"LONG_ADDRESS_ZHT":"部份菜園村",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017002",
-"title":"水蕉新村1-3號",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017002",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Yuen Long",
-"DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 14:58",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 15:44",
-"LONG_ADDRESS":"NO.1-3 SHUI TSIU SAN TSUEN",
-"LONG_ADDRESS_ZHT":"水蕉新村1-3號",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017004",
-"title":"泥圍一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017004",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 15:25",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 15:42",
-"LONG_ADDRESS":"AREA AROUND  NAI WAI",
-"LONG_ADDRESS_ZHT":"泥圍一帶",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017007",
-"title":"牛徑村 燈柱VD6286附近一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017007",
-"WATER_TYPE_DESCRIPTION":"Fresh And Salt Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水及鹹水",
-"DISTRICT_ENG":"Yuen Long",
-"DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 15:56",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 17:15",
-"LONG_ADDRESS":"AREA AROUND L/P VD6286 IN NGAU KENG TSUEN",
-"LONG_ADDRESS_ZHT":"牛徑村 燈柱VD6286附近一帶",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017011",
-"title":"泥圍",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017011",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 17:35",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 18:22",
-"LONG_ADDRESS":"NAI WAI",
-"LONG_ADDRESS_ZHT":"泥圍",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017013",
-"title":"元崗村近燈柱VA7681一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017013",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Yuen Long",
-"DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 18:32",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 20:02",
-"LONG_ADDRESS":"AREA AROUND YUEN KONG TSUEN NEAR LAMPPOST VA7681",
-"LONG_ADDRESS_ZHT":"元崗村近燈柱VA7681一帶",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017016",
-"title":"牛徑村近燈柱VD6667一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017016",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Yuen Long",
-"DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 19:30",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 20:52",
-"LONG_ADDRESS":"AREA OF LAMP POST VD6667, NGAU KENG TSUEN",
-"LONG_ADDRESS_ZHT":"牛徑村近燈柱VD6667一帶",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017018",
-"title":"泥圍",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017018",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 21:00",
-"ACTUAL_RESUMPTION_DATE_TIME":"10-12-2026 22:22",
-"LONG_ADDRESS":"NAI WAI",
-"LONG_ADDRESS_ZHT":"泥圍",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121017020",
-"title":"凱和山",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121017020",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"10-12-2026 23:01",
-"ACTUAL_RESUMPTION_DATE_TIME":"11-12-2026 00:29",
-"LONG_ADDRESS":"MORI",
-"LONG_ADDRESS_ZHT":"凱和山",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
+"NATURE_DESCRIPTION":"Planned",
+"NATURE_DESCRIPTION_ZHT":"計劃停水",
+"SUSPENSION_DATE_TIME":"21-12-2026 09:00",
+"LONG_ADDRESS":"The area of the North of Ho Chau Road, Drainage Services Department Yuen Long Bypass Floodway Inflatable Dam & Low Flow Pumping Station, Yuen Long (Remarks - temporary mains water for flushing is also suspended)",
+"LONG_ADDRESS_ZHT":"元朗蠔洲路以北,渠務署元朗排洪繞道充氣壩及旱流泵房一帶 (備註 - 沖廁用食水亦同時暫停)   ",
+"CAUSE":"Improvement work of water main/installation",
+"CAUSE_ZHT":"水管改善工程",
+"STATUS":"Suspension not yet started",
+"STATUS_ZHT":"停水仍未開始"
 },
 "url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
 },
@@ -291136,18 +290855,18 @@
 "interval_minutes":60
 },
 "WSD Suspension":{
-"state":"已讀取 WSD 備援",
+"state":"已讀取 WSD curl",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-13T15:43:09.299645+00:00",
-"count":29,
-"success_at":"2026-12-13T15:43:09.299645+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
+"count":18,
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
 "state":"已讀取",
 "url":"https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA",
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":4,
 "interval_minutes":1440
 },
@@ -291168,63 +290887,63 @@
 "state":"已合併至 HyD XP；舊紀錄保留至新來源成功"
 },
 "EPD EP":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "interval_minutes":1440
 },
 "EPD Public inspection":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "interval_minutes":1440
 },
 "Watch CEDD YL/2024/03":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
 "count":1,
 "url":"https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "interval_minutes":1440
 },
 "Watch CEDD YLS Phase 2":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "url":"https://www.cedd.gov.hk/eng/our-projects/major-projects/index-id-151.html",
 "interval_minutes":1440
 },
 "Watch TPB S/YL/29":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "url":"https://www.info.gov.hk/gia/general/202604/10/P2026041000194p.htm",
 "interval_minutes":1440
 },
 "Watch TPB 2026-12-11":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "url":"https://www.info.gov.hk/gia/general/202612/11/P2026121100303.htm",
 "interval_minutes":1440
 },
 "Watch EPD AEIAR-215/2017":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "url":"https://www.epd.gov.hk/eia/en/alpha/aspd.php?id=246",
 "interval_minutes":1440
 },
 "Watch EPD YLS EPP":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "url":"https://www.epd.gov.hk/eia/files/applications/en/pp_313/vep_6510/progress/action_183570/VEP_661/VEP_661.htm",
 "interval_minutes":1440
@@ -291234,146 +290953,146 @@
 "url":"https://www.cedd.gov.hk/"
 },
 "城規會 · 處理中的規劃申請":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.tpb.gov.hk/tc/plan_application/application_comment.html",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":181,
 "interval_minutes":1440
 },
 "房屋局 · 建屋預測":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":24,
 "state":"自動擷取 ",
 "interval_minutes":1440
 },
 "地政總署 · 收地公告":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2026.html",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":11,
 "state":"自動擷取 ",
 "interval_minutes":1440
 },
 "地政總署 · 賣地招標":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.landsd.gov.hk/en/whats-new/on-going-tenders/land-sale-list/coming-programme.html",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":0,
 "state":"自動擷取 ",
 "interval_minutes":1440
 },
 "屋宇署 · 已批新建樓宇圖則":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://portal.csdi.gov.hk/server/services/common/bd_rcd_1629267205235_1286/MapServer/WFSServer?service=wfs&request=GetFeature&typename=BDMD53&outputFormat=CSV",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":229,
 "state":"自動擷取 ",
 "interval_minutes":1440
 },
 "城規會 · 季度審議結果":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.ozp.tpb.gov.hk/api/APPStatistic?year=2026&quarter=3&type=xml",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":197,
 "state":"自動擷取 2026 Q3",
 "interval_minutes":1440
 },
 "十八鄉及大旗嶺 · 收地公報":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.info.gov.hk/gia/general/202607/16/P2026071600267.htm",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"指定文件變更監察",
 "interval_minutes":1440
 },
 "私樓 · 元朗改劃公告":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.info.gov.hk/gia/general/202604/10/P2026041000195.htm",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"指定文件變更監察",
 "interval_minutes":1440
 },
 "恆香旁 · Y/YL/19 原方案":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"指定文件變更監察",
 "interval_minutes":1440
 },
 "筱廬 · A/YL/302 原方案":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/A_YL_302/A_YL_302_MainPaper.pdf",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"指定文件變更監察",
 "interval_minutes":1440
 },
 "Watch CEDD CV/2026/01":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.info.gov.hk/gia/general/202605/22/P2026052200374.htm",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "interval_minutes":1440
 },
 "Watch CEDD YL/2024/04":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.info.gov.hk/gia/general/202609/25/P2026092500218.htm",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "interval_minutes":1440
 },
 "Watch HyD Long Ping":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.hyd.gov.hk/tc/our_projects/walkability_projects/district_facilities/long_ping/index.html",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "interval_minutes":1440
 },
 "空間數據 · 房委會":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672733924730_16907",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":20,
 "interval_minutes":1440
 },
 "空間數據 · 房協":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://portal.csdi.gov.hk/csdi-webpage/dataset/housingauthority_rcd_1672734160466_43745",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":2,
 "interval_minutes":1440
 },
 "空間數據 · 發展局":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://portal.csdi.gov.hk/csdi-webpage/dataset/devb_plb_rcd_1670236864007_29270",
 "state":"已讀取",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":11,
 "interval_minutes":1440
 },
 "發展局 · 中長期用地容量":{
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.devb.gov.hk/filemanager/tc/content_1322/2nd%20five%20year%20%28tc%29.pdf",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"指定文件變更監察",
 "interval_minutes":1440
 },
 "交通 · 巴士及小巴站序":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://static.data.gov.hk/td/pt-headway-tc/gtfs.zip",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":249,
 "state":"自動擷取 3 公里內有站 · 班次表站序"
 },
@@ -291387,17 +291106,17 @@
 },
 "交通 · 元朗巴士路線計劃":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.td.gov.hk/tc/publications_and_press_releases/consultation_papers/brpp/index.html",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":3,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
 "交通 · 元朗區議會":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.districtcouncils.gov.hk/yl/tc_chi/meetings/committees/committee_meetings.php",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":9,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
@@ -291411,46 +291130,136 @@
 },
 "交通 · 居民巴士 NR978":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.td.gov.hk/filemanager/tc/content_4796/TNYL3/NR978%20details_chi_Online.pdf",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"自動擷取 指定文件變更監察"
 },
 "交通 · 港鐵北環綫":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://mtrnorthernlink.hk/tc/about/sxo.php",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
 "交通 · 路政署北環綫刊憲圖則":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.hyd.gov.hk/tc/our_projects/railway_projects/nol/gazettal/main_line/scheme/index.html",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
 "交通 · 洪水橋站":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.mtr.com.hk/archive/corporate/en/press_release/PR-24-061-C.pdf",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"自動擷取 指定文件變更監察"
 },
 "交通 · 智慧綠色集體運輸":{
 "interval_minutes":1440,
-"checked_at":"2026-12-13T04:14:40.110557+00:00",
+"checked_at":"2026-12-13T16:12:51.691790+00:00",
 "url":"https://www.tlb.gov.hk/tc/psp/pressreleases/transport/2026/20260130b1.pdf",
-"success_at":"2026-12-13T04:14:40.110557+00:00",
+"success_at":"2026-12-13T16:12:51.691790+00:00",
 "count":1,
 "state":"自動擷取 指定文件變更監察"
 }
 },
 "changes":[
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"元朗鳳池村 , 元朗水田村一帶",
+"project_id":"WSD Suspension:2026120316681"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"新增",
+"title":"御景園  **只阻消防水**",
+"project_id":"WSD Suspension:2026120416745"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"新增",
+"title":"元朗蠔洲路以北,渠務署元朗排洪繞道充氣壩及旱流泵房一帶 (備註 - 沖廁用食水亦同時暫停)   ",
+"project_id":"WSD Suspension:2026120816887"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"青山村",
+"project_id":"WSD Suspension:2026121016974"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"元崗村近燈柱VA7682一帶",
+"project_id":"WSD Suspension:2026121016979"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"元崗村近燈柱VD9207附近一帶",
+"project_id":"WSD Suspension:2026121016996"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"部份菜園村",
+"project_id":"WSD Suspension:2026121017001"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"水蕉新村1-3號",
+"project_id":"WSD Suspension:2026121017002"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"泥圍一帶",
+"project_id":"WSD Suspension:2026121017004"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"牛徑村 燈柱VD6286附近一帶",
+"project_id":"WSD Suspension:2026121017007"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"泥圍",
+"project_id":"WSD Suspension:2026121017011"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"元崗村近燈柱VA7681一帶",
+"project_id":"WSD Suspension:2026121017013"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"牛徑村近燈柱VD6667一帶",
+"project_id":"WSD Suspension:2026121017016"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"泥圍",
+"project_id":"WSD Suspension:2026121017018"
+},
+{
+"at":"2026-12-13T16:12:51.691790+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"凱和山",
+"project_id":"WSD Suspension:2026121017020"
+},
 {
 "at":"2026-12-13T12:42:34.534691+00:00",
 "action":"來源不再列出（非完工證明）",
