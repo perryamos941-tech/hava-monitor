@@ -9,7 +9,10 @@ with sync_playwright() as pw:
         p.route("https://tile.openstreetmap.org/**", lambda r: r.abort())
         p.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')",timeout=15000)
+        assert p.locator('#startup').is_hidden()
+        original=p.locator('#stats strong').all_text_contents()
         p.click("#showHousing")
+        assert p.locator('#stats strong').all_text_contents()==original
         def sites():
             return p.locator(".homePin span").evaluate_all("els=>els.reduce((n,e)=>n+Number(e.dataset.sites),0)")
         assert sites() >= 6
@@ -49,17 +52,18 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.8#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=0.8.2#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.8")
+        p.goto("http://127.0.0.1:8765/?v=0.8.2")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
         p.click('[data-page="sources"]')
+        assert p.locator('#systemStatus .check82').count()==3
         p.get_by_text('查看環評及許可證',exact=True).click()
         assert p.locator("#other").is_visible()
         p.click('[data-page="home"]')
@@ -70,6 +74,12 @@ with sync_playwright() as pw:
           renderEve()
         }""")
         fixture()
+        p.evaluate("setMode('future')")
+        assert '1 個許可／計劃' in p.locator('#forecast').text_content()
+        assert p.locator('#stats strong').all_text_contents()==['0','0','1','1']
+        p.evaluate("setMode('all')")
+        assert p.locator('#stats strong').all_text_contents()==['0','0','1','1']
+        print("Forecast invariant OK",width,flush=True)
         assert '12/28' in p.locator('#eve').inner_text()
         assert p.locator('#eveHide').bounding_box()['width'] >= 44
         p.click('#eveHide',timeout=4000)
@@ -104,6 +114,12 @@ with sync_playwright() as pw:
         assert p.locator('#eveBar').is_hidden()
         p.reload()
         assert p.locator('#lead').input_value()=='0'
+        p.route("**/data/current.json",lambda r:r.abort(),times=1)
+        p.reload()
+        p.wait_for_selector('#retryData',timeout=5000)
+        assert not p.locator('.homePin').count()
+        p.click('#retryData')
+        p.wait_for_selector('#startup',state='hidden',timeout=15000)
         print("Eve dialog OK" ,width,flush=True)
         assert not errors, errors
         p.close()
