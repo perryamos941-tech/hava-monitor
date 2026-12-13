@@ -42,6 +42,10 @@ const rail91=[
 const BUS91='交通 · 巴士及小巴站序'
 let transitGroup,chosen91='',shown91=new Set(['current','build','nol','bus','new'])
 function bus91(){return data.feeds?.[BUS91]}
+function stationLabel91(name,agency=''){
+ const parts=name.split('|')
+ return (parts.find(v=>agency&&v.startsWith('['+agency+']'))||parts[0]).replace(/^\[[^\]]+\]\s*/,'')
+}
 function patternName(row){return row[0]+' '+row[1]}
 function access91(title,action){
  const b=el('button',title,'route91');b.type='button';b.onclick=action;return b
@@ -115,9 +119,9 @@ function fillRoutes91(){
  box.replaceChildren()
  if(!tab)return
  const rows=Object.entries(tab.patterns).map(([key,row])=>{
-  const ids=row[3],station=id=>tab.stops[id][0],label=patternName(row)+' · '+station(ids[0])+' → '+station(ids.at(-1))
+  const ids=row[3],station=id=>stationLabel91(tab.stops[id][0],row[0]),label=patternName(row)+' · '+station(ids[0])+' → '+station(ids.at(-1))+' · '+ids.length+' 站'
   const near=Math.min(...ids.map(id=>tab.stops[id][3]))
-  return {key,label,near,ids,match:!q||label.toLowerCase().includes(q)||ids.some(id=>station(id).toLowerCase().includes(q))}
+  return {key,label,near,ids,match:!q||label.toLowerCase().includes(q)||ids.some(id=>tab.stops[id][0].toLowerCase().includes(q))}
  }).filter(x=>x.match).sort((a,b)=>a.near-b.near||a.label.localeCompare(b.label))
  const pick=el('select');pick.setAttribute('aria-label','選擇路線及方向')
  pick.append(new Option('選擇路線及方向（'+rows.length+'）',''))
@@ -127,7 +131,7 @@ function fillRoutes91(){
  box.append(pick)
  const selected=tab.patterns[chosen91]
  if(!selected)return
- const points=selected[3].map(id=>tab.stops[id])
+ const points=selected[3].map(id=>{const [name,...p]=tab.stops[id];return [stationLabel91(name,selected[0]),...p]})
  const d=el('details');d.append(el('summary',patternName(selected)+' · 全程 '+points.length+' 站'))
  for(const [i,stop] of points.entries())d.append(access91((i+1)+' · '+stop[0],()=>{if(map){sheet('low');map.setView(stop.slice(1,3),17);L.popup().setLatLng(stop.slice(1,3)).setContent(el('strong',stop[0])).openOn(map)}}))
  box.append(access91('查看全程站序',()=>{if(map){sheet('low');map.fitBounds(points.map(s=>s.slice(1,3)),{padding:[38,66]})}}),access91('清除路線',()=>{chosen91='';renderTransit91();resetMap()}),d)
