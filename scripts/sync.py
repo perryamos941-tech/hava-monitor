@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.9 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.9.1 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -40,16 +40,22 @@ def get(d,*names):
     return ''
 def flatten(d):return ' '.join(str(v) for v in d.values() if not isinstance(v,(list,dict)))
 def hashid(x):return hashlib.sha256(str(x).encode()).hexdigest()[:20]
+def local_xy(lat,lon):
+    # WGS84 ECEF projected to the east/north tangent plane at HAVA.
+    phi,lam=map(math.radians,(lat,lon-CENTER[1]))
+    origin=math.radians(CENTER[0]); e2=6.6943799901413165e-3
+    def n(p):return 6378137/math.sqrt(1-e2*math.sin(p)**2)
+    x=n(phi)*math.cos(phi)
+    return (x*math.sin(lam),n(phi)*(1-e2)*math.sin(phi)*math.cos(origin)-x*math.cos(lam)*math.sin(origin)+n(origin)*e2*math.sin(origin)*math.cos(origin))
 def dist(lat,lon):
-    p,q=map(math.radians,[lat,CENTER[0]]);dl=math.radians(lon-CENTER[1]);a=math.sin((p-q)/2)**2+math.cos(p)*math.cos(q)*math.sin(dl/2)**2
-    return 6371008.8*2*math.asin(min(1,math.sqrt(a)))
+    return math.hypot(*local_xy(lat,lon))
 def coord(d):
     try:
         lat=float(get(d,'LAT','latitude','lat_wgs84','wgs84_lat'));lon=float(get(d,'LONG','LON','longitude','long_wgs84','wgs84_lon'))
         if 22<=lat<=23 and 113<=lon<=115:return lat,lon
     except (ValueError,TypeError):pass
     return None
-def xy(p):return ((p[0]-CENTER[1])*111195*math.cos(math.radians(CENTER[0])),(p[1]-CENTER[0])*111195)
+def xy(p):return local_xy(p[1],p[0])
 def segment(a,b):
     x,y=xy(a);u,v=xy(b);dx=u-x;dy=v-y;t=max(0,min(1,-(x*dx+y*dy)/(dx*dx+dy*dy))) if dx or dy else 0
     return math.hypot(x+t*dx,y+t*dy)
@@ -572,8 +578,110 @@ def decisions():
         print('TPB XML',yr,n+1,len(rows))
         if rows:return url,sorted(set(rows)),f'{yr} Q{n+1}'
     raise ValueError('近三個完整季度未能辨識元朗審議結果')
+BUS='交通 · 巴士及小巴站序'
+TDN='交通 · 元朗公共交通通告'
+RPP='交通 · 元朗巴士路線計劃'
+TTC='交通 · 元朗區議會'
+PRESS='交通 · 政府基建新聞'
+GTFS='https://static.data.gov.hk/td/pt-headway-tc/gtfs.zip'
+TRANSIT={
+ BUS:GTFS,
+ TDN:'https://www.td.gov.hk/tc/traffic_notices/index_type_3-district_17.html',
+ RPP:'https://www.td.gov.hk/tc/publications_and_press_releases/consultation_papers/brpp/index.html',
+ TTC:'https://www.districtcouncils.gov.hk/yl/tc_chi/meetings/committees/committee_meetings.php',
+ PRESS:'https://www.news.gov.hk/tc/categories/infrastructure/html/articlelist.rss.xml',
+ '交通 · 居民巴士 NR978':'https://www.td.gov.hk/filemanager/tc/content_4796/TNYL3/NR978%20details_chi_Online.pdf',
+ '交通 · 港鐵北環綫':'https://mtrnorthernlink.hk/tc/about/sxo.php',
+ '交通 · 路政署北環綫刊憲圖則':'https://www.hyd.gov.hk/tc/our_projects/railway_projects/nol/gazettal/main_line/scheme/index.html',
+ '交通 · 洪水橋站':'https://www.mtr.com.hk/archive/corporate/en/press_release/PR-24-061-C.pdf',
+ '交通 · 智慧綠色集體運輸':'https://www.tlb.gov.hk/tc/psp/pressreleases/transport/2026/20260130b1.pdf'
+}
+FEEDS.update(TRANSIT)
+
+def route_table(raw):
+    import zipfile
+    from collections import defaultdict
+    z=zipfile.ZipFile(io.BytesIO(raw))
+    def read(name):
+        item=next(f for f in z.infolist() if f.filename.split('/')[-1]==name+'.txt')
+        if item.file_size>350_000_000:raise ValueError('GTFS table too large')
+        with z.open(item) as b:
+            yield from csv.DictReader(io.TextIOWrapper(b,encoding='utf-8-sig',newline=''),skipinitialspace=True)
+    stops={};near=set()
+    for s in read('stops'):
+        try:y,x=float(s['stop_lat']),float(s['stop_lon'])
+        except (ValueError,TypeError):continue
+        if not (22<y<23 and 113<x<115):continue
+        key=s['stop_id'];m=round(dist(y,x),1)
+        stops[key]=[s['stop_name'].strip(),y,x,m]
+        if m<=3000:near.add(key)
+    routes={r['route_id']:[r.get('agency_id',''),r.get('route_short_name') or r['route_id'],r.get('route_long_name','')] for r in read('routes') if r['route_type']=='3'}
+    trips={t['trip_id']:t['route_id'] for t in read('trips') if t['route_id'] in routes}
+    seq=defaultdict(list)
+    for s in read('stop_times'):
+        t=s['trip_id']
+        if t in trips and s['stop_id'] in stops:seq[t].append((int(s['stop_sequence']),s['stop_id']))
+    patterns={};used=set()
+    for t,items in seq.items():
+        ids=[k for _,k in sorted(items)]
+        if len(ids)<2 or near.isdisjoint(ids):continue
+        rid=trips[t];key=hashid((rid,ids));used.update(ids)
+        patterns[key]=[*routes[rid],ids]
+    if not patterns:raise ValueError('未能配對元朗巴士站序，請核對 GTFS')
+    print('GTFS',len(patterns),len(used),sorted(set(v[0] for v in patterns.values()))[:30])
+    rows=sorted(set(' '.join(v[:2])+' · '+stops[v[3][0]][0]+' → '+stops[v[3][-1]][0] for v in patterns.values()))
+    return dict(url=GTFS,period='3 公里內有站 · 班次表站序',rows=rows,stops={k:stops[k] for k in sorted(used)},patterns=patterns)
+
+class TransitLinks(HTMLParser):
+    def __init__(self):
+        super().__init__();self.href=None;self.links=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=='a':self.href=dict(attrs).get('href');self.buf=[]
+    def handle_data(self,d):
+        if self.href:self.buf.append(d)
+    def handle_endtag(self,tag):
+        if tag=='a' and self.href:
+            self.links.append((' '.join(''.join(self.buf).split()),self.href));self.href=None
+
+def transit_feed(name,url,raw):
+    if name==BUS:return route_table(raw)
+    if url.endswith('.pdf'):
+        if not raw.startswith(b'%PDF'):raise ValueError('未取得交通文件')
+        return dict(url=url,rows=['文件版本 '+hashid(raw)],period='指定文件變更監察')
+    page=raw.decode('utf-8-sig','replace')
+    if name==PRESS:
+        root=ET.fromstring(raw)
+        items=root.findall('.//item')
+        if not items:raise ValueError('新聞格式未確認')
+        pairs=[(x.findtext('title') or '',x.findtext('link') or '') for x in items if re.search('元朗|洪水橋|北環|巴士|小巴|輕鐵|屯馬|鐵路|公共交通|集體運輸',plain(' '.join(x.itertext())))]
+    else:
+        p=TransitLinks();p.feed(page)
+        if name==TDN:
+            pairs=[(t,h) for t,h in p.links if 'index_id_' in h and len(t)>4]
+        elif name==RPP:
+            pairs=[(t,h) for t,h in p.links if ('元朗' in t or re.search('yuen.?long|yuen%20long',h,re.I)) and '.pdf' in h.lower() and t][:6]
+        elif name==TTC:
+            pieces=re.split('交通運輸委員會',page)
+            if len(pieces)<2:raise ValueError('未能辨識交通運輸委員會')
+            part=pieces[1].split('</table>')[0][:40000]
+            p=TransitLinks();p.feed(part)
+            pairs=[(t,h) for t,h in p.links if t and not h.startswith(('javascript:','#'))][:30]
+            if not pairs:pairs=[('交通運輸委員會 · 會議表版本 '+hashid(plain(part)),url)]
+        else:
+            body=plain(re.sub(r'(?is)<(script|style)\b.*?</\1>','',page))
+            if not re.search('北環|Northern Link',body,re.I):raise ValueError('尚未核實北環綫頁面')
+            pairs=[('指定頁面版本 '+hashid(body),url)]
+        if not pairs:raise ValueError('未能辨識交通資料 '+name)
+    links={t[:240]:urllib.parse.urljoin(url,h) for t,h in pairs if t}
+    print('TRANSPORT',name,len(links),list(links)[:1])
+    return dict(url=url,period='官方目錄／文件追蹤',rows=list(links),links=links)
+
 def monitor(name):
     url=FEEDS[name];period='';notes={}
+    if name in TRANSIT:
+        try:raw=fetch(url)
+        except (OSError,TimeoutError):raw=secure_curl(url)
+        return transit_feed(name,url,raw)
     if name==DEC:url,rows,period=decisions()
     else:
         raw=retry_call(lambda:fetch(url),attempts=2)
@@ -624,7 +732,7 @@ def sync_event():
 
 def due(name,status,event):
     # Allow for delivery jitter. A delayed trigger must not postpone the daily check.
-    interval=30 if name=='WSD Suspension' else 60 if name in ('EPD CNP','TD Roadworks','HyD XP') else 1440
+    interval=60 if name in (TDN,PRESS) else 30 if name=='WSD Suspension' else 60 if name in ('EPD CNP','TD Roadworks','HyD XP') else 1440
     status['interval_minutes']=interval
     if event not in ('schedule','watchdog') or status.get('error') or not status.get('success_at'):return True
     try:last=dt.datetime.fromisoformat(status['success_at'])
@@ -641,6 +749,21 @@ def update_feeds(old,sources,changes,event):
             s=sources.setdefault(k,{});s.update(checked_at=NOW,url=FEEDS[k])
             try:
                 d=f.result();prior=feeds.get(k)
+                if k==BUS and prior:
+                    if len(d['patterns'])<len(prior['patterns'])*.7:raise ValueError('巴士站序大幅減少，保留舊表')
+                    def nearby(table):return {key:v for key,v in table['stops'].items() if v[3]<=1000}
+                    before,after=nearby(prior),nearby(d)
+                    def route_set(table):return {' '.join(v[:2]) for v in table['patterns'].values()}
+                    added=sorted(route_set(d)-route_set(prior))
+                    delta=set(d['patterns'])-set(prior['patterns'])
+                    affected=sorted({' '.join(d['patterns'][x][:2]) for x in delta})
+                    moved=[key for key in before.keys()&after.keys() if before[key][:3]!=after[key][:3]]
+                    fresh=sorted(after.keys()-before.keys())
+                    if fresh or moved or delta or len(prior['patterns'])!=len(d['patterns']):
+                        title=f'交通資料變更 · 新見路線 {len(added)} · 新見站位 {len(fresh)} · 站名或座標修訂 {len(moved)} · 新見站序 {len(delta)}'
+                        changes.insert(0,dict(at=NOW,action='須核對通告',title=title,project_id='transit:diff'))
+                        d['diff']=dict(at=NOW,added=added,new=fresh,changed=affected,moved=moved)
+                    elif 'diff' in prior:d['diff']=prior['diff']
                 if k==HB and prior and len(d['rows'])<len(prior['rows'])*.65:raise ValueError('建屋預測缺行，須核對來源')
                 if k==HB and prior and prior.get('notes')!=d.get('notes') and d['rows']==prior['rows']:
                     changes.insert(0,dict(at=NOW,action='註腳更新',title='房屋局 · 建屋預測註腳有變，請核對移交及銷售安排',project_id='feed:HB:notes'))
@@ -651,7 +774,7 @@ def update_feeds(old,sources,changes,event):
                     for item in diff[:15] if k in (HB,BD,DEC,SALE,ACQ) else []:
                         changes.insert(0,dict(at=NOW,action='新增或修訂',title=k+' · '+item[:200],project_id='feed:'+hashid(item)))
                     changes.insert(0,dict(at=NOW,action='官方資料變更',title=k+' · '+desc,project_id='feed:'+k))
-                feeds[k]=d;s.update(url=d['url'],success_at=NOW,count=len(d['rows']),state='自動擷取 '+d['period'] if k in (ACQ,SALE,DEC,BD,HB) else '指定文件變更監察')
+                feeds[k]=d;s.update(url=d['url'],success_at=NOW,count=len(d['rows']),state='自動擷取 '+d['period'] if k in (ACQ,SALE,DEC,BD,HB) or k in TRANSIT else '指定文件變更監察')
                 s.pop('error',None);print('V06',k,len(d['rows']),str(d['rows'][:1])[:160])
             except Exception as e:
                 s.update(error=str(e)[:240],state='同步失敗；保留上次資料' if k in feeds else '未取得可核實資料')
@@ -707,7 +830,7 @@ def main():
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -748,7 +871,10 @@ def main():
             a,b=[set(f[name]['rows']) for f in (old['feeds'],feeds)]
             for row in sorted(a-b):log('原表移除',name,row,'請對照新表，未必取消')
             for row in sorted(b-a):log('新表列入',name,'新增或修訂',row)
+    for item in result:
+        if item.get('geometry'):item['distance_m']=round(geomdistance(item['geometry']),1)
+        elif item.get('lat') is not None:item['distance_m']=round(dist(item['lat'],item['lon']),1)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
     history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
