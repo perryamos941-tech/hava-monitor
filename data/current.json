@@ -1,6 +1,6 @@
 {
 "audit":[],
-"last_backup":"2026-12-13T16:12:51.691790+00:00",
+"last_backup":"2026-12-13T16:42:41.009682+00:00",
 "version":"0.9.1",
 "history":[
 {
@@ -279,9 +279,16 @@
 "checked":35,
 "failed":[],
 "count":2795
+},
+{
+"at":"2026-12-13T16:42:41.009682+00:00",
+"event":"watchdog",
+"checked":6,
+"failed":[],
+"count":2795
 }
 ],
-"run_id":"49132513676",
+"run_id":"49135730204",
 "last_schedule_id":"49094411222",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -16904,7 +16911,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-13T09:46:08.400260+00:00",
-"generated_at":"2026-12-13T16:12:51.691790+00:00",
+"generated_at":"2026-12-13T16:42:41.009682+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -23213,7 +23220,7 @@
 "id":"EPD CNP:GW-RN1629-26-945",
 "title":"新界元朗近阜財街的合財街路段 [路政署合約編號：03/HY/2025]",
 "distance_m":629.3,
-"status":"許可日期：尚未生效；不代表實際施工",
+"status":"許可日期：有效期內；不代表實際施工",
 "details":{
 "許可證":"GW-RN1629-26",
 "類型":"一般建築工程",
@@ -23224,7 +23231,7 @@
 "url":"https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
 "lat":22.443284,
 "lon":114.029962,
-"permit_status":"future",
+"permit_status":"valid",
 "valid_from":"2026-12-14",
 "valid_to":"2027-03-13"
 },
@@ -23234,7 +23241,7 @@
 "id":"EPD CNP:GW-RN1630-26-946",
 "title":"新界元朗又新街及建樂街路段 [路政署合約編號：03/HY/2025]",
 "distance_m":629.3,
-"status":"許可日期：尚未生效；不代表實際施工",
+"status":"許可日期：有效期內；不代表實際施工",
 "details":{
 "許可證":"GW-RN1630-26",
 "類型":"一般建築工程",
@@ -23245,7 +23252,7 @@
 "url":"https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
 "lat":22.443284,
 "lon":114.029962,
-"permit_status":"future",
+"permit_status":"valid",
 "valid_from":"2026-12-14",
 "valid_to":"2027-03-13"
 },
@@ -24095,7 +24102,7 @@
 "id":"EPD CNP:GW-RN1776-26-1074",
 "title":"Road sections of Shek Po Road and Hung Shui Kiu Main Street between Ping Ha Road and Castle Peak Road - Hung Shui Kiu, Yuen Long, New Territories [CEDD Contract No.: CV/2023/01]",
 "distance_m":3482.2,
-"status":"許可日期：尚未生效；不代表實際施工",
+"status":"許可日期：有效期內；不代表實際施工",
 "details":{
 "許可證":"GW-RN1776-26",
 "類型":"一般建築工程",
@@ -24106,7 +24113,7 @@
 "url":"https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
 "lat":22.446855,
 "lon":113.997967,
-"permit_status":"future",
+"permit_status":"valid",
 "valid_from":"2026-12-14",
 "valid_to":"2027-06-13"
 },
@@ -24137,7 +24144,7 @@
 "id":"EPD CNP:GW-RN1788-26-1082",
 "title":"Construction site near MTR Tin Shui Wai Station, Tin Fuk Road, Tin Shui Wai, New Territories [ArchSD Contract No.: SS L502]",
 "distance_m":2788.8,
-"status":"許可日期：尚未生效；不代表實際施工",
+"status":"許可日期：有效期內；不代表實際施工",
 "details":{
 "許可證":"GW-RN1788-26",
 "類型":"一般建築工程",
@@ -24148,7 +24155,7 @@
 "url":"https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
 "lat":22.450085,
 "lon":114.006765,
-"permit_status":"future",
+"permit_status":"valid",
 "valid_from":"2026-12-14",
 "valid_to":"2027-03-13"
 },
@@ -24347,7 +24354,7 @@
 "id":"EPD CNP:GW-RN1840-26-1116",
 "title":"Road sections of Kam Pok Road East and Castle Peak Road - Tam Mi near Pok Wai, Yuen Long, New Territories [HyD Contract No.: 03/HY/2025]",
 "distance_m":4247.3,
-"status":"許可日期：尚未生效；不代表實際施工",
+"status":"許可日期：有效期內；不代表實際施工",
 "details":{
 "許可證":"GW-RN1840-26",
 "類型":"一般建築工程",
@@ -24358,7 +24365,7 @@
 "url":"https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
 "lat":22.468782,
 "lon":114.054343,
-"permit_status":"future",
+"permit_status":"valid",
 "valid_from":"2026-12-14",
 "valid_to":"2027-03-13"
 },
@@ -65947,7 +65954,7 @@
 "id":"HyD XP:0-7797",
 "title":"Trial hole excavation. · W047434",
 "distance_m":3467.3,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"7797",
 "PLAN_ID":"W047434",
@@ -65983,7 +65990,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2026-12-15",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -66078,7 +66085,7 @@
 "id":"HyD XP:0-7972",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":768.1,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"7972",
 "PLAN_ID":"1372172",
@@ -66113,7 +66120,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -66121,7 +66128,7 @@
 "id":"HyD XP:0-7973",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":794.6,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"7973",
 "PLAN_ID":"1372172",
@@ -66164,7 +66171,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -66172,7 +66179,7 @@
 "id":"HyD XP:0-7974",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":790.7,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"7974",
 "PLAN_ID":"1372172",
@@ -66207,7 +66214,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -66215,7 +66222,7 @@
 "id":"HyD XP:0-7975",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":770.3,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"7975",
 "PLAN_ID":"1372172",
@@ -66250,7 +66257,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -66258,7 +66265,7 @@
 "id":"HyD XP:0-7976",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":783.7,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"7976",
 "PLAN_ID":"1372172",
@@ -66297,7 +66304,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -106860,7 +106867,7 @@
 "id":"HyD XP:1-1058",
 "title":"TRIAL PIT EXCAVATION · 1374254",
 "distance_m":4412.5,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"1058",
 "PLAN_ID":"1374254",
@@ -106918,7 +106925,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-01-15",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -106926,7 +106933,7 @@
 "id":"HyD XP:1-1059",
 "title":"TRIAL PIT EXCAVATION · 1374254",
 "distance_m":4381.1,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"1059",
 "PLAN_ID":"1374254",
@@ -106976,7 +106983,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-01-15",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -106984,7 +106991,7 @@
 "id":"HyD XP:1-1060",
 "title":"TRIAL PIT EXCAVATION · 1374254",
 "distance_m":4449.6,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"1060",
 "PLAN_ID":"1374254",
@@ -107038,7 +107045,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-01-15",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -243748,7 +243755,7 @@
 "id":"HyD XP:1-9496",
 "title":"COLD MILLING & RESURFACING WORKS · 1371723",
 "distance_m":554.4,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"9496",
 "PLAN_ID":"1371723",
@@ -243958,7 +243965,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-03-05",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -244426,7 +244433,7 @@
 "id":"HyD XP:1-9578",
 "title":"COLD MILLING & RESURFACING WORKS · 1369982",
 "distance_m":574.5,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"9578",
 "PLAN_ID":"1369982",
@@ -244632,7 +244639,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-03-05",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -261858,7 +261865,7 @@
 "id":"HyD XP:1-10745",
 "title":"ROAD WIDENING & STREET IMPROVEMENT · 1339467",
 "distance_m":2319.4,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"10745",
 "PLAN_ID":"1339467",
@@ -261988,7 +261995,7 @@
 },
 "valid_from":"2026-03-09",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -263971,7 +263978,7 @@
 "id":"HyD XP:1-11223",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":785.6,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"11223",
 "PLAN_ID":"1372172",
@@ -264098,7 +264105,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -264106,7 +264113,7 @@
 "id":"HyD XP:1-11224",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":778.9,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"11224",
 "PLAN_ID":"1372172",
@@ -264169,7 +264176,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -264177,7 +264184,7 @@
 "id":"HyD XP:1-11225",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":767.0,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"11225",
 "PLAN_ID":"1372172",
@@ -264256,7 +264263,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -264264,7 +264271,7 @@
 "id":"HyD XP:1-11226",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":764.2,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"11226",
 "PLAN_ID":"1372172",
@@ -264331,7 +264338,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -264339,7 +264346,7 @@
 "id":"HyD XP:1-11227",
 "title":"CONSTRU J/B · 1372172",
 "distance_m":790.4,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"11227",
 "PLAN_ID":"1372172",
@@ -264446,7 +264453,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2027-02-10",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -284333,7 +284340,7 @@
 "id":"HyD XP:1-13187",
 "title":"Trial hole excavation. · W047434",
 "distance_m":3460.6,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"13187",
 "PLAN_ID":"W047434",
@@ -284425,7 +284432,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2026-12-15",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -287771,7 +287778,7 @@
 "id":"HyD XP:2-106",
 "title":"Excavation for trial holes · W048046",
 "distance_m":1094.3,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"106",
 "PLAN_ID":"W048046",
@@ -287800,7 +287807,7 @@
 },
 "valid_from":"2026-12-11",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -287808,7 +287815,7 @@
 "id":"HyD XP:2-118",
 "title":"Excavation for trial holes · W047536",
 "distance_m":2824.7,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"118",
 "PLAN_ID":"W047536",
@@ -287837,7 +287844,7 @@
 },
 "valid_from":"2026-12-11",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -288178,7 +288185,7 @@
 "id":"HyD XP:2-210",
 "title":"Excavation for trial holes · W047536",
 "distance_m":2330.5,
-"status":"准許日期：尚未生效；不代表實際施工",
+"status":"准許日期：有效期內；不代表實際施工",
 "details":{
 "OBJECTID":"210",
 "PLAN_ID":"W047536",
@@ -288207,7 +288214,7 @@
 },
 "valid_from":"2026-12-14",
 "valid_to":"2026-12-16",
-"permit_status":"future"
+"permit_status":"valid"
 },
 {
 "source":"HyD XP",
@@ -288622,7 +288629,7 @@
 "id":"HyD XP:2-301",
 "title":"Excavation for trial holes · W047536",
 "distance_m":2818.4,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"301",
 "PLAN_ID":"W047536",
@@ -288651,7 +288658,7 @@
 },
 "valid_from":"2026-12-11",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -288844,7 +288851,7 @@
 "id":"HyD XP:2-345",
 "title":"Excavation for trial holes · W048046",
 "distance_m":1141.1,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"345",
 "PLAN_ID":"W048046",
@@ -288873,7 +288880,7 @@
 },
 "valid_from":"2026-12-11",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -288992,7 +288999,7 @@
 "id":"HyD XP:2-373",
 "title":"Excavation for trial holes · W047536",
 "distance_m":3040.2,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"373",
 "PLAN_ID":"W047536",
@@ -289021,7 +289028,7 @@
 },
 "valid_from":"2026-12-11",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -289029,7 +289036,7 @@
 "id":"HyD XP:2-374",
 "title":"Excavation for trial holes · W047536",
 "distance_m":3025.6,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"374",
 "PLAN_ID":"W047536",
@@ -289058,7 +289065,7 @@
 },
 "valid_from":"2026-12-11",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -289288,7 +289295,7 @@
 "id":"HyD XP:2-461",
 "title":"Excavation for trial holes · W047536",
 "distance_m":2295.3,
-"status":"准許日期：有效期內；不代表實際施工",
+"status":"准許日期：已過期；不代表實際施工",
 "details":{
 "OBJECTID":"461",
 "PLAN_ID":"W047536",
@@ -289317,7 +289324,7 @@
 },
 "valid_from":"2026-12-11",
 "valid_to":"2026-12-13",
-"permit_status":"valid"
+"permit_status":"expired"
 },
 {
 "source":"HyD XP",
@@ -290833,33 +290840,33 @@
 "EPD CNP":{
 "state":"已讀取",
 "url":"https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-"checked_at":"2026-12-13T15:43:09.299645+00:00",
-"success_at":"2026-12-13T15:43:09.299645+00:00",
+"checked_at":"2026-12-13T16:42:41.009682+00:00",
+"success_at":"2026-12-13T16:42:41.009682+00:00",
 "count":215,
 "interval_minutes":60
 },
 "HyD XP":{
 "state":"已讀取",
 "url":"https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-"checked_at":"2026-12-13T15:43:09.299645+00:00",
-"success_at":"2026-12-13T15:43:09.299645+00:00",
+"checked_at":"2026-12-13T16:42:41.009682+00:00",
+"success_at":"2026-12-13T16:42:41.009682+00:00",
 "count":2333,
 "interval_minutes":60
 },
 "TD Roadworks":{
 "state":"已讀取 · 零項紀錄",
 "url":"https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-"checked_at":"2026-12-13T15:43:09.299645+00:00",
-"success_at":"2026-12-13T15:43:09.299645+00:00",
+"checked_at":"2026-12-13T16:42:41.009682+00:00",
+"success_at":"2026-12-13T16:42:41.009682+00:00",
 "count":0,
 "interval_minutes":60
 },
 "WSD Suspension":{
 "state":"已讀取 WSD curl",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-13T16:12:51.691790+00:00",
+"checked_at":"2026-12-13T16:42:41.009682+00:00",
 "count":18,
-"success_at":"2026-12-13T16:12:51.691790+00:00",
+"success_at":"2026-12-13T16:42:41.009682+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
@@ -291098,9 +291105,9 @@
 },
 "交通 · 元朗公共交通通告":{
 "interval_minutes":60,
-"checked_at":"2026-12-13T15:43:09.299645+00:00",
+"checked_at":"2026-12-13T16:42:41.009682+00:00",
 "url":"https://www.td.gov.hk/tc/traffic_notices/index_type_3-district_17.html",
-"success_at":"2026-12-13T15:43:09.299645+00:00",
+"success_at":"2026-12-13T16:42:41.009682+00:00",
 "count":15,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
@@ -291122,9 +291129,9 @@
 },
 "交通 · 政府基建新聞":{
 "interval_minutes":60,
-"checked_at":"2026-12-13T15:43:09.299645+00:00",
+"checked_at":"2026-12-13T16:42:41.009682+00:00",
 "url":"https://www.news.gov.hk/tc/categories/infrastructure/html/articlelist.rss.xml",
-"success_at":"2026-12-13T15:43:09.299645+00:00",
+"success_at":"2026-12-13T16:42:41.009682+00:00",
 "count":9,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
