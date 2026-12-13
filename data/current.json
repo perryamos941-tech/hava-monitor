@@ -1,6 +1,6 @@
 {
 "audit":[],
-"last_backup":"2026-12-13T20:43:03.140957+00:00",
+"last_backup":"2026-12-13T21:12:41.924146+00:00",
 "version":"0.9.1",
 "history":[
 {
@@ -342,9 +342,16 @@
 "checked":6,
 "failed":[],
 "count":2795
+},
+{
+"at":"2026-12-13T21:12:41.924146+00:00",
+"event":"watchdog",
+"checked":1,
+"failed":[],
+"count":2795
 }
 ],
-"run_id":"49161277838",
+"run_id":"49164480466",
 "last_schedule_id":"49094411222",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -16967,7 +16974,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-13T09:46:08.400260+00:00",
-"generated_at":"2026-12-13T20:43:03.140957+00:00",
+"generated_at":"2026-12-13T21:12:41.924146+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -290919,11 +290926,11 @@
 "interval_minutes":60
 },
 "WSD Suspension":{
-"state":"已讀取 WSD curl",
+"state":"已讀取 WSD 備援",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-13T20:43:03.140957+00:00",
+"checked_at":"2026-12-13T21:12:41.924146+00:00",
 "count":18,
-"success_at":"2026-12-13T20:43:03.140957+00:00",
+"success_at":"2026-12-13T21:12:41.924146+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
