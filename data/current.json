@@ -1,6 +1,6 @@
 {
 "audit":[],
-"last_backup":"2026-12-13T16:42:41.009682+00:00",
+"last_backup":"2026-12-13T17:12:50.684674+00:00",
 "version":"0.9.1",
 "history":[
 {
@@ -286,9 +286,16 @@
 "checked":6,
 "failed":[],
 "count":2795
+},
+{
+"at":"2026-12-13T17:12:50.684674+00:00",
+"event":"watchdog",
+"checked":1,
+"failed":[],
+"count":2795
 }
 ],
-"run_id":"49135730204",
+"run_id":"49138898831",
 "last_schedule_id":"49094411222",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -16911,7 +16918,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-13T09:46:08.400260+00:00",
-"generated_at":"2026-12-13T16:42:41.009682+00:00",
+"generated_at":"2026-12-13T17:12:50.684674+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -25133,12 +25140,13 @@
 "NATURE_DESCRIPTION":"Emergency",
 "NATURE_DESCRIPTION_ZHT":"緊急停水",
 "SUSPENSION_DATE_TIME":"13-12-2026 08:16",
+"ACTUAL_RESUMPTION_DATE_TIME":"14-12-2026 00:56",
 "LONG_ADDRESS":"AROUND L/P FA7731 FUK HI STREET",
 "LONG_ADDRESS_ZHT":"福喜街近燈柱FA7731一帶",
 "CAUSE":"Emergency repairing of water main/installation",
 "CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply being suspended",
-"STATUS_ZHT":"現正停水"
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
 },
 "url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
 },
@@ -290864,9 +290872,9 @@
 "WSD Suspension":{
 "state":"已讀取 WSD curl",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-13T16:42:41.009682+00:00",
+"checked_at":"2026-12-13T17:12:50.684674+00:00",
 "count":18,
-"success_at":"2026-12-13T16:42:41.009682+00:00",
+"success_at":"2026-12-13T17:12:50.684674+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
@@ -291177,6 +291185,12 @@
 }
 },
 "changes":[
+{
+"at":"2026-12-13T17:12:50.684674+00:00",
+"action":"資料變更",
+"title":"福喜街近燈柱FA7731一帶",
+"project_id":"WSD Suspension:2026121317094"
+},
 {
 "at":"2026-12-13T16:12:51.691790+00:00",
 "action":"來源不再列出（非完工證明）",
