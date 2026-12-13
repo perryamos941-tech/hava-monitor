@@ -661,12 +661,29 @@ def transit_feed(name,url,raw):
         elif name==RPP:
             pairs=[(t,h) for t,h in p.links if ('元朗' in t or re.search('yuen.?long|yuen%20long',h,re.I)) and '.pdf' in h.lower() and t][:6]
         elif name==TTC:
-            pieces=re.split('交通運輸委員會',page)
-            if len(pieces)<2:raise ValueError('未能辨識交通運輸委員會')
-            part=pieces[1].split('</table>')[0][:40000]
-            p=TransitLinks();p.feed(part)
-            pairs=[(t,h) for t,h in p.links if t and not h.startswith(('javascript:','#'))][:30]
-            if not pairs:pairs=[('交通運輸委員會 · 會議表版本 '+hashid(plain(part)),url)]
+            meetings=[]
+            for row in re.findall(r'(?is)<tr\b[^>]*>.*?</tr>',page):
+                date=re.search(r'20\d\d-\d\d-\d\d',plain(row))
+                if not date:continue
+                tr=TransitLinks();tr.feed(row)
+                for _,h in tr.links:
+                    if 'dc_committee_meetings_doc.php' not in h:continue
+                    dest=urllib.parse.urljoin(url,h)
+                    u=urllib.parse.urlsplit(dest)
+                    if u.scheme=='https' and u.netloc=='www.districtcouncils.gov.hk' and urllib.parse.parse_qs(u.query).get('committee')==['697']:
+                        meetings.append((date.group(),dest))
+            meetings=sorted(set(meetings),reverse=True)[:6]
+            if not meetings:
+                meetings=[('2026-10-22','https://www.districtcouncils.gov.hk/yl/tc_chi/meetings/committees/dc_committee_meetings_doc.php?committee=697&meeting_id=31633&year=2026')]
+                print('TTC index missing, fixed meeting only')
+            pairs=[] if len(meetings)>1 else [('會議目錄未完整核實，僅監察指定會議',url)]
+            for date,dest in meetings:
+                pairs.append((date+' · 交通運輸委員會討論文件',dest))
+                if dest!=meetings[0][1]:continue
+                docs=TransitLinks();docs.feed(fetch(dest).decode('utf-8-sig','replace'))
+                for label,h in docs.links:
+                    if '.pdf' in h.lower() and re.search(r'鐵路|鐵綫|港鐵|輕鐵|巴士|小巴|運輸系統|十八鄉|大旗嶺|北環',label):
+                        pairs.append((date+' · '+label,urllib.parse.urljoin(dest,h)))
         else:
             body=plain(re.sub(r'(?is)<(script|style)\b.*?</\1>','',page))
             if not re.search('北環|Northern Link',body,re.I):raise ValueError('尚未核實北環綫頁面')
@@ -876,5 +893,5 @@ def main():
         elif item.get('lat') is not None:item['distance_m']=round(dist(item['lat'],item['lon']),1)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
     history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
 if __name__=='__main__':main()
