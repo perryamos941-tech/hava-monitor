@@ -4,6 +4,10 @@ on:
     - cron: '2 * * * *'
     - cron: '32 * * * *'
   workflow_dispatch:
+    inputs:
+      origin:
+        type: string
+        default: manual
   push:
     branches: [main]
     paths: ['index.html', 'style.css', 'app.js', 'scripts/**', '.github/workflows/sync.yml']
@@ -13,6 +17,26 @@ concurrency:
   group: hava-monitor-sync
   cancel-in-progress: false
 jobs:
+  water:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    steps:
+      - name: Alternative WSD download on separate runner
+        id: water
+        run: |
+          if curl -fsSL --proto '=https' --max-time 22 --connect-timeout 8 --retry 1 --max-filesize 8000000 'https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv' -o water.csv && test -s water.csv; then
+            echo 'available=yes' >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Secondary WSD route unavailable"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.water.outputs.available == 'yes'
+        with:
+          name: water
+          path: water.csv
+          retention-days: 1
   layout:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -34,6 +58,10 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 &
           python scripts/test_layout.py
   sync:
+    needs: water
+    if: ${{ !cancelled() }}
+    env:
+      HAVA_ORIGIN: ${{ inputs.origin }}
     outputs:
       due: ${{ steps.check.outputs.due }}
     runs-on: ubuntu-latest
@@ -52,10 +80,16 @@ jobs:
         if: steps.check.outputs.due == 'yes'
         with:
           python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: steps.check.outputs.due == 'yes'
+        continue-on-error: true
+        with:
+          name: water
+          path: backup
       - name: Enable official PDF text extraction
         if: steps.check.outputs.due == 'yes'
         run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
-      - run: python -m py_compile scripts/sync.py scripts/test_sync.py && python scripts/test_sync.py && node --check app.js && node scripts/test_app.js && python scripts/sync.py
+      - run: python -m py_compile scripts/sync.py scripts/test_sync.py && python scripts/test_sync.py && node --check app.js && node scripts/test_app.js && HAVA_WATER_FILE=backup/water.csv python scripts/sync.py
         if: steps.check.outputs.due == 'yes'
       - name: Save snapshot
         if: steps.check.outputs.due == 'yes'
@@ -77,8 +111,8 @@ jobs:
         with:
           path: _site
   deploy:
-    needs: sync
-    if: needs.sync.outputs.due == 'yes'
+    needs: [sync, layout]
+    if: "!cancelled() && needs.sync.result == 'success' && (needs.layout.result == 'success' || needs.layout.result == 'skipped') && needs.sync.outputs.due == 'yes'"
     runs-on: ubuntu-latest
     permissions:
       pages: write
