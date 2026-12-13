@@ -10,6 +10,7 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')",timeout=15000)
         assert p.locator('#startup').is_hidden()
+        assert '今天' in p.locator('#daily').text_content()
         original=p.locator('#stats strong').all_text_contents()
         p.click("#showHousing")
         assert p.locator('#stats strong').all_text_contents()==original
@@ -52,22 +53,30 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.8.2#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=0.9#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.8.2")
+        p.goto("http://127.0.0.1:8765/?v=0.9")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
         p.click('[data-page="sources"]')
         assert p.locator('a[href$="/actions/workflows/sync.yml"]').count()==0
         assert p.locator('#systemStatus .check82').count()==3
+        assert not p.locator('#advanced9').evaluate("e=>e.open")
+        assert '近 72 小時' in p.locator('#advanced9').text_content()
+        assert p.locator('#advanced9 a:visible').count()==0
         p.get_by_text('查看環評及許可證',exact=True).click()
         assert p.locator("#other").is_visible()
         p.click('[data-page="home"]')
+        p.evaluate("location.hash='item='+encodeURIComponent(shareKey(data.records[0]))")
+        p.wait_for_selector('#shared[open] .share9',timeout=5000)
+        p.click('#shared form button')
+        assert not p.locator('#shared').is_visible()
+        print('V0.9 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
           data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
