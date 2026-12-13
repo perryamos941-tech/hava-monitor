@@ -1,6 +1,6 @@
 {
 "audit":[],
-"last_backup":"2026-12-13T17:12:50.684674+00:00",
+"last_backup":"2026-12-13T17:42:41.004756+00:00",
 "version":"0.9.1",
 "history":[
 {
@@ -293,9 +293,16 @@
 "checked":1,
 "failed":[],
 "count":2795
+},
+{
+"at":"2026-12-13T17:42:41.004756+00:00",
+"event":"watchdog",
+"checked":6,
+"failed":[],
+"count":2795
 }
 ],
-"run_id":"49138898831",
+"run_id":"49142101826",
 "last_schedule_id":"49094411222",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -16918,7 +16925,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-13T09:46:08.400260+00:00",
-"generated_at":"2026-12-13T17:12:50.684674+00:00",
+"generated_at":"2026-12-13T17:42:41.004756+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -290848,33 +290855,33 @@
 "EPD CNP":{
 "state":"已讀取",
 "url":"https://data.gov.hk/en-data/dataset/hk-epd-rngteam-issued-construction-noise-permit",
-"checked_at":"2026-12-13T16:42:41.009682+00:00",
-"success_at":"2026-12-13T16:42:41.009682+00:00",
+"checked_at":"2026-12-13T17:42:41.004756+00:00",
+"success_at":"2026-12-13T17:42:41.004756+00:00",
 "count":215,
 "interval_minutes":60
 },
 "HyD XP":{
 "state":"已讀取",
 "url":"https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-"checked_at":"2026-12-13T16:42:41.009682+00:00",
-"success_at":"2026-12-13T16:42:41.009682+00:00",
+"checked_at":"2026-12-13T17:42:41.004756+00:00",
+"success_at":"2026-12-13T17:42:41.004756+00:00",
 "count":2333,
 "interval_minutes":60
 },
 "TD Roadworks":{
 "state":"已讀取 · 零項紀錄",
 "url":"https://data.gov.hk/en-data/dataset/hk-td-tis_18-roadworks-location",
-"checked_at":"2026-12-13T16:42:41.009682+00:00",
-"success_at":"2026-12-13T16:42:41.009682+00:00",
+"checked_at":"2026-12-13T17:42:41.004756+00:00",
+"success_at":"2026-12-13T17:42:41.004756+00:00",
 "count":0,
 "interval_minutes":60
 },
 "WSD Suspension":{
 "state":"已讀取 WSD curl",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-13T17:12:50.684674+00:00",
+"checked_at":"2026-12-13T17:42:41.004756+00:00",
 "count":18,
-"success_at":"2026-12-13T17:12:50.684674+00:00",
+"success_at":"2026-12-13T17:42:41.004756+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
@@ -291113,9 +291120,9 @@
 },
 "交通 · 元朗公共交通通告":{
 "interval_minutes":60,
-"checked_at":"2026-12-13T16:42:41.009682+00:00",
+"checked_at":"2026-12-13T17:42:41.004756+00:00",
 "url":"https://www.td.gov.hk/tc/traffic_notices/index_type_3-district_17.html",
-"success_at":"2026-12-13T16:42:41.009682+00:00",
+"success_at":"2026-12-13T17:42:41.004756+00:00",
 "count":15,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
@@ -291137,9 +291144,9 @@
 },
 "交通 · 政府基建新聞":{
 "interval_minutes":60,
-"checked_at":"2026-12-13T16:42:41.009682+00:00",
+"checked_at":"2026-12-13T17:42:41.004756+00:00",
 "url":"https://www.news.gov.hk/tc/categories/infrastructure/html/articlelist.rss.xml",
-"success_at":"2026-12-13T16:42:41.009682+00:00",
+"success_at":"2026-12-13T17:42:41.004756+00:00",
 "count":9,
 "state":"自動擷取 官方目錄／文件追蹤"
 },
