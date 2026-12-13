@@ -168,4 +168,24 @@ class Test(unittest.TestCase):
   self.assertEqual(len(rows),4)
   self.assertEqual(sorted(notes.values()),['+','^','^'])
   self.assertFalse(any('元龍街' in row for row in notes))
+ def test_wgs84(self):
+  from sync import dist
+  self.assertAlmostEqual(dist(22.444933,114.035964),998.77,places=1)
+  self.assertAlmostEqual(dist(*CENTER),0,places=4)
+ def test_bus(self):
+  from sync import route_table
+  import io,zipfile
+  b=io.BytesIO()
+  with zipfile.ZipFile(b,'w') as z:
+   z.writestr('routes.txt','route_id,agency_id,route_short_name,route_type\n1,KMB,88,3')
+   z.writestr('trips.txt','route_id,trip_id\n1,t\n1,u')
+   z.writestr('stops.txt','stop_id,stop_name,stop_lat,stop_lon\na,近,22.4376,114.0303\nb,遠,22.3,114.1')
+   z.writestr('stop_times.txt','trip_id,stop_sequence,stop_id\nt,2,b\nt,1,a\nu,1,a\nu,2,b')
+  tab=route_table(b.getvalue())
+  self.assertEqual(len(tab['patterns']),1)
+  self.assertEqual(next(iter(tab['patterns'].values()))[3],['a','b'])
+ def test_notice(self):
+  from sync import transit_feed,TDN,TRANSIT
+  d=transit_feed(TDN,TRANSIT[TDN],'<a href="index_id_123.html">開辦元朗巴士線</a>'.encode())
+  self.assertIn('開辦元朗巴士線',d['rows'])
 if __name__=='__main__':unittest.main()
