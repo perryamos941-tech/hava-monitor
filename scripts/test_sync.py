@@ -112,7 +112,7 @@ class Test(unittest.TestCase):
   from unittest.mock import patch
   saved={HB:{'rows':['original']}};sources={}
   with patch('sync.FEEDS',{HB:'https://example.test'}),patch('sync.monitor',side_effect=TimeoutError('timeout')):
-   self.assertEqual(update_feeds({'feeds':saved},sources,[]),saved)
+   self.assertEqual(update_feeds({'feeds':saved},sources,[],'workflow_dispatch'),saved)
    self.assertIn('error',sources[HB])
  def test_district_forecast(self):
   from sync import forecast
@@ -139,6 +139,28 @@ class Test(unittest.TestCase):
   self.assertFalse(sync.due('Watch example',{'success_at':sync.NOW},'schedule'))
   self.assertTrue(sync.due('Watch example',s,'workflow_dispatch'))
   self.assertTrue(sync.due('Watch example',dict(s,error='timeout'),'schedule'))
+ def test_trigger_modes(self):
+  import sync
+  from unittest.mock import patch
+  for raw,origin,expected,full in [
+    ('workflow_dispatch','manual','workflow_dispatch',True),
+    ('workflow_dispatch','watchdog','watchdog',False),
+    ('workflow_dispatch','diagnostic','workflow_dispatch',True),
+    ('push','watchdog','push',True),
+    ('schedule','','schedule',False)]:
+   with self.subTest(raw=raw,origin=origin),patch.dict(sync.os.environ,{'GITHUB_EVENT_NAME':raw,'HAVA_ORIGIN':origin}):
+    e=sync.sync_event()
+    self.assertEqual(e,expected)
+    for source in ('WSD Suspension','HyD XP','Watch example',sync.HB):
+     self.assertEqual(sync.due(source,{'success_at':sync.NOW},e),full)
+     self.assertTrue(sync.due(source,{'success_at':sync.NOW,'error':'timeout'},e))
+ def test_backup_timing(self):
+  import sync
+  def ago(m):return {'success_at':(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()}
+  self.assertTrue(sync.due('WSD Suspension',ago(30),'watchdog'))
+  self.assertFalse(sync.due('HyD XP',ago(30),'watchdog'))
+  self.assertTrue(sync.due('HyD XP',ago(60),'watchdog'))
+  self.assertTrue(sync.due(sync.HB,ago(1440),'watchdog'))
  def test_housing_footnotes(self):
   from sync import forecast
   notes={}
