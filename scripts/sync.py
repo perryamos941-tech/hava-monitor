@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.7.3 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.8 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -309,9 +309,11 @@ def district_csv_notices(url,district):
     try:raw=fetch(url)
     except (OSError,TimeoutError):raw=secure_curl(url)
     return parse_water_csv(raw,url,district)
+def water_backup():
+    return pathlib.Path(os.environ['HAVA_WATER_FILE']).read_bytes()
 def wsd_primary():
     errors=[]
-    for label,fn in [('WSD curl',lambda:secure_curl(WSD)),('WSD',lambda:retry_call(lambda:fetch(WSD),2))]:
+    for label,fn in [('WSD curl',lambda:secure_curl(WSD)),('WSD 備援',water_backup),('WSD',lambda:fetch(WSD))]:
         try:
             raw=fn()
             records=parse_water_csv(raw,WSD)
@@ -620,7 +622,7 @@ def due(name,status,event):
     # Allow for delivery jitter. A delayed trigger must not postpone the daily check.
     interval=30 if name=='WSD Suspension' else 60 if name in ('EPD CNP','TD Roadworks','HyD XP') else 1440
     status['interval_minutes']=interval
-    if event!='schedule' or status.get('error') or not status.get('success_at'):return True
+    if (event!='schedule' and os.getenv('HAVA_ORIGIN')!='watchdog') or status.get('error') or not status.get('success_at'):return True
     try:last=dt.datetime.fromisoformat(status['success_at'])
     except (ValueError,TypeError):return True
     if not last.tzinfo:return True
@@ -677,7 +679,7 @@ def main():
     selected={name for name,_ in jobs if due(name,sources.setdefault(name,{}),os.getenv('GITHUB_EVENT_NAME'))}
     # Individual sources run concurrently; one slow host must not block all other data.
     def safe(job):
-        try:return retry_call(job,attempts=2),None
+        try:return (job() if job is wsd_primary else retry_call(job,attempts=2)),None
         except Exception as exc:return None,str(exc)[:700]
     with ThreadPoolExecutor(max_workers=5) as executor:
         futures={name:executor.submit(safe,job) for name,job in jobs if name in selected}
@@ -700,7 +702,7 @@ def main():
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -717,7 +719,33 @@ def main():
     sources.pop('TPB',None);sources.pop('BD / CEDD / HA',None)
     feeds=update_feeds(old,sources,changes)
     event=os.getenv('GITHUB_EVENT_NAME','local')
+    if event=='workflow_dispatch' and os.getenv('HAVA_ORIGIN')=='watchdog':event='watchdog'
+    audit=old.get('audit',[])
+    def log(kind,title,previous,current):
+        audit.insert(0,dict(at=NOW,kind=kind,title=title,before=previous,after=current))
+    if len(result)!=len({r['id'] for r in result}):raise ValueError('重複紀錄 ID，停止發佈')
+    for r in result:
+        prior=prev.get(r['id'])
+        if not prior or prior['title']!=r['title']:continue
+        if r.get('category')=='cnp' or r['source'].startswith('HyD XP'):
+            def dates(x):return (x.get('valid_from') or '?')+' 至 '+(x.get('valid_to') or '?')
+            if dates(prior)!=dates(r):log('許可日期',project_key(r),dates(prior),dates(r))
+        if r['source'].startswith('空間數據'):
+            def position(x):
+                g=x.get('geometry') or {};c=g.get('coordinates')
+                return c if g.get('type')=='Point' else c[0] if g.get('type')=='MultiPoint' and len(c)==1 else None
+            u,v=position(prior),position(r)
+            if u and v and math.hypot((v[0]-u[0])*103000,(v[1]-u[1])*111195)>30:
+                log('官方點位移動逾 30 米',r['title'],str(u[:2]),str(v[:2]))
+            for field in ('ESTIMATED_FLAT_NUMBER','COMPLETION_YEAR','HOUSING_TYPE_TC'):
+                a,b=[x['details'].get(field) for x in (prior,r)]
+                if a!=b:log('住宅資料',r['title']+' · '+{'ESTIMATED_FLAT_NUMBER':'伙數','COMPLETION_YEAR':'落成年度','HOUSING_TYPE_TC':'房屋類別'}[field],str(a or '未列'),str(b or '未列'))
+    for name in (HB,DEC):
+        if name in old.get('feeds',{}) and name in feeds:
+            a,b=[set(f[name]['rows']) for f in (old['feeds'],feeds)]
+            for row in sorted(a-b):log('原表移除',name,row,'請對照新表，未必取消')
+            for row in sorted(b-a):log('新表列入',name,'新增或修訂',row)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
     history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'version':'0.7.3','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
+    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.8','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2));tmp.replace(FILE)
 if __name__=='__main__':main()
