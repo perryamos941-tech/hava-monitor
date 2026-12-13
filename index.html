@@ -1,6 +1,7 @@
-<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>HAVA Monitor | 朗天峰周邊監察</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="style.css?v=0.8.1"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script defer src="app.js?v=0.8.1"></script></head><body class="mapView" data-sheet="low">
-<header><h1>HAVA <span>MONITOR</span> <small>V0.8.1</small></h1><div class="syncBox"><span id="sync" role="status">正在讀取</span><button id="sourceErrors" hidden></button></div></header>
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>HAVA Monitor | 朗天峰周邊監察</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="style.css?v=0.8.2"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script defer src="app.js?v=0.8.2"></script></head><body class="mapView" data-sheet="low">
+<header><h1>HAVA <span>MONITOR</span> <small>V0.8.2</small></h1><div class="syncBox"><span id="sync" role="status">正在讀取</span><button id="sourceErrors" hidden></button></div></header>
 <nav aria-label="主要功能"><button data-page="home" aria-current="page">地圖</button><button data-page="planning">規劃發展</button><button data-page="updates">最新動態</button><button data-page="sources">更多</button></nav>
+<div id="startup" role="status"><strong id="startupText">正在讀取最新工程及規劃資料…</strong><button hidden id="retryData">重新讀取</button></div>
 <main>
 <section id="workspace">
 <section id="mapArea">
@@ -31,7 +32,7 @@
 <div id="browse">
 <input id="search" type="search" placeholder="搜尋地點、工程或申請編號" aria-label="搜尋地點、工程或申請編號">
 <details id="nearby"><summary>周邊影響及發展時間線</summary><div id="insights"></div></details>
-<section id="stats" class="stats"></section>
+<section class="areaSummary"><strong id="areaLabel"></strong><div id="stats" class="stats"></div><small>按距離及編號合併計算，獨立於地圖模式、搜尋及清單篩選。許可有效不代表施工中。</small></section>
 <details id="forecastBox"><summary>未來 7／30／365 日許可生效預告</summary><section id="forecast"></section></details>
 <section id="recordsArea"><h2 id="count"></h2>
 <details id="fine"><summary>分類、有效期及歷史紀錄</summary><div id="filters"></div><label for="permitFilter">CNP／XP 許可日期：</label> <select id="permitFilter"><option value="current">有效／即將生效／未確認</option><option value="valid">有效期內</option><option value="future">尚未生效</option><option value="expired">已過期</option><option value="unknown">日期未確認</option><option value="all">全部</option></select><label class="check"><input id="restored" type="checkbox"> 包括已恢復供水</label></details>

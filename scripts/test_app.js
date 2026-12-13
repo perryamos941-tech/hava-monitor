@@ -26,3 +26,13 @@ for(const [iso,n] of [['2026-12-26T15:59:59Z',0],['2026-12-26T16:00:00Z',2],['20
  })()`,ctx),n,iso)
 }
 ctx.Date=Date
+
+ctx.Date=class extends Date{constructor(...args){super(...(args.length?args:['2026-12-13T01:00:00Z']))}}
+assert.equal(vm.runInContext(`(()=>{
+ const entries=[a,b,{...c,category:'cnp',source:'EPD CNP'},
+ {...c,valid_from:'2026-12-14'},{...a,id:'unlocated',distance_m:null,valid_from:'2026-12-14',details:{}},
+ {...a,id:'late',valid_from:'2026-12-20',details:{}},{...a,id:'outside',valid_from:'2026-12-21',details:{}}]
+ return permitTotals(entries,1).join(',')
+})()`,ctx),'1,1,1,2')
+ctx.Date=Date
+console.log('V0.8.2 permit window and radius OK')

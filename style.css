@@ -44,3 +44,15 @@ body:not(.mapView){padding-bottom:var(--bottom)}nav{position:fixed;top:auto;bott
 .v8panel p{margin:6px 0}
 .v8panel .after{color:#106451;font-weight:650}
 #eveBar #eve{line-height:1.35}
+
+#startup{position:fixed;inset:0;z-index:10000;display:grid;align-content:center;justify-items:center;gap:16px;padding:20px;background:#f5faf7;color:#154e45;text-align:center}
+#startup button{background:#125d51;color:white;padding:10px 22px}
+.areaSummary{margin:12px 0;color:#19493e;font-size:14px}
+.areaSummary>small,.check82 small{color:#49625e;line-height:1.5}
+.areaSummary #stats{margin:7px 0}
+.areaSummary .stat{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.areaSummary .stat strong{color:#105b4c}
+.check82{padding:12px 14px;margin:8px 0;border-left:4px solid #228066;background:#f0f8f4;border-radius:8px;overflow-wrap:anywhere}
+.check82.attn{border-color:#bd6b11;background:#fff6e6}
+.check82 small{display:block;margin-top:4px}
+#forecast>.meta{line-height:1.6}
