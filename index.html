@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>HAVA Monitor | 朗天峰周邊監察</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="style.css?v=0.7.3"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script defer src="app.js?v=0.7.3"></script></head><body class="mapView" data-sheet="low">
-<header><h1>HAVA <span>MONITOR</span> <small>V0.7.3</small></h1><div class="syncBox"><span id="sync" role="status">正在讀取</span><button id="sourceErrors" hidden></button></div></header>
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>HAVA Monitor | 朗天峰周邊監察</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="style.css?v=0.8"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script defer src="app.js?v=0.8"></script></head><body class="mapView" data-sheet="low">
+<header><h1>HAVA <span>MONITOR</span> <small>V0.8</small></h1><div class="syncBox"><span id="sync" role="status">正在讀取</span><button id="sourceErrors" hidden></button></div></header>
 <nav aria-label="主要功能"><button data-page="home" aria-current="page">地圖</button><button data-page="planning">規劃發展</button><button data-page="updates">最新動態</button><button data-page="sources">更多</button></nav>
 <main>
 <section id="workspace">
@@ -14,7 +14,13 @@
 </div>
 <div id="quick"><button id="showHousing">住宅</button><button id="resetMap">回中心</button><button id="expandMap" aria-pressed="false">全圖</button></div>
 <div id="options" hidden><div class="sectionhead"><strong>圖層及參考點</strong><button id="dismiss">關閉 ✕</button></div>
-<button id="eveRestore" hidden>恢復今天已關閉的許可提示</button>
+<details id="preferences"><summary>許可證提醒設定</summary>
+<label>提醒日期<select id="lead"><option value="1">前一天</option><option value="3">提前 3 天</option><option value="7">提前 7 天</option><option value="0">關閉提醒</option></select></label>
+<label>許可類別<select id="kindAlert"><option value="all">全部許可</option><option value="cnp">建築噪音</option><option value="xp">掘路</option></select></label>
+<label>提醒範圍<select id="rangeAlert"><option value="0">跟隨地圖</option><option value="0.5">500 米</option><option value="1">1 公里</option><option value="3">3 公里</option><option value="5">5 公里</option></select></label>
+<small id="prefHelp">只在所選日子顯示，設定儲存在此瀏覽器。</small>
+</details>
+<button id="eveRestore"  hidden>恢復今天已關閉的許可提示</button>
 <label class="check"><input id="remember" type="checkbox"> 在此裝置記住地圖範圍及圖層</label><div id="layers"></div><div id="planReferences"></div>
 <p class="meta">A 官方範圍 · B 官方點位／路段 · C 圖則推算約址 · D 地標參考 · 未定位只列於清單</p></div>
 <div id="mapHint" role="status"></div>

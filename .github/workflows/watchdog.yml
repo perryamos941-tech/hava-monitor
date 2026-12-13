@@ -1,0 +1,34 @@
+name: HAVA snapshot watchdog
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/watchdog.yml']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check age and dispatch only when stale and idle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,datetime as dt,subprocess as sp
+          repo=os.environ['GITHUB_REPOSITORY']
+          base=f'repos/{repo}/actions/workflows/sync.yml'
+          age=(dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(json.load(open('data/current.json'))['generated_at'])).total_seconds()/60
+          runs=json.loads(sp.check_output(['gh','api',base+'/runs?branch=main&per_page=5']))['workflow_runs']
+          busy=any(r['status']!='completed' for r in runs)
+          print('Snapshot minutes:',round(age),'busy:',busy)
+          if age>=42 and not busy and os.environ['GITHUB_EVENT_NAME']!='push':
+              sp.run(['gh','api',base+'/dispatches','-F','ref=main','-F','inputs[origin]=watchdog'],check=True)
+          PY
