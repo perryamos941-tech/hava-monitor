@@ -56,3 +56,13 @@ body:not(.mapView){padding-bottom:var(--bottom)}nav{position:fixed;top:auto;bott
 .check82.attn{border-color:#bd6b11;background:#fff6e6}
 .check82 small{display:block;margin-top:4px}
 #forecast>.meta{line-height:1.6}
+
+.public9{background:#eff8f4;border:1px solid #c9e4da;border-radius:14px;padding:14px;margin:12px 0;color:#153f38;line-height:1.55;font-size:14px}
+.public9 p{margin:6px 0}.public9 summary,#advanced9>summary{cursor:pointer;padding:10px 0;font-weight:650}
+#advanced9{margin:16px 0;border-block:1px solid #ccdcd5;padding:8px}
+#shared{border:0;border-radius:16px;width:min(540px,92vw);max-height:80dvh;overflow:auto;color:#173d36;padding:16px;overflow-wrap:anywhere}
+#shared::backdrop{background:#09292388}
+#shared form{text-align:right;position:sticky;top:0;background:white}
+.share9,#shared button{min-height:44px;margin:6px 10px 6px 0;padding:8px 14px;border-radius:10px;background:#145f53;color:white}
+.item input[readonly]{width:100%}
+.item a{overflow-wrap:anywhere}
