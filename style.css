@@ -66,3 +66,12 @@ body:not(.mapView){padding-bottom:var(--bottom)}nav{position:fixed;top:auto;bott
 .share9,#shared button{min-height:44px;margin:6px 10px 6px 0;padding:8px 14px;border-radius:10px;background:#145f53;color:white}
 .item input[readonly]{width:100%}
 .item a{overflow-wrap:anywhere}
+
+#switch91{display:flex;gap:4px;flex-wrap:wrap}
+#switch91 label,.route91,#network91{background:white;color:#164e42;border:1px solid #b5d3c8;border-radius:9px;padding:7px;display:inline-flex;align-items:center;min-height:40px;font-size:13px;line-height:1.4}
+#transport91{overflow-wrap:anywhere;min-width:0}
+#transport91 input[type=search],#routes91 select{background:white;width:100%;min-width:0;max-width:100%;padding:9px 6px;font-size:14px;border:1px solid #abcac1;border-radius:9px;margin:4px 0}
+#routes91{min-width:0;overflow:hidden}
+.route91{margin:4px 6px 2px 0;text-align:left}
+.station91 span{display:inline-block;white-space:nowrap;border:2px solid white;padding:3px 6px;box-shadow:0 1px 5px #0004;border-radius:7px;color:white;font:bold 12px sans-serif}
+#quickTraffic[aria-pressed=true]{background:#145f53;color:white}
