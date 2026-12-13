@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check age and dispatch only when stale and idle
+      - name: Check both schedules and exercise dispatch on watchdog changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -26,9 +26,22 @@ jobs:
           repo=os.environ['GITHUB_REPOSITORY']
           base=f'repos/{repo}/actions/workflows/sync.yml'
           age=(dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(json.load(open('data/current.json'))['generated_at'])).total_seconds()/60
-          runs=json.loads(sp.check_output(['gh','api',base+'/runs?branch=main&per_page=5']))['workflow_runs']
+          def api(path):
+              return json.loads(sp.check_output(['gh','api',path]))
+          event=os.environ['GITHUB_EVENT_NAME']
+          for name in ('sync.yml','watchdog.yml'):
+              path=f'repos/{repo}/actions/workflows/{name}'
+              info=api(path)
+              events=api(path+'/runs?event=schedule&per_page=3')
+              print(name,info['state'],'scheduled:',events['total_count'],[(x['created_at'],x['conclusion']) for x in events['workflow_runs']])
+              if info['state']!='active' or not events['total_count']:
+                  print('::warning::No confirmed active schedule history for '+name)
+          runs=api(base+'/runs?branch=main&per_page=10')['workflow_runs']
           busy=any(r['status']!='completed' for r in runs)
-          print('Snapshot minutes:',round(age),'busy:',busy)
-          if age>=42 and not busy and os.environ['GITHUB_EVENT_NAME']!='push':
-              sp.run(['gh','api',base+'/dispatches','-F','ref=main','-F','inputs[origin]=watchdog'],check=True)
+          failed=bool(runs and runs[0]['conclusion']=='failure')
+          print('Snapshot minutes:',round(age),'busy:',busy,'last failed:',failed,'event:',event)
+          if not busy and (age>=42 or failed or event!='schedule'):
+              origin='watchdog' if event=='schedule' else 'diagnostic'
+              print('Dispatching',origin,flush=True)
+              sp.run(['gh','api',base+'/dispatches','-f','ref=main','-f','inputs[origin]='+origin],check=True)
           PY
