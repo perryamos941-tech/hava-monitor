@@ -63,6 +63,7 @@ with sync_playwright() as pw:
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
         p.click('[data-page="sources"]')
+        assert p.locator('a[href$="/actions/workflows/sync.yml"]').count()==0
         assert p.locator('#systemStatus .check82').count()==3
         p.get_by_text('查看環評及許可證',exact=True).click()
         assert p.locator("#other").is_visible()

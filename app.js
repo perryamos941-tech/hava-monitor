@@ -352,7 +352,7 @@ function historyPanel(host){
  el('p',rows.length?'無來源報錯 '+rows.filter(x=>!x.failed.length).length+' 次（'+Math.round(100*rows.filter(x=>!x.failed.length).length/rows.length)+'%）':'未有新版本執行紀錄'),
  el('p','只計已寫入的快照。未觸發、中止或未部署的工作請到 GitHub 查閱。','meta'));
  for(const r of rows.slice().reverse())b.append(el('p',time(r.at)+' · '+({push:'提交',schedule:'排程',watchdog:'備援排程',workflow_dispatch:'手動'}[r.event]||r.event)+' · '+r.count+' 行 · '+(r.checked?'檢查 '+r.checked+' 來源 · ':'')+(r.failed.join('、')||'沒有已報錯誤'),'meta'));
- host.append(b,safeLink('https://github.com/perryamos941-tech/hava-monitor/actions/workflows/sync.yml','前往 GitHub 手動同步 ↗'))
+ host.append(b)
 }
 function auditPanel(host){
  const box=el('details',undefined,'v8panel'),rows=data.audit||[]
