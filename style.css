@@ -34,3 +34,13 @@ body:not(.mapView){padding-bottom:var(--bottom)}nav{position:fixed;top:auto;bott
 #eveList form{float:right}
 #eveList h2{font-size:17px;margin:8px 0 16px}
 #eveList p{clear:both}
+
+#preferences,.v8panel{border:1px solid #c8dfd8;background:#f5fbf8;border-radius:12px;padding:12px;margin:10px 0;color:#123e39;overflow-wrap:anywhere}
+#preferences label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
+#preferences select{width:58%;min-height:42px}
+#preferences small,.v8panel small{color:#456561;display:block}
+.v8panel summary,#preferences summary{font-weight:700;cursor:pointer}
+.v8panel article{border-top:1px solid #c8dfd8;padding:10px 0}
+.v8panel p{margin:6px 0}
+.v8panel .after{color:#106451;font-weight:650}
+#eveBar #eve{line-height:1.35}
