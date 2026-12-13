@@ -11,6 +11,21 @@ with sync_playwright() as pw:
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')",timeout=15000)
         assert p.locator('#startup').is_hidden()
         assert '今天' in p.locator('#daily').text_content()
+        p.click('#quickTraffic')
+        assert p.locator('#transport91').is_visible()
+        assert p.locator('.station91').count()==7
+        p.evaluate("""() => {
+          data.feeds['交通 · 巴士及小巴站序']={stops:{a:['甲站',22.4376,114.03,30],b:['乙站',22.31,114.145,19000]},patterns:{sample:['KMB','X73','',['a','b']]}}
+          renderTransit91()
+        }""")
+        p.fill('#find91','乙站')
+        p.select_option('#routes91 select','sample')
+        assert '全程 2 站' in p.locator('#routes91').text_content()
+        p.click('#quickTraffic')
+        assert p.locator('.station91').count()==0
+        p.reload()
+        p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')",timeout=15000)
+        print('Transit layer OK',width,flush=True)
         original=p.locator('#stats strong').all_text_contents()
         p.click("#showHousing")
         assert p.locator('#stats strong').all_text_contents()==original
@@ -53,13 +68,13 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=0.9.1#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9")
+        p.goto("http://127.0.0.1:8765/?v=0.9.1")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
@@ -76,7 +91,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('#shared[open] .share9',timeout=5000)
         p.click('#shared form button')
         assert not p.locator('#shared').is_visible()
-        print('V0.9 public view and shared detail OK',width,flush=True)
+        print('V0.9.1 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
           data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
