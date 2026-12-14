@@ -60,7 +60,7 @@ with sync_playwright() as pw:
         p.click('#quickTraffic')
         assert p.locator('#resetMap span').inner_text()=='HAVA'
         assert not p.locator('.schemeLabel').count()
-        p.goto("http://127.0.0.1:8765/?v=1.0#transit-green")
+        p.goto("http://127.0.0.1:8765/?v=1.1#transit-green")
         p.wait_for_selector('#projectTabs',timeout=15000)
         assert p.locator('.schemeLabel').count()==3
         p.goto("http://127.0.0.1:8765/")
@@ -145,13 +145,13 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=1.0#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=1.1#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=1.0")
+        p.goto("http://127.0.0.1:8765/?v=1.1")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
@@ -176,7 +176,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('.leaflet-popup-content')
         assert '所選圖形' in p.locator('.leaflet-popup-content').inner_text()
         p.evaluate('()=>{map.closePopup()}')
-        print('V1.0 public view and shared detail OK',width,flush=True)
+        print('V1.1 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
           data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
@@ -253,6 +253,15 @@ with sync_playwright() as pw:
         assert not p.locator('.dayDot,.dayShape,.nextDot').count()
         p.evaluate("()=>{$('glow').click()}")
         assert p.locator('.dayDot').count()==1
+        p.evaluate("""()=>{
+          data.records.push({...data.records[0],id:'todayChange',lat:22.4345,valid_from:futureLimit(2)})
+          data.changes.unshift({project_id:'todayChange',action:'資料變更',at:new Date().toISOString()})
+          display()
+        }""")
+        assert p.locator('.changed11').count()==1
+        p.evaluate("document.getElementById('recent11').click()")
+        assert not p.locator('.changed11').count() and p.locator('.dayDot').count()==1
+        p.evaluate("()=>{data.records.pop();data.changes.shift();$('recent11').click()}")
         assert p.evaluate("dayGroups(data.changes).map(g=>g.items.length).join(',')==='2,1'")
         assert p.evaluate("startInfo(data.records[0],futureLimit(1),futureLimit(2))===null")
         assert p.evaluate("!startInfo({...data.records[0],valid_from:'bad'})")
