@@ -34,20 +34,31 @@ function metres91(y,x,lat=CENTER[0],lon=CENTER[1]){
 // Approximate control points traced from TTC 66/2026 Annex 1, page 5.
 // Never treat these as surveyed coordinates or service stops.
 const greenDoc='https://www.districtcouncils.gov.hk/yl/doc/2024_2027/tc/committee_meetings_doc/ttc/31633/TTC_2026_paper_66.pdf'
-const greenJoin=[22.442,113.985],southJoin=[22.437,114.008]
+// TTC 66/2026, Appendix 1. Trace in a 618 x 875 page, origin (515,58) in viewer.
+// Similarity fit to Nai Wai (668,691), HSK (684,601), TSW (840,443), Chung Fu (766,300).
+// Local east/north metres. Controls differ by 11–67 m; not an accuracy bound elsewhere.
+function trace93(points){
+ return points.map(([x,y])=>{
+  const dx=x-684,dy=601-y
+  return [22.4+(3598.75+10.80268*dy+.01489*dx)/110750,114+(-1200.75+10.80268*dx-.01489*dy)/102930]
+ })
+}
+const phase93=trace93([[665,687],[655,679],[655,675],[668,641],[666,630],[667,624],[678,602],[677,598],[666,594],[664,590],[680,550],[681,543],[679,524],[681,520],[692,516],[695,510],[708,467],[707,458],[694,440],[689,436],[645,436],[643,433],[639,394],[641,389],[664,373],[674,370]])
+const north93=trace93([[674,370],[683,366],[700,354],[700,349],[696,343],[687,335],[699,315],[704,312],[720,309],[733,303],[739,302],[763,302]])
+const south93=trace93([[733,303],[732,319],[734,333],[740,351],[750,370],[776,412],[785,430],[790,447],[791,455],[790,496],[785,528],[786,539],[790,551],[797,563],[806,573],[815,580],[832,589],[840,591],[850,586],[863,583],[870,574],[875,571],[891,566],[911,555],[918,555],[924,565],[925,593],[928,615],[934,632],[945,650],[951,656],[958,658],[977,654],[982,650],[992,621]])
 const schemes={
  green:{name:'智慧綠色集體運輸',title:'洪水橋／厦村及元朗南',parts:[
-  {name:'第一階段 · 泥圍至洪水橋／厦村',state:'擬議走線',color:'#09644f',path:[[22.4237,113.9868],[22.428,113.987],[22.432,113.9884],[22.435,113.987],[22.438,113.984],greenJoin,[22.445,113.981],[22.449,113.976],[22.451,113.977],[22.454,113.974],[22.456,113.977],[22.457,113.981]],text:'約 4.5 公里，規劃設 7 站。政府目標於 2031 年或之前完成相關道路工程，通車日期另行公布。',url:greenDoc+'#page=5'},
-  {name:'餘下階段 · 元朗南延伸',state:'規劃中',color:'#007f97',path:[greenJoin,[22.445,113.988],[22.445,113.992],[22.441,113.995],[22.444,114.001],[22.444,114.007],southJoin,[22.433,114.010],[22.430,114.014],[22.427,114.019],[22.423,114.018],[22.418,114.012]],branches:[[[22.444,114.001],[22.4481,114.0046]],[[22.444,114.007],[22.4481,114.0046]],[southJoin,[22.436,114.013],[22.434,114.014]],[[22.427,114.019],[22.429,114.020]]],text:'擬連接天水圍站及元朗南。政府目標於 2027 年上半年展開餘下階段設計工作。未確認在朗天峰設站。',url:greenDoc+'#page=5'},
-  {name:'餘下階段 · 向北延伸至頌富',state:'規劃中',color:'#007f97',path:[[22.457,113.981],[22.459,113.987],[22.462,113.991],[22.462,113.997],[22.461,113.997],[22.461,114.001]],text:'向北延伸，擬接駁輕鐵頌富站。全系統約 16 公里，採用無實體軌道的膠輪路面運輸。',url:greenDoc+'#page=5'}
+  {name:'第一階段 · 泥圍至洪水橋／厦村',state:'擬議走線',color:'#09644f',path:phase93,text:'約 4.5 公里，規劃設 7 站。政府目標於 2031 年或之前完成相關道路工程，通車日期另行公布。',url:greenDoc+'#page=5'},
+  {name:'餘下階段 · 元朗南延伸',state:'規劃中',color:'#007f97',path:south93,branches:[trace93([[790,496],[806,493],[808,490],[806,482],[818,474],[822,468]])],text:'經屏山往元朗南，另有支線通往天水圍站一帶。南端箭嘴只表示未來延伸方向，未有明確終點，地圖不繪出該段。政府目標於 2027 年上半年展開餘下階段設計工作。未確認在朗天峰設站。',url:greenDoc+'#page=5'},
+  {name:'餘下階段 · 向北延伸至頌富',state:'規劃中',color:'#007f97',path:north93,branches:[trace93([[687,335],[670,320],[655,305]])],text:'分別向流浮山方向及輕鐵頌富站延伸。全系統約 16 公里，採用無實體軌道的膠輪路面運輸。',url:greenDoc+'#page=5'}
  ]},
  rail:{name:'鐵路',title:'元朗及新界西北鐵路項目',parts:[
-  {name:'北環綫主綫',state:'已批准 · 工程推展中',color:'#674498',path:[[22.4348,114.0634],[22.4573,114.0533],[22.4754,114.062],[22.5,114.073],[22.502,114.105]],text:'錦上路經凹頭、牛潭尾及新田接駁古洞。以站區連線示意，按港鐵時間表預計 2034 年完成建造工程。',url:'https://mtrnorthernlink.hk/index.php/tc/project-timeline'},
-  {name:'港深西部鐵路 · 香港段',state:'2026 年 12 月 11 日刊憲',color:'#ab477d',path:[[22.432,113.987],[22.449,113.984],[22.466,113.984]],text:'示意洪水橋、厦村、流浮山三個擬建站區。香港段約 7.3 公里，跨海往前海的部分未繪出。',url:'https://www.info.gov.hk/gia/general/202612/11/P2026121100255p.htm'},
+  {name:'北環綫主綫',state:'已批准 · 工程推展中',color:'#674498',path:[[22.4348,114.0634],[22.4573,114.0533],[22.4754,114.062],[22.5,114.073],[22.502,114.105]],text:'錦上路經凹頭、牛潭尾及新田接駁古洞。只標示站區，按港鐵時間表預計 2034 年完成建造工程。',url:'https://mtrnorthernlink.hk/index.php/tc/project-timeline'},
+  {name:'港深西部鐵路 · 香港段',state:'2026 年 12 月 11 日刊憲',color:'#ab477d',path:[[22.4319,113.9884],...trace93([[742,372],[659,292]])],text:'示意洪水橋、厦村、流浮山三個擬建站區。香港段約 7.3 公里，跨海往前海的部分未繪出。',url:'https://www.info.gov.hk/gia/general/202612/11/P2026121100255p.htm'},
   {name:'屯馬綫洪水橋新站',state:'興建中',color:'#a55013',path:[[22.4319,113.9884]],text:'天水圍與兆康之間的新站，圖示為站區約址。',url:'https://www.mtr.com.hk/archive/corporate/en/press_release/PR-24-061-C.pdf'}
  ]},
  bus:{name:'新巴士線',title:'元朗區擬開辦巴士服務',parts:[
-  {name:'朗天苑往高鐵西九龍站',state:'九巴曾公布籌備 · 待核實開辦日期',color:'#23559d',path:[[22.4406,114.0153],[22.425,114.062],[22.38,114.059],[22.33,114.16],[22.305,114.165]],text:'九巴公布構想途經大欖隧道轉車站及深水埗。起點是朗邊的朗天苑，與朗天峰不同。只示意主要地區，未確認途經十八鄉路。',url:'https://www1.kmb.hk/news_detail.html?id=1394&year=2026'}
+  {name:'朗天苑往高鐵西九龍站',state:'九巴曾公布籌備 · 待核實開辦日期',color:'#23559d',path:[[22.4406,114.0153],[22.305,114.165]],text:'九巴公布構想途經大欖隧道轉車站及深水埗。起點是朗邊的朗天苑，與朗天峰不同。只示意主要地區，未確認途經十八鄉路。',url:'https://www1.kmb.hk/news_detail.html?id=1394&year=2026'}
  ]}
 }
 let corridorLayer,projectType='green',priorMode='all',wasPlans=false
@@ -62,8 +73,9 @@ function planFocus(parts){
  if(!map||!parts.length)return
  map.closePopup()
  const pts=parts.flatMap(p=>[...p.path,...(p.branches||[]).flat()])
- if(pts.length===1)map.setView(pts[0],15,{animate:false})
- else map.fitBounds(pts,{paddingTopLeft:[36,94],paddingBottomRight:[65,68],maxZoom:14,animate:false})
+ if(parts.length>1)pts.push(CENTER)
+ if(pts.length===1)map.setView(pts[0],14,{animate:false})
+ else map.fitBounds(pts,{paddingTopLeft:[54,106],paddingBottomRight:[78,78],maxZoom:14,animate:false})
 }
 function planDetails(p){
  const d=el('div',undefined,'project92')
@@ -72,30 +84,47 @@ function planDetails(p){
  d.append(name,el('small',p.state),el('p',p.text),safeLink(p.url,p.url.startsWith(greenDoc)?'官方走線圖 · 附件一 ↗':'查閱原文 ↗'))
  return d
 }
+function hint93(){
+ const hint=$('mapHint')
+ if(map&&map.getZoom()>14)hint.textContent='街道比例已隱藏示意圖，按「全段」恢復'
+ else hint.textContent=projectType==='green'?'概略走線 · 實線為第一階段，虛線為餘下階段':projectType==='rail'?'只標示站區概位 · 詳情列出沿途車站':'只標示起訖地區 · 途經地區見詳情'
+ if(projectType==='green')hint.append(safeLink(greenDoc+'#page=5','對照原圖 ↗'))
+}
+function draw93(){
+ if(!map||!corridorLayer||$('mode').value!=='transit')return
+ corridorLayer.clearLayers()
+ hint93()
+ if(map.getZoom()>14)return
+ const green=projectType==='green',bus=projectType==='bus'
+ const parts=planParts()
+ if(green){
+  const lines=parts.flatMap((p,i)=>[p.path,...(p.branches||[])].map(path=>({p,i,path})))
+  for(const {path} of lines)L.polyline(path,{weight:8,color:'white',interactive:false,smoothFactor:.25}).addTo(corridorLayer)
+  for(const {p,i,path} of lines)L.polyline(path,{weight:4,color:p.color,smoothFactor:.25,dashArray:i?'6 5':null}).bindPopup(()=>planDetails(p),{maxWidth:240}).addTo(corridorLayer)
+ }
+ parts.forEach((p,i)=>{
+  if(!green)for(const pt of p.path)L.circle(pt,{radius:bus?650:360,color:p.color,weight:2,fillOpacity:.16}).bindPopup(()=>planDetails(p),{maxWidth:240}).addTo(corridorLayer)
+  const names=green?[['第一階段','元朗南','頌富'][i]]:bus?['朗天苑','西九龍']:[['北環綫','港深西部鐵路','洪水橋站'][i]]
+  names.forEach((name,j)=>{
+   const label=el('span',name)
+   label.style.backgroundColor=p.color
+   const pt=p.path[green?[18,27,11][i]:bus?j:[2,2,0][i]]
+   L.marker(pt,{title:p.name,icon:L.divIcon({className:'schemeLabel',html:label,iconSize:[10,10],iconAnchor:[5,5]})}).bindPopup(()=>planDetails(p),{maxWidth:240}).addTo(corridorLayer)
+  })
+ })
+}
 function paintPlans(fit=false){
  const config=schemes[projectType],parts=planParts()
  const list=$('schemeList');list.replaceChildren(el('h2',config.title))
  corridorLayer?.clearLayers()
  for(const b of document.querySelectorAll('[data-scheme]'))b.setAttribute('aria-pressed',String(b.dataset.scheme===projectType))
+ if(projectType==='green')list.append(el('p','按元朗區議會文件第 66/2026 號附件一重繪，位置有偏差。請勿用作判斷個別屋苑距離或出入口位置。'))
  if(!parts.length)list.append(el('p','已有相關班次紀錄，暫不列作未來新線。請核對最新公告。'))
  for(const p of parts){
   const card=planDetails(p),focus=el('button','聚焦地圖')
   focus.onclick=()=>{sheet('low');planFocus([p])}
   if(map)card.append(focus)
   list.append(card)
-  if(!map)continue
-  const segments=[p.path,...(p.branches||[])]
-  for(const path of segments){
-   const point=path.length===1
-   if(!point)L.polyline(path,{color:'white',opacity:.92,weight:9,interactive:false}).addTo(corridorLayer)
-   const shape=point?L.circleMarker(path[0],{radius:9,color:'white',fillColor:p.color,fillOpacity:1}):
-    L.polyline(path,{weight:5,opacity:1,color:p.color,dashArray:projectType==='green'&&p===config.parts[0]?null:'9 7'})
-   shape.bindPopup(()=>planDetails(p),{maxWidth:240}).addTo(corridorLayer)
-  }
-  const label=el('span',projectType==='green'?['第一階段','元朗南','頌富'][config.parts.indexOf(p)]:projectType==='bus'?'朗天苑 → 西九龍':p.name.split(' · ')[0])
-  label.style.backgroundColor=p.color
-  const anchor=projectType==='green'?[5,8,3][config.parts.indexOf(p)]:Math.floor(p.path.length/2)
-  L.marker(p.path[anchor],{title:p.name,icon:L.divIcon({className:'schemeLabel',html:label,iconSize:[10,10],iconAnchor:[5,5]})}).bindPopup(()=>planDetails(p),{maxWidth:240}).addTo(corridorLayer)
  }
  const notices=$('schemeDocs');notices.replaceChildren()
  for(const [k,f] of Object.entries(data.feeds||{})){
@@ -107,8 +136,8 @@ function paintPlans(fit=false){
  }
  if(!notices.childElementCount)notices.append(el('p','暫未有其他相關文件。'))
  $('dockTitle').textContent=$('dockTitle').dataset.summary='未來交通 · '+config.name+' · 查看詳情'
- $('mapHint').textContent=projectType==='green'?'走線示意 · 深綠實線為第一階段，藍綠虛線為餘下階段':'規劃示意 · 不代表實際路徑或車站界線'
  if(fit)planFocus(parts)
+ draw93()
 }
 function renderTransit91(){
  const active=$('mode').value==='transit',changed=active!==wasPlans
@@ -118,7 +147,7 @@ function renderTransit91(){
  $('quickTraffic').textContent=active?'返回':'新交通'
  if(active){
   if(changed)$('browse').scrollTop=0
-  if(map&&!corridorLayer)corridorLayer=L.layerGroup().addTo(map)
+  if(map&&!corridorLayer){corridorLayer=L.layerGroup().addTo(map);map.on('zoomend',draw93)}
   if(map&&ring)ring.remove()
   paintPlans(changed)
  }else if(changed){
@@ -330,11 +359,11 @@ function statusCards(host,fresh,failed,stale){
  row('資料來源 · '+fresh+' 正常 · '+failed+' 失敗 · '+stale+' 逾時','各來源按自己的更新時間計算，手動參考另列。',failed||stale)
  row('自動更新 · '+syncLabel(),scheduleText()+'。60 分鐘未錄得自動同步會提示逾時。',!lastAuto()||Date.now()-Date.parse(lastAuto())>=3600000)
  const run=String(data.run_id||''),url='https://github.com/perryamos941-tech/hava-monitor/actions'
- const box=row('網站部署 · '+(loadError?'讀取失敗':'已讀取 V'+data.version+' 快照'),'快照時間 '+time(data.generated_at)+' · 網頁 V0.9.2',loadError||data.version!=='0.9.2')
+ const box=row('網站部署 · '+(loadError?'讀取失敗':'已讀取 V'+data.version+' 快照'),'快照時間 '+time(data.generated_at)+' · 網頁 V0.9.3',loadError||data.version!=='0.9.3')
  box.append(safeLink(/^\d+$/.test(run)?url+'/runs/'+run:url,'查看這次部署紀錄 ↗'))
  host.replaceChildren(panel)
 }
-function renderHealth(){const failures=errorSources(data.sources);$('sourceErrors').hidden=!failures.length;$('sourceErrors').textContent='查看 '+failures.length+' 個失敗來源';const entries=Object.entries(data.sources||{}),fresh=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))<=staleHours(s)*3600000).length;const failed=entries.filter(([,s])=>s.error).length,stale=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))>staleHours(s)*3600000).length;$('health').textContent=loadError?'網頁資料讀取失敗；顯示上次資料':entries.length?'來源健康：'+fresh+' 最近成功 · '+failed+' 失敗 · '+stale+' 逾時；未接駁／人工參考另列於資料來源':'尚未取得資料來源';$('health').append(el('div',publicStatus()));$('mapHint').textContent=(loadError?'讀取失敗 · ':data.generated_at&&Date.now()-Date.parse(data.generated_at)>10800000?'⚠ 超過 3 小時未更新 · ':publicStatus()+' · ')+(stale?'資料逾時 · ':'')+(radius===.5?'500 m':radius+' km')+' · '+($('mode').value==='future'?'官方點位 '+homesInView.filter(r=>r.pin).length+' · 方形約址 '+homesInView.filter(r=>!r.pin).length:'點選標記看詳情');if($('mode').value==='transit')$('mapHint').textContent=projectType==='green'?'走線示意 · 深綠實線為第一階段，藍綠虛線為餘下階段':'規劃示意 · 不代表實際路徑或車站界線';$('health').classList.toggle('warn',loadError||failed>0||stale>0||!lastAuto()||Date.now()-Date.parse(lastAuto())>=3600000);if(page==='sources'&&$('statusHost'))statusCards($('statusHost'),fresh,failed,stale)}
+function renderHealth(){const failures=errorSources(data.sources);$('sourceErrors').hidden=!failures.length;$('sourceErrors').textContent='查看 '+failures.length+' 個失敗來源';const entries=Object.entries(data.sources||{}),fresh=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))<=staleHours(s)*3600000).length;const failed=entries.filter(([,s])=>s.error).length,stale=entries.filter(([,s])=>s.success_at&&!s.error&&(Date.now()-Date.parse(s.success_at))>staleHours(s)*3600000).length;$('health').textContent=loadError?'網頁資料讀取失敗；顯示上次資料':entries.length?'來源健康：'+fresh+' 最近成功 · '+failed+' 失敗 · '+stale+' 逾時；未接駁／人工參考另列於資料來源':'尚未取得資料來源';$('health').append(el('div',publicStatus()));$('mapHint').textContent=(loadError?'讀取失敗 · ':data.generated_at&&Date.now()-Date.parse(data.generated_at)>10800000?'⚠ 超過 3 小時未更新 · ':publicStatus()+' · ')+(stale?'資料逾時 · ':'')+(radius===.5?'500 m':radius+' km')+' · '+($('mode').value==='future'?'官方點位 '+homesInView.filter(r=>r.pin).length+' · 方形約址 '+homesInView.filter(r=>!r.pin).length:'點選標記看詳情');if($('mode').value==='transit')hint93();$('health').classList.toggle('warn',loadError||failed>0||stale>0||!lastAuto()||Date.now()-Date.parse(lastAuto())>=3600000);if(page==='sources'&&$('statusHost'))statusCards($('statusHost'),fresh,failed,stale)}
 function kmLabel(km){return km===0.5?'500 米':km+' 公里'}
 function localPermit(r,km){return isPermit(r)&&Number.isFinite(r.distance_m)&&r.distance_m>=0&&r.distance_m<=km*1000}
 function permitWindow(records,km,start,end){
