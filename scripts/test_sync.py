@@ -307,4 +307,21 @@ class Test(unittest.TestCase):
   import sync
   self.assertIn('社區',sync.plan_use('安老院'))
   self.assertIn('住宅',sync.plan_use('擬議分層住宅'))
+ def test_gate11(self):
+  import datetime as dt
+  from verify_window import check
+  now=dt.datetime.now(dt.timezone.utc)
+  start=now-dt.timedelta(days=1)
+  history=[dict(at=(now-dt.timedelta(minutes=i*30)).isoformat(),event='schedule' if i%2 else 'watchdog',checked=1) for i in range(49)]
+  d=dict(history=history,sources={})
+  check(d,now,start)
+  with self.assertRaises(ValueError):check(d,now,start+dt.timedelta(seconds=1))
+  for kind in ('workflow_dispatch','push'):
+   history[1]['event']=kind
+   with self.assertRaises(ValueError):check(d,now,start)
+  history[1].update(event='schedule',checked=0)
+  with self.assertRaises(ValueError):check(d,now,start)
+  history[1]['checked']=1
+  d['sources']['WSD']={'error':'503'}
+  with self.assertRaises(ValueError):check(d,now,start)
 if __name__=='__main__':unittest.main()
