@@ -521,37 +521,67 @@ def case_plan(r):
             print('No gist',no,re.findall(r'[^"<> ]{0,60}gist[^"<> ]{0,20}',page,re.I)[:2])
     except Exception as exc:print('Plan unavailable',no,str(exc)[:100])
 
+def canonical_lot(value):
+    s=re.sub(r'[\s./-]+','',value.upper())
+    m=re.fullmatch(r'DD(\d{3})(?:LOT)?(\d+)(?:S?([A-Z])(?:SS?(\d+))?)?(RP)?',s)
+    if not m:return None
+    dd,n,a,b,r=m.groups()
+    return 'DD'+dd+'LOT'+n+(a or '')+(b or '')+(r or '')
+
+def lookup_one(key,base):
+    dd,n=re.match(r'DD(\d+)LOT(\d+)',key).groups()
+    url='https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/lus/lot/SearchNumber?text='
+    res=js(url+urllib.parse.quote('DD '+dd+' '+n))
+    candidates=[x['attributes'] for x in res['candidates']]
+    hits=[a for a in candidates if canonical_lot(a.get('PlaceName',''))==key and a.get('User_fld')=='Lot']
+    print('Lot search',key,len(hits),[a.get('PlaceName') for a in candidates[:4]])
+    if len(hits)!=1:return
+    hit=hits[0]
+    x,y=float(hit['X']),float(hit['Y'])
+    if not (815900<x<826400 and 827900<y<838400):return
+    args=dict(where='1=1',geometry=f'{x-3},{y-3},{x+3},{y+3}',geometryType='esriGeometryEnvelope',inSR=2326,outSR=4326,outFields='*',returnGeometry='true',f='geojson')
+    fc=js(base+'/query?'+urllib.parse.urlencode(args))
+    shapes=[f for f in fc['features'] if str(f['properties']['LotID'])==str(hit['Ref_ID'])]
+    print('Lot shapes',key,len(shapes))
+    if len(shapes)!=1:return
+    g=shapes[0]['geometry']
+    if g.get('type') not in ('Polygon','MultiPolygon'):return
+    if record('lot','plan',key,key,{},'',geometry=g):
+        return {'id':hit['PlaceName'],'geometry':g,'e':round(x),'n':round(y)}
+
 def lot_lookup(keys):
     base,layers=spatial_layers(LOT_ID)
     out={}
-    for layer in layers[:4]:
-        url=base+'/'+str(layer['id'])
-        meta=js(url+'?f=json')
-        fields=[f['name'] for f in meta.get('fields',[])]
-        print('Parcel layer',layer['id'],meta.get('geometryType'),fields)
-        if meta.get('geometryType')!='esriGeometryPolygon':continue
-        def query(**params):
-            return js(url+'/query?'+urllib.parse.urlencode(dict(outFields='*',outSR=4326,f='geojson',**params)))
-        sample=query(where='1=1',geometry='114.027,22.433,114.035,22.439',inSR=4326,geometryType='esriGeometryEnvelope',resultRecordCount=2,returnGeometry='false')
-        print('Parcel schema',str(sample.get('features',[])[:1] or sample.get('error'))[:750])
-        field=next((x for x in fields if x.upper() in ('LOTNO_EN','LOT_NO_EN','LOT_ID','LOTID','LOTNO','LOT_NO')),None)
-        if not field or not re.fullmatch(r'\w+',field):continue
-        for key in keys:
-            dd,n=re.fullmatch(r'DD(\d+)LOT(\d+)[A-Z0-9]*',key).groups()
-            result=query(where=f"{field} LIKE '%{dd}%{n}%'",returnGeometry='true',resultRecordCount=80)
-            if result.get('exceededTransferLimit') or len(result.get('features',[]))>=80:continue
-            for f in result.get('features',[]):
-                ident=str(f['properties'].get(field,'')).upper()
-                if re.sub(r'[\s./-]+','',ident)!=key:continue
-                g=f.get('geometry') or {}
-                if g.get('type') not in ('Polygon','MultiPolygon'):continue
-                if record('lot','plan',key,key,{},'',geometry=g):
-                    out.setdefault(key,[]).append({'id':ident,'geometry':g})
-    return {k:v[0] for k,v in out.items() if len(v)==1}
+    for key in sorted(keys):
+        time.sleep(.6)
+        try:out[key]=lookup_one(key,base+'/0')
+        except Exception as exc:
+            print('Lot lookup unavailable',key,str(exc)[:180])
+            out[key]=False
+    return out
+
+def inspect_plan(r):
+    case_plan(r)
+    if not r.get('plan_pdf'):return
+    try:
+        raw=fetch(r['plan_pdf'])
+        pages=subprocess.run(['pdftotext','-layout','-f','1','-l','6','-','-'],input=raw,capture_output=True,timeout=12,check=True).stdout.decode().split('\f')
+        no=r['details']['申請編號']
+        normal=lambda v:re.sub(r'\s+','',v.upper())
+        if not any(normal(no) in normal(p) for p in pages):
+            print('No text match',no)
+            return
+        r['pdf_case_match']=True
+        for i,p in enumerate(pages):
+            if '申請地點' in normal(p) and 'APPLICATIONSITE' in normal(p) and i>=2:
+                r['plan_page']=i+1
+                break
+        print('Plan index',no,r.get('plan_page'),[line.strip()[:155] for page in pages[:3] for line in page.splitlines() if re.search(r'\bLots?\b|地段第',line,re.I)][:3])
+    except Exception as e:print('PDF check unavailable',r['details']['申請編號'],str(e)[:80])
 
 def plan_references(rows):
     selected=[r for r in rows if re.search('大棠|大旗嶺|屏山|木橋頭村|塘頭埔村|唐人新村|白沙村',r['details']['地點'])][:40]
-    with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(case_plan,selected))
+    with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(inspect_plan,selected))
     print('Case plans',sum('plan_pdf' in r for r in selected),'of',len(selected))
     keys={lot_key(r['details']['地點']) for r in selected}-{None}
     if not keys:return
@@ -559,8 +589,9 @@ def plan_references(rows):
         lots=lot_lookup(keys)
         for r in selected:
             key=lot_key(r['details']['地點'])
-            if key in lots:r['parcel_ref']=lots[key]
-        print('Matched lots',len(lots),'of',len(keys))
+            if lots.get(key):r['parcel_ref']=lots[key]
+            elif lots.get(key) is False:r['parcel_error']=True
+        print('Matched lots',sum(bool(x) for x in lots.values()),'of',len(keys))
     except Exception as e:
         print('Lot reference unavailable',str(e)[:180])
         for r in selected:
