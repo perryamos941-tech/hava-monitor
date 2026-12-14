@@ -35,7 +35,7 @@ assert.equal(vm.runInContext(`(()=>{
  return permitTotals(entries,1).join(',')
 })()`,ctx),'1,1,1,2')
 ctx.Date=Date
-console.log('V0.9.1 permit window and radius OK')
+console.log('V0.9.2 permit window and radius OK')
 
 assert.equal(vm.runInContext(`(()=>{
  const h=3600000, now=Date.parse('2026-12-13T03:45:00Z')
@@ -50,7 +50,9 @@ assert.equal(vm.runInContext(`(()=>{
  !placeMatches({...p,distance_m:50},'大旗嶺')&&!placeMatches({...w,details:{...w.details,DISTRICT_ZHT:'屯門區'}},'鳳池村')&&
  !placeMatches({...p,details:{程序:'申請',地點:'元朗大旗嶺路丈量約份'}},'大旗嶺')
 })()`,ctx),true)
-console.log('V0.9.1 coverage and village grouping passed')
+console.log('V0.9.2 coverage and village grouping passed')
 
 assert(vm.runInContext("modeMatch({title:'MTR Long Ping Station',category:'cnp'},'traffic')",ctx))
 assert(vm.runInContext("Math.abs(metres91(22.444933,114.035964)-998.77)<.1",ctx))
+
+assert(vm.runInContext("upcomingBus(['朗天苑 → 高鐵西九龍站']) && !upcomingBus(['朗天苑 → 屯門公路轉車站'])",ctx))
