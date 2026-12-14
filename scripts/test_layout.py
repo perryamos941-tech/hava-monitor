@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         assert '今天' in p.locator('#daily').text_content()
         p.click('#quickTraffic')
         p.wait_for_selector('#projectTabs',timeout=5000)
-        assert '智慧綠色運輸' in p.locator('#dockTitle').text_content()
+        assert '智慧綠色集體運輸' in p.locator('#dockTitle').text_content(), p.locator('#dockTitle').text_content()
         if width<760:
             p.click('#handle')
         p.wait_for_selector('#transport91',timeout=5000)
