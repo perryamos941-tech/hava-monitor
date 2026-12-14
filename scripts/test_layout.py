@@ -60,7 +60,7 @@ with sync_playwright() as pw:
         p.click('#quickTraffic')
         assert p.locator('#resetMap span').inner_text()=='HAVA'
         assert not p.locator('.schemeLabel').count()
-        p.goto("http://127.0.0.1:8765/?v=0.9.5a#transit-green")
+        p.goto("http://127.0.0.1:8765/?v=1.0#transit-green")
         p.wait_for_selector('#projectTabs',timeout=15000)
         assert p.locator('.schemeLabel').count()==3
         p.goto("http://127.0.0.1:8765/")
@@ -129,6 +129,7 @@ with sync_playwright() as pw:
         assert p.locator(".parcelTag").count()==0
         assert sites()==0
         p.click('[data-page="planning"]')
+        p.locator('#other .fold1 summary').first.click()
         p.select_option('[aria-label="城規會定位狀態"]','地段界線參考')
         if p.evaluate('data.records.some(r=>r.parcel_ref)'):
             p.locator('#other details.item').filter(has_text='查看地段界線').first.locator('summary').first.click()
@@ -144,13 +145,13 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.5a#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=1.0#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.5a")
+        p.goto("http://127.0.0.1:8765/?v=1.0")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
@@ -175,7 +176,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('.leaflet-popup-content')
         assert '所選圖形' in p.locator('.leaflet-popup-content').inner_text()
         p.evaluate('()=>{map.closePopup()}')
-        print('V0.9.5a public view and shared detail OK',width,flush=True)
+        print('V1.0 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
           data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
@@ -230,6 +231,46 @@ with sync_playwright() as pw:
         p.click('#retryData')
         p.wait_for_selector('#startup',state='hidden',timeout=15000)
         print("Eve dialog OK" ,width,flush=True)
+        # Validate against deterministic HK dates, independent of today's live permits.
+        p.evaluate("""()=>{
+          setMode('all')
+          const pt={source:'EPD CNP',category:'cnp',valid_from:hkToday(),valid_to:futureLimit(1),details:{},lat:22.438,lon:114.032,distance_m:200}
+          const road={source:'TD Roadworks',category:'road',distance_m:300,title:'施工測試',details:{starttime:hkToday()+' 09:00'}}
+          data.records=[
+            {...pt,id:'01',title:'甲許可'},{...pt,id:'02',title:'乙許可'},
+            {...road,id:'03',geometry:{type:'LineString',coordinates:[[114.03,22.44],[114.032,22.44]]}},
+            {...road,id:'04',geometry:{type:'Polygon',coordinates:[[[114.027,22.438],[114.028,22.438],[114.028,22.439],[114.027,22.438]]]}},
+            {...pt,id:'05',title:'明日',lat:22.434,valid_from:futureLimit(1)}]
+          data.changes=['2026-12-14T16:01:00Z','2026-12-14T16:02:00Z','2026-12-14T15:59:00Z'].map(at=>({at,title:'甲許可',action:'新增',project_id:'01'}))
+          display()
+        }""")
+        assert p.locator('.dayShape').count()==2 and p.locator('.nextDot').count()==1
+        assert p.evaluate("startInfo(data.records[2]).label==='今日預定動工'&&startInfo(data.records[0]).label==='今日許可生效'")
+        assert p.locator('.dayDot').inner_text()=='2'
+        p.locator('.dayDot').click(timeout=4000)
+        assert p.locator('.joint button').count()==2
+        p.evaluate("()=>{map.closePopup();$('glow').click()}")
+        assert not p.locator('.dayDot,.dayShape,.nextDot').count()
+        p.evaluate("()=>{$('glow').click()}")
+        assert p.locator('.dayDot').count()==1
+        assert p.evaluate("dayGroups(data.changes).map(g=>g.items.length).join(',')==='2,1'")
+        assert p.evaluate("startInfo(data.records[0],futureLimit(1),futureLimit(2))===null")
+        assert p.evaluate("!startInfo({...data.records[0],valid_from:'bad'})")
+        p.evaluate("""()=>{
+          data.records.push({source:'城規會 · 處理中的規劃申請',id:'new',category:'plan',distance_m:null,title:'A/YL-TT/830 · 安老院',details:{申請編號:'A/YL-TT/830',地點:'大旗嶺',程序:'規劃許可申請',擬議用途:'安老院',用途分類:'社區'},url:'https://www.tpb.gov.hk/'})
+          Object.assign(planState,{loc:0,tag:'全部',q:''})
+          setPage('planning')
+        }""")
+        p.click('.chips1 button:text-is("社區")')
+        p.fill('#other input[type=search]:visible','830')
+        assert p.locator('.grid1 .tile1').count()==1
+        assert '未定位' in p.locator('.grid1').inner_text()
+        assert not p.locator('.grid1 .tile1>button').count()
+        p.click('[data-page="sources"]')
+        assert '定位待核實' in p.locator('#quality1').text_content()
+        assert p.evaluate("()=>{data.last_schedule=null;data.last_backup=null;data.trigger='push';return !lastAuto()}")
+        print("V1 dates, grouping, map filters, tracking and fallback OK",width,flush=True)
+        assert p.evaluate('''()=>{let now=Date.now(),at=new Date(now-10000).toISOString();data.history=[{event:'watchdog',at},{event:'push',at},{event:'workflow_dispatch',at},{event:'schedule',at}];return scheduleReview(now).includes('主排程 1 次 · 備援 1 次')}''')
         assert not errors, errors
         p.close()
     browser.close()
