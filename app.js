@@ -157,7 +157,10 @@ function paintPlans(fit=false){
 }
 function renderTransit91(){
  const active=$('mode').value==='transit',changed=active!==wasPlans
- document.body.classList.toggle('plans92',active);$('resetMap').setAttribute('aria-label',active?'查看全段':'回中心')
+ document.body.classList.toggle('plans92',active);const reset=$('resetMap')
+ reset.title=active?'查看全段':'回到 HAVA 朗天峰'
+ reset.setAttribute('aria-label',reset.title)
+ reset.querySelector('span').textContent=active?'全段':'HAVA'
  $('transport91').hidden=!active
  $('quickTraffic').setAttribute('aria-pressed',String(active))
  $('quickTraffic').textContent=active?'返回':'新交通'
@@ -559,7 +562,7 @@ function statusCards(host,fresh,failed,stale){
  const batch=data.history?.find(x=>x.at===data.generated_at)
  row('本次檢查 '+(batch?.checked??'未記錄')+' 個來源', '快照時間為同步開始時間。其他來源按各自週期更新。主排程和備援分開記錄，備援來源未能細分。',false)
  const run=String(data.run_id||''),url='https://github.com/perryamos941-tech/hava-monitor/actions'
- const box=row('網站部署 · '+(loadError?'讀取失敗':'已讀取 V'+data.version+' 快照'),'快照時間 '+time(data.generated_at)+' · 網頁 V0.9.5',loadError||data.version!=='0.9.5')
+ const box=row('網站部署 · '+(loadError?'讀取失敗':'已讀取 V'+data.version+' 快照'),'快照時間 '+time(data.generated_at)+' · 網頁 V0.9.5a',loadError||data.version!=='0.9.5')
  box.append(safeLink(/^\d+$/.test(run)?url+'/runs/'+run:url,'查看這次部署紀錄 ↗'))
  host.replaceChildren(panel)
 }
