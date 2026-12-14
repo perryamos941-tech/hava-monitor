@@ -46,7 +46,7 @@ assert.equal(vm.runInContext(`(()=>{
  if(!good.full||good.gaps||coverage([],now).n)return false
  const p={category:'plan',distance_m:null,details:{程序:'申請',地點:'新界元朗大旗嶺丈量約份第116約'}}
  const w={category:'wsd',distance_m:null,details:{DISTRICT_ZHT:'元朗區',LONG_ADDRESS_ZHT:'元朗鳳池村 , 元朗水田村一帶'}}
- return referenceGroups([p,w],1).length===1&&referenceGroups([p,w],3).length===3&&
+ return referenceGroups([p,w],1).length===0&&referenceGroups([p,w],3).length===2&&
  !placeMatches({...p,distance_m:50},'大旗嶺')&&!placeMatches({...w,details:{...w.details,DISTRICT_ZHT:'屯門區'}},'鳳池村')&&
  !placeMatches({...p,details:{程序:'申請',地點:'元朗大旗嶺路丈量約份'}},'大旗嶺')
 })()`,ctx),true)
@@ -74,3 +74,10 @@ assert(vm.runInContext(`(()=>{
  dateLine({category:'wsd',details:{DISTRICT_ZHT:'屯門區',WATER_TYPE_DESCRIPTION_ZHT:'鹹水'}}).includes('屯門區 · 鹹水')
 })()`,ctx))
 console.log('Section count, legacy links, geometry and water districts OK')
+
+assert(vm.runInContext(`(()=>{
+ const rows=['823','827','829'].map(n=>({source:'城規會 · 處理中的規劃申請',category:'plan',details:{程序:'規劃許可申請',申請編號:'A/YL-TT/'+n,地點:'元朗大旗嶺丈量約份第116約多個地段'+(n==='823'?'及毗連政府土地':'')}}))
+ const [south,north]=referenceGroups(rows,1)
+ return !referenceGroups(rows,.5).length&&referenceGroups(rows,5).length===2&&south.lat<north.lat&&north.lat<22.434&&
+ south.records.length===1&&north.records.length===1&&!placeMatches(rows[2],'大旗嶺')&&!tpbSite({...rows[1],details:{...rows[1].details,地點:'元朗'}})
+})()`,ctx))

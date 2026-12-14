@@ -42,6 +42,14 @@ with sync_playwright() as pw:
         assert p.locator('.schemeLabel').count()==3
         p.goto("http://127.0.0.1:8765/")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')",timeout=15000)
+        for no in ['823','827']:
+            if p.evaluate("n=>data.records.some(r=>tpbSite(r)?.no==='A/YL-TT/'+n)",no):
+                p.evaluate("n=>{location.hash='tpb-'+n}",no)
+                p.wait_for_function("n=>document.querySelector('.leaflet-popup-content')?.textContent.includes('A/YL-TT/'+n)",arg=no)
+                assert p.evaluate("map.getCenter().lat<22.434")
+                assert p.locator('[data-tpb="A/YL-TT/'+no+'"]').count()==1
+        p.goto("http://127.0.0.1:8765/")
+        p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         print('Transit layer OK',width,flush=True)
         original=p.locator('#stats strong').all_text_contents()
         p.click("#showHousing")
