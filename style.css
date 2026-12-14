@@ -188,8 +188,8 @@ body:not(.plans92) #quick #resetMap{display:flex;flex-direction:column;justify-c
 /* HAVA v1 */
 .pointV1{display:grid;place-items:center}
 .dotV1{display:grid;place-items:center;min-width:22px;height:22px;padding:0 3px;border-radius:50%;border:2px solid white;color:white;font:bold 12px system-ui;box-shadow:0 1px 4px #17343170}
-.dayDot{outline:4px solid #db5008;animation:halo1 2.6s ease-out infinite}
-.nextDot{outline:3px dashed #f6c116}
+.dayDot{outline:4px solid #c62638;animation:halo1 2.6s ease-out infinite}
+.nextDot{outline:3px dashed #e77500}
 @keyframes halo1{0%{box-shadow:0 0 0 4px #ea6804bf}85%,100%{box-shadow:0 0 0 13px #ea680400}}
 @media(prefers-reduced-motion:reduce){.dayDot{animation:none}}
 .start1{display:block;color:#a13b08;margin-bottom:6px}
@@ -230,3 +230,11 @@ body:not(.plans92) #quick #resetMap{display:flex;flex-direction:column;justify-c
 .event1[data-kind=規劃]>summary:before{background:#714399}
 .event1[data-kind=供水]>summary:before{background:#b93730}
 .event1[data-kind=移除]>summary:before{background:#747c79}
+
+.dotV1.fresh11{outline:3px solid #078456}
+.dotV1.changed11{outline:3px dashed #1457bc}
+.recent11tag{display:inline-block;padding:2px 7px;background:#e5f4ed;color:#075e43;border-radius:6px;font-weight:700;font-size:13px}
+.recent11tag.blue11{background:#e8f0ff;color:#164c9d}
+#rights11{margin:12px 0;line-height:1.65;overflow-wrap:anywhere}
+#rights11 summary{font-weight:600;cursor:pointer}
+#rights11 a{display:inline-block;padding:6px 10px 6px 0;color:#145b50}
