@@ -1111,6 +1111,8 @@ def track_projects(old,rows,feeds,sources,changes):
     for c in changes:
         key=c.get('project_id','')
         if key in aliases and 'tracking_id' not in c:c['tracking_id']=aliases[key]
+        if c.get('at')==NOW and c.get('action')=='新增' and index.get(c.get('tracking_id') or key,{}).get('active') is False:
+            c['action']='重新列出'
         if c.get('title','').startswith(DEC+' · '):
             no=(c['title'].split(' · ')+[''])[2].strip()
             if 'tpb:'+no in seen:c['tracking_id']='tpb:'+no
