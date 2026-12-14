@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/1.0 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/1.1 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -316,7 +316,9 @@ def district_csv_notices(url,district):
     except (OSError,TimeoutError):raw=secure_curl(url)
     return parse_water_csv(raw,url,district)
 def water_backup():
-    return pathlib.Path(os.environ['HAVA_WATER_FILE']).read_bytes()
+    file=os.getenv('HAVA_WATER_FILE')
+    if not file or not pathlib.Path(file).is_file():raise ValueError('未取得第二下載點資料')
+    return pathlib.Path(file).read_bytes()
 def wsd_primary():
     errors=[]
     for label,fn in [('WSD curl',lambda:secure_curl(WSD)),('WSD 備援',water_backup),('WSD',lambda:fetch(WSD))]:
@@ -419,7 +421,7 @@ def watched(item):
     rid,cat,title,url,status=item;raw=retry_call(lambda:fetch(url))
     if rid=='CEDD YL/2024/03':
         excerpt=contract_summary(raw)
-        return [record('Watch '+rid,cat,rid,title,{'資料性質':'官方合約專節；未核實工程精確邊界','官方合約摘要':excerpt,'頁面文字指紋':hashid(excerpt)},url,status=status,regional=True)]
+        return [record('Watch '+rid,cat,rid,title,{'資料性質':'官方合約專節；未核實工程精確邊界','頁面文字指紋':hashid(excerpt)},url,status=status,regional=True)]
     p=Blocks(url);p.feed(raw.decode('utf-8',errors='replace'))
     # Use normalized visible blocks; if unsupported, retain verified reference and mark failed.
     visible=' '.join(s for s,_ in p.blocks)
@@ -485,7 +487,7 @@ class PlanningRows(HTMLParser):
             self.cells.append(' '.join(''.join(self.cell).split()));self.cell=None
         if t=='tr' and self.cells:self.rows.append((self.cells,self.links,self.section))
 def plan_use(s):
-    return '、'.join(k for k,p in [('住宅','住宅|屋宇|房屋|分層樓宇'),('商業','商業|商店|食肆|寫字樓|酒店'),('社區及政府設施','政府|社會福利|學校|社區|醫院'),('鐵路','鐵路|港鐵|輕鐵'),('道路及交通','道路|停車|運輸|車路'),('工業及物流','倉庫|貯物|工場|物流|工業')] if re.search(p,s)) or '其他用途'
+    return '、'.join(k for k,p in [('住宅','住宅|屋宇|房屋|分層樓宇'),('商業','商業|商店|食肆|寫字樓|酒店'),('社區及政府設施','政府|社會福利|安老院|護老院|學校|社區|醫院'),('鐵路','鐵路|港鐵|輕鐵'),('道路及交通','道路|停車|運輸|車路'),('工業及物流','倉庫|貯物|工場|物流|工業')] if re.search(p,s)) or '其他用途'
 def planning_rows(raw):
     parser=PlanningRows();parser.feed(raw.decode('utf-8-sig'));out=[]
     for cells,links,section in parser.rows:
@@ -580,6 +582,11 @@ def lot_lookup(keys):
 
 _plan_cache={}
 def inspect_plan(r):
+    prev=_plan_cache.get(r['id'],{})
+    if prev.get('details')==r['details'] and prev.get('pdf_checked','')[:10]==NOW[:10] and prev.get('pdf_case_match'):
+        for k in ('plan_pdf','pdf_checked','plan_page','pdf_case_match'):
+            if k in prev:r[k]=prev[k]
+        return
     case_plan(r)
     if not r.get('plan_pdf'):return
     prior=_plan_cache.get(r['id'],{})
@@ -612,7 +619,7 @@ def plan_references(rows):
 def refresh_lots(rows):
     # Rotate bounded batches across all districts, never guess at multi-lot sites.
     pending={}
-    cutoff=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()
+    cutoff=(dt.datetime.fromisoformat(NOW)-dt.timedelta(hours=6)).isoformat()
     for r in rows:
         address=r['details']['地點']
         key=lot_key(address)
@@ -846,7 +853,72 @@ def transit_feed(name,url,raw):
     print('TRANSPORT',name,len(links),list(links)[:1])
     return dict(url=url,period='官方目錄／文件追蹤',rows=list(links),links=links)
 
+BUS_GIS='交通 · 專營巴士走線核對'
+BUS_ID='td_rcd_1638844988873_41214'
+FEEDS[BUS_GIS]='https://portal.csdi.gov.hk/csdi-webpage/dataset/'+BUS_ID
+
+def bus_shapes():
+    # Keep fingerprints only. Changes can be service variants or GIS corrections.
+    url='https://portal.csdi.gov.hk/server/rest/services/common/'+BUS_ID+'/FeatureServer/0/query?'
+    args=dict(where='1=1',geometry='113.980,22.391,114.080,22.484',
+              geometryType='esriGeometryEnvelope',inSR=4326,outSR=4326,
+              spatialRel='esriSpatialRelIntersects',returnGeometry='true',
+              outFields='COMPANY_CODE,ROUTE_NAMEE,ROUTE_SEQ',geometryPrecision=5,
+              maxAllowableOffset=0.00008,f='geojson')
+    data=retry_call(lambda:js(url+urllib.parse.urlencode(args)),attempts=2)
+    if data.get('exceededTransferLimit') or data.get('properties',{}).get('exceededTransferLimit') or len(data['features'])>=3000:
+        raise ValueError('走線資料未完整')
+    groups={}
+    for f in data['features']:
+        p,g=f['properties'],f['geometry']
+        if not p.get('ROUTE_NAMEE') or not p.get('COMPANY_CODE') or g['type'] not in ('LineString','MultiLineString'):
+            raise ValueError('走線格式有變')
+        if geomdistance(g)>5000:continue
+        key=p['COMPANY_CODE']+' '+p['ROUTE_NAMEE']
+        groups.setdefault(key,set()).add(hashid([p['ROUTE_SEQ'],g['coordinates']]))
+    if not groups:raise ValueError('走線資料缺漏')
+    return dict(url=FEEDS[BUS_GIS],period='5 公里內官方路線',rows=sorted(groups),
+                shapes={k:hashid(sorted(v)) for k,v in groups.items()})
+
+def bus_delta(prior,current):
+    a,b=prior['shapes'],current['shapes']
+    if len(b)<len(a)*.75:raise ValueError('走線數量異常，保留舊資料')
+    return sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k))
+
+def parcel_checks(rows):
+    # Never copy a lot geometry into the planning application's geometry.
+    sites={}
+    for r in rows:
+        if r['source']!=TPB_NAME or not r.get('parcel_ref'):continue
+        ref=r['parcel_ref']
+        key=lot_key(r['details']['地點'])
+        try:
+            g=ref['geometry']
+            if not key or canonical_lot(ref['id'])!=key or g['type'] not in ('Polygon','MultiPolygon'):
+                raise ValueError
+            polys=[g['coordinates']] if g['type']=='Polygon' else g['coordinates']
+            if not polys or any(not poly for poly in polys):raise ValueError
+            for poly in polys:
+                for ring in poly:
+                    if len(ring)<4 or ring[0]!=ring[-1] or any(not (113.8<x<114.4 and 22.2<y<22.6) for x,y,*_ in ring):
+                        raise ValueError
+                    if not any((b[0]-ring[0][0])*(c[1]-ring[0][1])!=(c[0]-ring[0][0])*(b[1]-ring[0][1]) for b,c in zip(ring[1:],ring[2:])):
+                        raise ValueError
+            distance=geomdistance(g)
+            if distance>5000:raise ValueError
+            ref['edge_m']=round(distance,2)
+            sites.setdefault(hashid(g['coordinates']),[]).append(r)
+        except (ValueError,TypeError,KeyError,IndexError):
+            r.pop('parcel_ref',None)
+            r.update(parcel_error=True,parcel_status='地段編號或界線異常，暫停上圖')
+    for group in sites.values():
+        if len({r['parcel_ref']['id'] for r in group})>1:
+            for r in group:
+                r.pop('parcel_ref')
+                r.update(parcel_error=True,parcel_status='不同地段共用界線，待核實')
+
 def monitor(name):
+    if name==BUS_GIS:return bus_shapes()
     url=FEEDS[name];period='';notes={}
     if name in TRANSIT:
         try:raw=fetch(url)
@@ -895,6 +967,7 @@ def monitor(name):
                 if '元朗' not in body:raise ValueError('無法核實政府公告')
                 rows=[x[-400:] for x in body.split('。') if any(k in x for k in ('個公營房屋單位','私人住宅','首批公營房屋'))]
                 if not rows:raise ValueError('未辨識公告內容')
+                rows=['公告內容指紋 '+hashid(rows)]
     return {'url':url,'rows':rows,'period':period,**({'notes':notes} if name==HB else {})}
 def sync_event():
     event=os.getenv('GITHUB_EVENT_NAME','local')
@@ -902,7 +975,10 @@ def sync_event():
 
 def due(name,status,event):
     # Allow for delivery jitter. A delayed trigger must not postpone the daily check.
-    interval=60 if name in (TDN,PRESS) else 30 if name=='WSD Suspension' else 60 if name in ('EPD CNP','TD Roadworks','HyD XP') else 1440
+    if name in ('WSD Suspension','EPD CNP','TD Roadworks','HyD XP',TDN):interval=30
+    elif name in (TPB_NAME,PRESS):interval=60
+    elif name.startswith('空間數據 · ') or name==BUS_GIS:interval=360
+    else:interval=1440
     status['interval_minutes']=interval
     if event not in ('schedule','watchdog') or status.get('error') or not status.get('success_at'):return True
     try:last=dt.datetime.fromisoformat(status['success_at'])
@@ -919,6 +995,12 @@ def update_feeds(old,sources,changes,event):
             s=sources.setdefault(k,{});s.update(checked_at=NOW,url=FEEDS[k])
             try:
                 d=f.result();prior=feeds.get(k)
+                if k==BUS_GIS and prior:
+                    delta=bus_delta(prior,d)
+                    if delta:
+                        d['diff']=dict(at=NOW,routes=delta)
+                        changes.insert(0,dict(at=NOW,action='須核對通告',title='專營巴士走線資料有變 · '+'、'.join(delta[:12])+'（共 '+str(len(delta))+' 條，未必改道）',project_id='transit:geometry'))
+                    elif 'diff' in prior:d['diff']=prior['diff']
                 if k==BUS and prior:
                     if len(d['patterns'])<len(prior['patterns'])*.7:raise ValueError('巴士站序大幅減少，保留舊表')
                     def nearby(table):return {key:v for key,v in table['stops'].items() if v[3]<=1000}
@@ -933,18 +1015,22 @@ def update_feeds(old,sources,changes,event):
                         title='班次表新見路線 · '+ '、'.join(added)+'（未必是新開辦路線）'
                         changes.insert(0,dict(at=NOW,action='須核對通告',title=title,project_id='transit:diff'))
                         d['diff']=dict(at=NOW,added=added,new=fresh,changed=affected,moved=moved)
+                    elif affected or set(prior['patterns'])-set(d['patterns']):
+                        names=sorted(set(affected)|{' '.join(prior['patterns'][x][:2]) for x in set(prior['patterns'])-set(d['patterns'])})
+                        changes.insert(0,dict(at=NOW,action='須核對通告',title='班次表站序有變 · '+'、'.join(names[:12])+'（未必改道）',project_id='transit:diff'))
+                        d['diff']=dict(at=NOW,added=[],new=fresh,changed=names,moved=moved)
                     elif 'diff' in prior:d['diff']=prior['diff']
                 if k==HB and prior and len(d['rows'])<len(prior['rows'])*.65:raise ValueError('建屋預測缺行，須核對來源')
                 if k==HB and prior and prior.get('notes')!=d.get('notes') and d['rows']==prior['rows']:
                     changes.insert(0,dict(at=NOW,action='註腳更新',title='房屋局 · 建屋預測註腳有變，請核對移交及銷售安排',project_id='feed:HB:notes'))
                 if k==DEC and prior and d['period']<prior['period']:raise ValueError('未有較新季度，保留原有紀錄')
-                if prior and d['rows']!=prior['rows'] and not (k==BD and prior['rows'] and prior['rows'][0].startswith('BDMD53.')):
+                if prior and k!=BUS_GIS and d['rows']!=prior['rows'] and not (k==BD and prior['rows'] and prior['rows'][0].startswith('BDMD53.')):
                     diff=sorted(set(d['rows'])-set(prior['rows']))
                     desc=('新增或修訂 '+str(len(diff))+' 項，移除 '+str(len(set(prior['rows'])-set(d['rows'])))+' 項')
                     for item in diff[:15] if k in (HB,BD,DEC,SALE,ACQ) else []:
                         changes.insert(0,dict(at=NOW,action='新增或修訂',title=k+' · '+item[:200],project_id='feed:'+hashid(item)))
                     changes.insert(0,dict(at=NOW,action='官方資料變更',title=k+' · '+desc,project_id='feed:'+k))
-                feeds[k]=d;s.update(url=d['url'],success_at=NOW,count=len(d['rows']),state='自動擷取 '+d['period'] if k in (ACQ,SALE,DEC,BD,HB) or k in TRANSIT else '指定文件變更監察')
+                feeds[k]=d;s.update(url=d['url'],success_at=NOW,count=len(d['rows']),state='自動擷取 '+d['period'] if k in (ACQ,SALE,DEC,BD,HB) or k in TRANSIT or k==BUS_GIS else '指定文件變更監察')
                 s.pop('error',None);print('V06',k,len(d['rows']),str(d['rows'][:1])[:160])
             except Exception as e:
                 s.update(error=str(e)[:240],state='同步失敗；保留上次資料' if k in feeds else '未取得可核實資料')
@@ -1054,6 +1140,13 @@ def track_projects(old,rows,feeds,sources,changes):
 def main():
     event=sync_event()
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
+    # Migrate earlier snapshots, including the network failure path.
+    for r in prev.values():
+        if r['source']=='Watch CEDD YL/2024/03':r['details'].pop('官方合約摘要',None)
+    for k in ('十八鄉及大旗嶺 · 收地公報','私樓 · 元朗改劃公告'):
+        f=old.get('feeds',{}).get(k)
+        if f and f['rows'] and not f['rows'][0].startswith('公告內容指紋 '):
+            f['rows']=['公告內容指紋 '+hashid(f['rows'])]
     _plan_cache.clear()
     _plan_cache.update((k,v) for k,v in prev.items() if v['source']==TPB_NAME)
     jobs=[(TPB_NAME,planning),('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
@@ -1079,14 +1172,24 @@ def main():
             if error is not None:raise ValueError(error)
             if name=='WSD Suspension':
                 items,route=items
-            unique={r['id']:r for r in items};rr=list(unique.values());guard_count(name,len(rr),len(prior));result.extend(rr);status.update(state='已讀取 · 零項紀錄' if not rr else '已讀取',success_at=NOW,count=len(rr));status.pop('error',None)
+            unique={r['id']:r for r in items}
+            rr=list(unique.values())
+            guard_count(name,len(rr),len(prior))
+            if name==TPB_NAME:
+                if not rr:raise ValueError('規劃清單為空')
+                if any(r['details']!=unique[r['id']]['details'] for r in items):
+                    raise ValueError('同一申請編號內容有衝突')
+                parcel_checks(rr)
+            status.update(state='已讀取 · 零項紀錄' if not rr else '已讀取',success_at=NOW,count=len(rr));status.pop('error',None)
             if name=='WSD Suspension':
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
-            if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1','0.9.2','0.9.3','0.9.4','0.9.5','1.0') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if name==TPB_NAME:print(name,len(rr))
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1','0.9.2','0.9.3','0.9.4','0.9.5','1.0','1.1') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            result.extend(rr)
         except Exception as exc:
-            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
+            result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) if r['source']=='HyD XP' else r for r in prior])
+            status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
             print(name,repr(exc))
     retired={'HyD XP Emergency','HyD XP Small works','HyD XP Capital works','HyD XP Extension'}
@@ -1100,6 +1203,7 @@ def main():
     sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
     sources.pop('TPB',None);sources.pop('BD / CEDD / HA',None)
     feeds=update_feeds(old,sources,changes,event)
+    parcel_checks(result)
     projects=track_projects(old,result,feeds,sources,changes)
     audit=old.get('audit',[])
     def log(kind,title,previous,current):
@@ -1128,11 +1232,15 @@ def main():
             for row in sorted(b-a):log('新表列入',name,'新增或修訂',row)
     for item in result:
         prior=prev.get(item['id'],{})
+        if item.get('parcel_ref') and prior.get('parcel_ref') and item['parcel_ref']['geometry']!=prior['parcel_ref']['geometry']:
+            log('地段界線有變',item['title'],prior['parcel_ref']['id'],item['parcel_ref']['id'])
+            changes.insert(0,dict(at=NOW,action='資料變更',title=item['title']+' · 地段參考有變',project_id=project_key(item),tracking_id=item['tracking_id']))
         if prior.get('plan_pdf') and item.get('plan_pdf') and item['plan_pdf']!=prior['plan_pdf']:
             log('圖則更新',item['title'],prior['plan_pdf'],item['plan_pdf'])
         if item.get('geometry'):item['distance_m']=round(geomdistance(item['geometry']),1)
         elif item.get('lat') is not None:item['distance_m']=round(dist(item['lat'],item['lon']),1)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
-    history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'projects':projects,'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'1.0','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
+    history.append(dict(at=NOW,event=event,version='1.1',run_id=os.getenv('GITHUB_RUN_ID'),checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
+    attribution='© 香港特別行政區政府及相關資料提供機構。來源：空間數據共享平台 CSDI、資料一線通及各部門（見 sources）。地段只供參考。'
+    payload={'attribution':attribution,'projects':projects,'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'1.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
 if __name__=='__main__':main()
