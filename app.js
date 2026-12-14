@@ -11,7 +11,7 @@ function isPermit(r){return r.category==='cnp'||String(r.source||'').startsWith(
 function cnpStatus(r){const [a,b]=period(r);if(!a||!b)return 'unknown';const now=displayDay||hkToday();return now<a?'future':now>b?'expired':'valid'}
 function permitMatches(r){if(!isPermit(r))return true;const f=$('permitFilter').value,s=cnpStatus(r);return f==='all'||(f==='current'&&s!=='expired')||f===s}
 const permitText={valid:'有效期內',future:'尚未生效',expired:'已過期',unknown:'日期未確認'};
-function dateLine(r){if(r.district)return r.status;if(r.category==='wsd')return [r.details.STATUS_ZHT,r.details.SUSPENSION_DATE_TIME&&'停水 '+r.details.SUSPENSION_DATE_TIME,r.details.ACTUAL_RESUMPTION_DATE_TIME&&'復水 '+r.details.ACTUAL_RESUMPTION_DATE_TIME].filter(Boolean).join(' · ');if(r.capacity)return r.status;if(r.housing)return r.id==='housing:SPHR'&&data.feeds?.[forecastKey]?r.status:'官方文件摘要 · 2026-12-13 核對';if(r===siuLo)return '歷史方案 · 未核實動工日期';if(r.category==='plan'&&r.details?.程序){const d=r.details;return [d.意見截止日期&&'意見截止 '+d.意見截止日期,d.暫定會議日期&&'暫定會議 '+d.暫定會議日期+(d.暫定會議日期<hkToday()?'（已過，結果待核對）':'')].filter(Boolean).join(' · ')||'日期待核實'}const [a,b]=period(r);if(isPermit(r))return '許可日期：'+(a||'未公布')+' 至 '+(b||'未公布')+' · '+permitText[cnpStatus(r)];if(r.category==='wsd'){const es=Object.entries(r.details||{}).filter(([k,v])=>v&&/date|time|start|end|日期|時間|開始|完結/i.test(k));return es.length?es.slice(0,4).map(([k,v])=>k+'：'+v).join(' · '):'停水日期：請查閱官方通告'}return '日期：以官方文件為準'}
+function dateLine(r){if(r.district)return r.status;if(r.category==='wsd')return [r.details.DISTRICT_ZHT,r.details.WATER_TYPE_DESCRIPTION_ZHT,r.details.STATUS_ZHT,r.details.SUSPENSION_DATE_TIME&&'停水 '+r.details.SUSPENSION_DATE_TIME,r.details.ACTUAL_RESUMPTION_DATE_TIME&&'復水 '+r.details.ACTUAL_RESUMPTION_DATE_TIME].filter(Boolean).join(' · ');if(r.capacity)return r.status;if(r.housing)return r.id==='housing:SPHR'&&data.feeds?.[forecastKey]?r.status:'官方文件摘要 · 2026-12-13 核對';if(r===siuLo)return '歷史方案 · 未核實動工日期';if(r.category==='plan'&&r.details?.程序){const d=r.details;return [d.意見截止日期&&'意見截止 '+d.意見截止日期,d.暫定會議日期&&'暫定會議 '+d.暫定會議日期+(d.暫定會議日期<hkToday()?'（已過，結果待核對）':'')].filter(Boolean).join(' · ')||'日期待核實'}const [a,b]=period(r);if(isPermit(r))return '許可日期：'+(a||'未公布')+' 至 '+(b||'未公布')+' · '+permitText[cnpStatus(r)];if(r.category==='wsd'){const es=Object.entries(r.details||{}).filter(([k,v])=>v&&/date|time|start|end|日期|時間|開始|完結/i.test(k));return es.length?es.slice(0,4).map(([k,v])=>k+'：'+v).join(' · '):'停水日期：請查閱官方通告'}return '日期：以官方文件為準'}
 let districtHomes=[];
 function locationGrade(r){
  if(r.distance_m==null&&['plan','wsd'].includes(r.category)&&r!==siuLo){
@@ -134,6 +134,7 @@ function paintPlans(fit=false){
    if(ok&&f.links[title]){const para=el('p');para.append(safeLink(f.links[title],title));notices.append(para)}
   }
  }
+ if(projectType==='green'&&data.feeds?.['交通 · 元朗南運輸系統走線']?.rows?.[0]!=='文件版本 428cd92ad569e3f5d12c')list.prepend(el('p','官方走線文件版本有變或未能核實，圖上仍為舊版示意，請對照原圖。','warn'))
  if(!notices.childElementCount)notices.append(el('p','暫未有其他相關文件。'))
  $('dockTitle').textContent=$('dockTitle').dataset.summary='未來交通 · '+config.name+' · 查看詳情'
  if(fit)planFocus(parts)
@@ -242,14 +243,24 @@ function daily(totals){
  }
  const water=data.records.filter(r=>r.category==='wsd'&&displayable(r,'life',false))
  const w=el('details')
- w.append(el('summary','區域停水通告 · '+water.length+' 項（不限距離）'),el('p','不包括已恢復供水。請核對受影響地址、日期及供水類別。','meta'))
+ w.append(el('summary','元朗及屯門停水通告 · '+water.length+' 項（不限距離）'),el('p','不包括已恢復供水。請核對受影響地址、日期及供水類別。','meta'))
  if(data.sources['WSD Suspension']?.error||!data.sources['WSD Suspension']?.success_at)w.append(el('p','未能確認最新停水資料。','warn'))
  w.append(...water.map(card),safeLink('https://www.wsd.gov.hk/tc/customer-services/temporary-water-suspension-notices-and-enquiries/planned/index.html','查閱水務署通告'))
  host.append(w)
 }
-function shareKey(r){
+function sectionKey(r){
  const k=projectKey(r)
  return r.source?.startsWith('HyD XP')?k+'|'+(r.details?.REF_ID_1||r.id):r.id
+}
+function shareKey(r){
+ const k=sectionKey(r)
+ return r.source?.startsWith('HyD XP')&&r.details?.REF_ID_1&&r.geometry?.type?k+'|'+r.geometry.type:k
+}
+function sectionCount(rows){return new Set(rows.map(sectionKey)).size}
+function sharedMatches(rows,key){
+ if(!key)return []
+ const exact=rows.filter(x=>shareKey(x)===key)
+ return exact.length?exact:rows.filter(x=>sectionKey(x)===key)
 }
 function shareItem(r){
  const a=el('button','分享項目','share9')
@@ -268,10 +279,13 @@ function shareItem(r){
 function openShared(){
  let key
  try{key=decodeURIComponent(location.hash.slice(6))}catch{}
- const r=key&&[...data.records,...allHomes(),siuLo].find(x=>shareKey(x)===key)
+ const matches=sharedMatches([...data.records,...allHomes(),siuLo],key)
  const host=$('sharedBody')
  host.replaceChildren()
- if(r){const item=card(r);item.open=true;host.append(item)}
+ if(matches.length){
+  if(matches.length>1)host.append(el('p','舊連結對應多個圖形，請按路段或範圍查看。'))
+  for(const r of matches){const item=card(r);item.open=true;host.append(item)}
+ }
  else host.append(el('p','這個項目已不在最新清單內，或連結不完整。請查閱官方最新資料。'))
  if(!$('shared').open)$('shared').showModal()
 }
@@ -329,15 +343,46 @@ if(r.details?.申請編號){
  for(const t of matches)d.append(el('p','歷次決定（以日期及覆核進度為準） · '+t))
 }
 if(r.distance_m!=null&&map&&(r.geometry||r.lat!=null)){
- const focus=el('button','查看位置');focus.onclick=()=>{if($('shared').open)$('shared').close();setPage('home');sheet('low');requestAnimationFrame(()=>{const pt=r.geometry?L.geoJSON(r.geometry).getBounds().getCenter():[r.lat,r.lon];map.setView(pt,17,{animate:false});L.popup().setLatLng(pt).setContent(summaryPopup(r)).openOn(map)})};d.append(focus,el('p'))
+ const focus=el('button','查看位置');focus.onclick=()=>focusRecord(r);d.append(focus,el('p'))
 }
 if(r===scheme4)d.append(safeLink('https://www.tpb.gov.hk/en/whats_new/Gist_Decision/757_rpc_Gist_e.pdf','2025-01-10 城規會決定摘要'),el('p'),safeLink('https://www.tpb.gov.hk/uploads/page/meetings/RNTPC/Y_YL_19/Y_YL_19_MainPaper.pdf','城規會 Y/YL/19 原方案'),el('p'),safeLink('https://www.hk01.com/%E5%9C%B0%E7%94%A2%E6%A8%93%E5%B8%82/1092605/%E6%96%B0%E4%B8%96%E7%95%8C%E5%85%83%E6%9C%97%E6%81%86%E9%A6%99%E8%A3%BD%E9%A4%85%E5%BB%A0%E6%97%81%E9%96%92%E7%BD%AE30%E5%B9%B4%E5%9C%B0%E7%9A%AE-%E7%94%B3%E5%BB%BA1116%E4%BC%99-%E8%A6%8F%E5%8A%83%E7%BD%B2%E4%B8%8D%E5%8F%8D%E5%B0%8D','香港01 報道'),el('p'));
 if(r.short==='元龍街')d.append(safeLink(hkhsReport,'房協年報 · 720 伙'),el('p'),safeLink(ylsPlan,'區議會位置圖'),el('p'));
 if(r.checkLink)d.append(safeLink(r.checkLink,'噪音許可證資料來源'),el('p'));
 if(r.geoUrl)d.append(safeLink(r.geoUrl,'官方點位來源'),el('p'));if(r.capacity&&r.housing)d.append(safeLink(devURL,'發展局容量表'),el('p'));if(r.plan)d.append(safeLink(r.plan,r.url===publicNotice?'開啟地政總署收地圖（PDF）':'開啟區議會位置圖（PDF）'),el('p'));if(r.url)d.append(safeLink(r.url,'查閱官方資料'));return d}
+// Anchor the popup on an actual source vertex, not the centre of an empty bounding box.
+function sourceVertex(r){
+ if(!r.geometry)return [r.lat,r.lon]
+ let pt,best=Infinity
+ function visit(a){
+  if(typeof a[0]!=='number'){a.forEach(visit);return}
+  const m=metres91(a[1],a[0])
+  if(m<best){best=m;pt=[a[1],a[0]]}
+ }
+ visit(r.geometry.coordinates)
+ return pt
+}
+function focusRecord(r){
+ if($('shared').open)$('shared').close()
+ if($('mode').value==='transit')$('quickTraffic').click()
+ if(r.distance_m>radius*1000){radius=[1,3,5].find(k=>k*1000>=r.distance_m)||5;syncRadius()}
+ setPage('home')
+ requestAnimationFrame(()=>{
+  map.closePopup()
+  const pt=sourceVertex(r)
+  if(!pt)return
+  const shape=L.geoJSON(r.geometry||{type:'Point',coordinates:[pt[1],pt[0]]},{
+   interactive:false,style:{color:'#082f49',weight:5,fillOpacity:.19},
+   pointToLayer:(_,p)=>L.circleMarker(p,{interactive:false,color:'#082f49',radius:9})
+  }).addTo(map)
+  map.fitBounds(shape.getBounds(),{paddingTopLeft:[36,110],paddingBottomRight:[60,52],maxZoom:17,animate:false})
+  const summary=summaryPopup(r)
+  if(r.geometry&&/Line|Polygon/.test(r.geometry.type))summary.append(el('p','深藍色為所選圖形，氣泡指向圖形上的參考點。','meta'))
+  L.popup({maxWidth:245}).setLatLng(pt).setContent(summary).on('remove',()=>shape.remove()).openOn(map)
+ })
+}
 function projectKey(r){const d=r.details||{};if(r.source?.startsWith('HyD XP')){const p=d.PLAN_ID||d.XP_NO||d.PERMIT_NO||d.PERMIT_NUMBER;if(p)return 'HyD XP:'+String(p).trim()}if(r.category==='cnp'&&d['許可證'])return 'EPD CNP:'+String(d['許可證']).trim();return r.id}
 function groups(rs){const g=new Map();for(const r of rs){const k=projectKey(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)}return [...g.values()].map(parts=>({parts,first:parts[0],distance:Math.min(...parts.map(x=>x.distance_m??Infinity))})).sort((a,b)=>a.distance-b.distance)}
-function projectCard(g){if(g.parts.length===1)return card(g.first);const d=el('details',undefined,'item');d.append(el('summary',recordTitle(g.first)),el('div',g.parts.length+' 個符合篩選的路段 · 最近 '+Math.round(g.distance)+' m · '+[...new Set(g.parts.map(x=>labels[x.category]||x.category))].join('／'),'meta'));d.append(el('p','各路段許可日期及用途可能不同，請展開核對。','meta'));d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.loaded){d.dataset.loaded='1';for(const r of g.parts)d.append(card(r))}});return d}
+function projectCard(g){if(g.parts.length===1)return card(g.first);const d=el('details',undefined,'item');d.append(el('summary',recordTitle(g.first)),el('div',(g.first.source?.startsWith('HyD XP')?sectionCount(g.parts)+' 個路段 · '+g.parts.length+' 個圖形':g.parts.length+' 項紀錄')+' · 最近 '+Math.round(g.distance)+' m · '+[...new Set(g.parts.map(x=>labels[x.category]||x.category))].join('／'),'meta'));d.append(el('p','各路段許可日期及用途可能不同，請展開核對。','meta'));d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.loaded){d.dataset.loaded='1';for(const r of g.parts)d.append(card(r))}});return d}
 function hkToday(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
 function futureLimit(days){const d=new Date(hkToday()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
 function staleHours(s){return s.interval_minutes===1440?27:s.interval_minutes===30?1.5:3}
@@ -358,6 +403,8 @@ function statusCards(host,fresh,failed,stale){
  }
  row('資料來源 · '+fresh+' 正常 · '+failed+' 失敗 · '+stale+' 逾時','各來源按自己的更新時間計算，手動參考另列。',failed||stale)
  row('自動更新 · '+syncLabel(),scheduleText()+'。60 分鐘未錄得自動同步會提示逾時。',!lastAuto()||Date.now()-Date.parse(lastAuto())>=3600000)
+ const batch=data.history?.find(x=>x.at===data.generated_at)
+ row('本次檢查 '+(batch?.checked??'未記錄')+' 個來源', '快照時間為同步開始時間。其他來源按各自週期更新。主排程和備援分開記錄，備援來源未能細分。',false)
  const run=String(data.run_id||''),url='https://github.com/perryamos941-tech/hava-monitor/actions'
  const box=row('網站部署 · '+(loadError?'讀取失敗':'已讀取 V'+data.version+' 快照'),'快照時間 '+time(data.generated_at)+' · 網頁 V0.9.3',loadError||data.version!=='0.9.3')
  box.append(safeLink(/^\d+$/.test(run)?url+'/runs/'+run:url,'查看這次部署紀錄 ↗'))
@@ -433,7 +480,7 @@ function watchDay(){
 function renderForecast(){const host=$('forecast');host.replaceChildren();const h=el('div',undefined,'sectionhead');h.append(el('h2','未來 '+forecastDays+' 日許可生效預告'),el('span','不代表實際開工'));host.append(h);const buttons=el('div',undefined,'maptools');for(const days of [7,30,365]){const b=el('button',days+' 日');b.type='button';b.setAttribute('aria-pressed',String(days===forecastDays));b.onclick=()=>{forecastDays=days;renderForecast()};buttons.append(b)}host.append(buttons);const rs=permitWindow(data.records,radius,futureLimit(1),futureLimit(forecastDays));const gs=groups(rs).sort((a,b)=>a.parts.map(r=>period(r)[0]).sort()[0].localeCompare(b.parts.map(r=>period(r)[0]).sort()[0]));host.append(el('p',kmLabel(radius)+'內全部許可 · '+gs.length+' 個許可／計劃 · '+rs.length+' 條紀錄。按生效日期排列，不受圖層或個人提醒設定影響，不含未定位或生效日未確認項目。','meta'));const list=el('div');let n=0;const more=el('button','顯示更多');const add=()=>{for(const g of gs.slice(n,n+15))list.append(projectCard(g));n+=15;more.hidden=n>=gs.length};more.onclick=add;add();host.append(list,more);if(!gs.length)host.append(el('p','未有符合條件的已知許可；不代表沒有工程。','meta'))}
 function closeDetails(){$('browse').hidden=false;$('dockTitle').textContent=$('dockTitle').dataset.summary||'工程及發展';$('mapDetails').hidden=true;$('mapDetailBody').replaceChildren();if(map)map.closePopup()}
 function showDetails(r){map.closePopup();const d=card(r);d.open=true;$('mapDetailBody').replaceChildren(d);detailSheet();$('closeDetails').focus({preventScroll:true})}
-function summaryPopup(r){const d=el('div',undefined,'mapSummary');d.append(el('strong',recordTitle(r)),el('div',(labels[r.category]||r.category)+' · '+distText(r),'meta'),el('div',dateLine(r),'permitDates'));if(r.projectNote||r.note)d.append(el('div',r.projectNote||r.note,'housingNote'));const buttons=el('div',undefined,'popupButtons'),more=el('button','查看詳情'),close=el('button','關閉');more.type=close.type='button';more.onclick=()=>showDetails(r);close.onclick=()=>map.closePopup();buttons.append(more,close);d.append(buttons);return d}
+function summaryPopup(r){const d=el('div',undefined,'mapSummary');d.append(el('strong',recordTitle(r)),el('div',(labels[r.category]||r.category)+' · '+distText(r),'meta'),el('div',dateLine(r),'permitDates'));if(r.geoWarning)d.append(el('div',r.geoWarning,'warn'));if(r.projectNote||r.note)d.append(el('div',r.projectNote||r.note,'housingNote'));const buttons=el('div',undefined,'popupButtons'),more=el('button','查看詳情'),close=el('button','關閉');more.type=close.type='button';more.onclick=()=>showDetails(r);close.onclick=()=>map.closePopup();buttons.append(more,close);d.append(buttons);return d}
 function directoryRecord(r){return r.category==='wsd'&&Boolean(r.details?.DISTRICT||r.details?.DISTRICT_CHINESE)&&/WSMS_OPEN_DATA\([A-Z]+\)\.csv/i.test(r.details?.URL||'')}
 function resetMap(){if($('mode').value==='transit'&&wasPlans){planFocus(planParts());return}if(map&&ring){map.closePopup();map.fitBounds(ring.getBounds(),{padding:[12,12],animate:false});lastFitRadius=radius}}
 // Reference markers stay outside measured project counts and the live TPB feed.
@@ -591,6 +638,7 @@ function review(host){
 function historyPanel(host){
  const rows=(data.history||[]).filter(x=>Date.now()-Date.parse(x.at)<604800000),scheduled=rows.filter(x=>['schedule','watchdog'].includes(x.event));
  const b=el('details',undefined,'review');b.open=true;b.append(el('summary','近 7 日 · 已保存同步 '+rows.length+' 次 · 自動同步 '+scheduled.length+' 次'),
+ el('p','主排程 '+scheduled.filter(x=>x.event==='schedule').length+' 次 · 備援標記 '+scheduled.filter(x=>x.event==='watchdog').length+' 次 · 自動快照有來源報錯 '+scheduled.filter(x=>x.failed?.length).length+' 次'),
  el('p',rows.length?'無來源報錯 '+rows.filter(x=>!x.failed.length).length+' 次（'+Math.round(100*rows.filter(x=>!x.failed.length).length/rows.length)+'%）':'未有新版本執行紀錄'),
  el('p','只計已寫入的快照。未觸發、中止或未部署的工作請到 GitHub 查閱。','meta'));
  for(const r of rows.slice().reverse())b.append(el('p',time(r.at)+' · '+({push:'提交',schedule:'排程',watchdog:'備援排程',workflow_dispatch:'手動'}[r.event]||r.event)+' · '+r.count+' 行 · '+(r.checked?'檢查 '+r.checked+' 來源 · ':'')+(r.failed.join('、')||'沒有已報錯誤'),'meta'));
@@ -835,7 +883,7 @@ let lastRefs=[];function drawReferences(rows){lastRefs=rows;
  }
  if(!places.length&&!homes.length)bar.append(el('p','這個範圍未有符合條件的參考點。','meta'))
 }
-function display(){if(!data.generated_at)return;displayDay=hkToday();renderEve();const all=[...data.records,...allHomes()].filter(r=>r.distance_m!=null&&r.distance_m<=radius*1000);const q=$('search').value.trim().toLowerCase();const matches=r=>displayable(r,$('mode').value,$('restored').checked)&&permitMatches(r)&&(filter==='all'||r.category===filter)&&(!q||JSON.stringify(r).toLowerCase().includes(q));const selected=all.filter(matches).sort((a,b)=>a.distance_m-b.distance_m);const regional=[...allHomes(),siuLo,...data.records].filter(r=>r.distance_m==null&&inScope(r)&&matches(r));const projects=groups(selected);drawReferences([...regional,...selected.filter(r=>r.pin)]);impact(all);saveView();$('dockTitle').dataset.summary='篩選結果 · '+projects.length+' 個計劃 / '+regional.length+' 項區域資料';if($('mapDetails').hidden)$('dockTitle').textContent=$('dockTitle').dataset.summary;$('unlocated').open=filter==='plan'||!projects.length;$('unlocated').querySelector('summary').textContent=(filter==='plan'?'區域規劃及公告（不限距離）':'區域公告及未能精確定位的紀錄')+' · '+regional.length;$('scope').textContent=({0.5:'屋苑周邊',1:'居住環境',3:'生活及交通',5:'物業發展'})[radius]+' · 屋苑中心直線距離';const totals=permitTotals(data.records,radius);daily(totals);$('areaLabel').textContent=kmLabel(radius)+'內全部許可';$('stats').replaceChildren(...['有效噪音許可','有效掘路計劃','明天生效','未來 7 日生效'].map((label,i)=>{const x=el('div',undefined,'stat');x.append(el('small',label),el('strong',String(totals[i])));return x}));$('count').textContent='篩選結果 · '+projects.length+' 個計劃／許可 · '+selected.length+' 項路段／紀錄'+(Object.values(data.sources).some(s=>s.error||s.state==='尚未接駁')?' · 來源不完整':'');if(filter==='plan')$('count').textContent=projects.length+' 項已定位 · '+regional.length+' 項區域規劃';const msg=filter==='plan'&&regional.length?'以下區域資料尚未核實地界，請展開個別紀錄查看。':data.generated_at?'目前沒有符合條件的已定位紀錄；不代表附近沒有工程。':'尚未完成首次官方資料同步。';$('records').replaceChildren(...(projects.length?projects.slice(0,limit).map(projectCard):[el('p',msg,'meta')]));$('moreRecords').hidden=limit>=projects.length;$('regional').replaceChildren(...(regional.length?groups(regional).map(projectCard):[el('p','未有符合條件的區域紀錄。','meta')]));if(map){ring.setRadius(radius*1000);if($('mode').value!=='transit'&&(page==='home'||page==='map')&&lastFitRadius!==radius)resetMap();const mapped=selected.filter(r=>!r.pin&&visibleLayers.has(r.category));const key=[displayDay,data.generated_at,radius,$('mode').value,...mapped.map(r=>r.id)].join('|');if(key!==mapKey){mapKey=key;layer.clearLayers();for(const g of groups(mapped)){const byCategory=new Map();for(const r of g.parts){if(!byCategory.has(r.category))byCategory.set(r.category,[]);byCategory.get(r.category).push(r)}for(const [cat,parts] of byCategory){const color=colors[cat]||'#555';const features=parts.map((r,i)=>({type:'Feature',properties:{i},geometry:r.geometry||(Number.isFinite(r.lat)&&Number.isFinite(r.lon)?{type:'Point',coordinates:[r.lon,r.lat]}:null)})).filter(f=>f.geometry);if(!features.length)continue;try{const m=L.geoJSON({type:'FeatureCollection',features},{renderer:canvasRenderer,style:{color,weight:strokeWidth(),opacity:$('mode').value==='traffic'?.45:.74,fillOpacity:.12},pointToLayer:(_,latlng)=>L.circleMarker(latlng,{renderer:canvasRenderer,radius:strokeWidth()+1,color,weight:2,fillOpacity:.64}),onEachFeature:(feature,item)=>item.bindPopup(()=>summaryPopup(parts[feature.properties.i]),{maxWidth:250,minWidth:135,closeButton:true,autoPan:true,autoPanPadding:[28,34],closeOnClick:true})});layer.addLayer(m)}catch(e){console.warn('Invalid geometry',g.first.id,e)}}}}}renderHealth();renderTransit91();if(page==='home'||page==='map')renderForecast();renderOther()}
+function display(){if(!data.generated_at)return;displayDay=hkToday();renderEve();const all=[...data.records,...allHomes()].filter(r=>r.distance_m!=null&&r.distance_m<=radius*1000);const q=$('search').value.trim().toLowerCase();const matches=r=>displayable(r,$('mode').value,$('restored').checked)&&permitMatches(r)&&(filter==='all'||r.category===filter)&&(!q||JSON.stringify(r).toLowerCase().includes(q));const selected=all.filter(matches).sort((a,b)=>a.distance_m-b.distance_m);const regional=[...allHomes(),siuLo,...data.records].filter(r=>r.distance_m==null&&inScope(r)&&matches(r));const projects=groups(selected);drawReferences([...regional,...selected.filter(r=>r.pin)]);impact(all);saveView();$('dockTitle').dataset.summary='篩選結果 · '+projects.length+' 個計劃 / '+regional.length+' 項區域資料';if($('mapDetails').hidden)$('dockTitle').textContent=$('dockTitle').dataset.summary;$('unlocated').open=filter==='plan'||!projects.length;$('unlocated').querySelector('summary').textContent=(filter==='plan'?'區域規劃及公告（不限距離）':'區域公告及未能精確定位的紀錄')+' · '+regional.length;$('scope').textContent=({0.5:'屋苑周邊',1:'居住環境',3:'生活及交通',5:'物業發展'})[radius]+' · 屋苑中心直線距離';const totals=permitTotals(data.records,radius);daily(totals);$('areaLabel').textContent=kmLabel(radius)+'內全部許可';$('stats').replaceChildren(...['有效噪音許可','有效掘路計劃','明天生效','未來 7 日生效'].map((label,i)=>{const x=el('div',undefined,'stat');x.append(el('small',label),el('strong',String(totals[i])));return x}));$('count').textContent='篩選結果 · '+projects.length+' 個計劃／許可 · '+sectionCount(selected)+' 項路段／紀錄'+(Object.values(data.sources).some(s=>s.error||s.state==='尚未接駁')?' · 來源不完整':'');if(filter==='plan')$('count').textContent=projects.length+' 項已定位 · '+regional.length+' 項區域規劃';const msg=filter==='plan'&&regional.length?'以下區域資料尚未核實地界，請展開個別紀錄查看。':data.generated_at?'目前沒有符合條件的已定位紀錄；不代表附近沒有工程。':'尚未完成首次官方資料同步。';$('records').replaceChildren(...(projects.length?projects.slice(0,limit).map(projectCard):[el('p',msg,'meta')]));$('moreRecords').hidden=limit>=projects.length;$('regional').replaceChildren(...(regional.length?groups(regional).map(projectCard):[el('p','未有符合條件的區域紀錄。','meta')]));if(map){ring.setRadius(radius*1000);if($('mode').value!=='transit'&&(page==='home'||page==='map')&&lastFitRadius!==radius)resetMap();const mapped=selected.filter(r=>!r.pin&&visibleLayers.has(r.category));const key=[displayDay,data.generated_at,radius,$('mode').value,...mapped.map(r=>r.id)].join('|');if(key!==mapKey){mapKey=key;layer.clearLayers();for(const g of groups(mapped)){const byCategory=new Map();for(const r of g.parts){if(!byCategory.has(r.category))byCategory.set(r.category,[]);byCategory.get(r.category).push(r)}for(const [cat,parts] of byCategory){const color=colors[cat]||'#555';const features=parts.map((r,i)=>({type:'Feature',properties:{i},geometry:r.geometry||(Number.isFinite(r.lat)&&Number.isFinite(r.lon)?{type:'Point',coordinates:[r.lon,r.lat]}:null)})).filter(f=>f.geometry);if(!features.length)continue;try{const m=L.geoJSON({type:'FeatureCollection',features},{renderer:canvasRenderer,style:{color,weight:strokeWidth(),opacity:$('mode').value==='traffic'?.45:.74,fillOpacity:.12},pointToLayer:(_,latlng)=>L.circleMarker(latlng,{renderer:canvasRenderer,radius:strokeWidth()+1,color,weight:2,fillOpacity:.64}),onEachFeature:(feature,item)=>item.bindPopup(()=>summaryPopup(parts[feature.properties.i]),{maxWidth:250,minWidth:135,closeButton:true,autoPan:true,autoPanPadding:[28,34],closeOnClick:true})});layer.addLayer(m)}catch(e){console.warn('Invalid geometry',g.first.id,e)}}}}}renderHealth();renderTransit91();if(page==='home'||page==='map')renderForecast();renderOther()}
 function planningPage(host){
  const plans=[...allHomes(),siuLo,...data.records].filter(r=>r.category==='plan'||r.source==='Watch CEDD YL/2024/03'),src=data.sources['城規會 · 處理中的規劃申請'];
  host.append(el('h2','規劃發展'),el('p','元朗區及周邊 · 此清單涵蓋全區，不受地圖半徑限制。暫定會議日期可能更改。','meta'));
@@ -861,7 +909,7 @@ function planningPage(host){
  input.oninput=kind.onchange=use.onchange=show;show();
  host.append(safeLink('https://www.tpb.gov.hk/tc/plan_application/application_comment.html','城規會處理中申請'),el('p'),safeLink('https://www.tpb.gov.hk/tc/meetings/rntpc_meeting.html','查閱小組委員會會議紀錄及決定'),el('p'),safeLink('https://www.ozp.tpb.gov.hk/','法定規劃綜合網站'))
 }
-function renderOther(){const other=$('other');other.replaceChildren();if(page==='planning')return planningPage(other);if(page==='sources'){const host=el('div');host.id='statusHost';communityInfo(other);const adv=el('details');adv.id='advanced9';adv.append(el('summary','進階 · 自動更新及部署紀錄'),host);other.append(adv);renderHealth();historyPanel(adv);const env=el('button','查看環評及許可證');env.onclick=()=>setPage('environment');other.append(env);adv.append(el('p'),safeLink('https://github.com/perryamos941-tech/hava-monitor/actions?query=event%3Aschedule','排程執行紀錄'),el('p'));other.append(el('h2','官方資料來源及同步狀態'));feedPanel(other);for(const [name,s] of Object.entries(data.sources)){if(name==='交通 · 巴士及小巴站序')continue;const d=el('div',undefined,'source');d.append(el('strong',name),el('p',s.interval_minutes===1440?'每日檢查':s.interval_minutes?'目標每 '+s.interval_minutes+' 分鐘檢查':'參考或已整合來源','meta'),el('p',health(s)+' · '+(s.state||'待首次同步')+' · 最後成功：'+time(s.success_at)+' · 檢查：'+time(s.checked_at),'meta'));if(s.count!==undefined)d.append(el('p','取得 '+s.count+' 項紀錄；零項不代表無工程','meta'));if(s.error){d.classList.add('sourceFailed');const error=el('details',undefined,'sourceError');error.open=true;error.append(el('summary','錯誤詳情'),el('p',s.error,'warn'));d.append(error);if(name==='WSD Suspension')d.append(safeLink('https://www.wsd.gov.hk/tc/customer-services/temporary-water-suspension-notices-and-enquiries/planned/index.html','手動查閱官方停水通告'))}if(s.url)d.append(safeLink(s.url,'官方資料'));other.append(d)}}else if(page==='updates'){other.append(el('h2','最新動態'));auditPanel(other);for(const c of (data.changes||[]).filter(c=>c.project_id&&!/巴士及小巴站序|新見站位/.test(c.title)).slice(0,100))other.append(el('div',time(c.at)+' · '+c.action+' · '+c.title,'source'));if(!data.changes?.some(c=>c.project_id))other.append(el('p','尚未有已確認的資料變更。','meta'))}else if(page==='environment'){other.append(el('h2','環評及環境許可證'));const rs=data.records.filter(r=>['eia','ep','notice','cnp'].includes(r.category)&&(r.distance_m==null||r.distance_m<=radius*1000)&&permitMatches(r));other.append(...rs.map(card));if(!rs.length)other.append(el('p','未有已同步的相關紀錄；請查閱官方登記冊。','meta'));other.append(safeLink('https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA','環評登記冊'),el('p'),safeLink('https://www.epd.gov.hk/eia/en/register/index.php?search_type=AEP','環境許可證'),el('p'),safeLink('https://www.epd.gov.hk/eia/en/adver/index.php','公眾查閱公告'))}}
+function renderOther(){const other=$('other');other.replaceChildren();if(page==='planning')return planningPage(other);if(page==='sources'){const host=el('div');host.id='statusHost';communityInfo(other);const adv=el('details');adv.id='advanced9';adv.append(el('summary','進階 · 自動更新及部署紀錄'),host);other.append(adv);renderHealth();historyPanel(adv);const env=el('button','查看環評及許可證');env.onclick=()=>setPage('environment');other.append(env);adv.append(el('p'),safeLink('https://github.com/perryamos941-tech/hava-monitor/actions?query=event%3Aschedule','排程執行紀錄'),el('p'));other.append(el('h2','官方資料來源及同步狀態'));feedPanel(other);for(const [name,s] of Object.entries(data.sources)){const d=el('div',undefined,'source');d.append(el('strong',name==='交通 · 巴士及小巴站序'?'交通 · 巴士路線核對':name),el('p',s.interval_minutes===1440?'每日檢查':s.interval_minutes?'目標每 '+s.interval_minutes+' 分鐘檢查':'參考或已整合來源','meta'),el('p',health(s)+' · '+(s.state||'待首次同步')+' · 最後成功：'+time(s.success_at)+' · 檢查：'+time(s.checked_at),'meta'));if(s.count!==undefined)d.append(el('p','取得 '+s.count+' 項紀錄；零項不代表無工程','meta'));if(s.error){d.classList.add('sourceFailed');const error=el('details',undefined,'sourceError');error.open=true;error.append(el('summary','錯誤詳情'),el('p',s.error,'warn'));d.append(error);if(name==='WSD Suspension')d.append(safeLink('https://www.wsd.gov.hk/tc/customer-services/temporary-water-suspension-notices-and-enquiries/planned/index.html','手動查閱官方停水通告'))}if(s.url)d.append(safeLink(s.url,'官方資料'));other.append(d)}}else if(page==='updates'){other.append(el('h2','最新動態'));auditPanel(other);for(const c of (data.changes||[]).filter(c=>c.project_id&&!/巴士及小巴站序|新見站位/.test(c.title)).slice(0,100))other.append(el('div',time(c.at)+' · '+c.action+' · '+c.title,'source'));if(!data.changes?.some(c=>c.project_id))other.append(el('p','尚未有已確認的資料變更。','meta'))}else if(page==='environment'){other.append(el('h2','環評及環境許可證'));const rs=data.records.filter(r=>['eia','ep','notice','cnp'].includes(r.category)&&(r.distance_m==null||r.distance_m<=radius*1000)&&permitMatches(r));other.append(...rs.map(card));if(!rs.length)other.append(el('p','未有已同步的相關紀錄；請查閱官方登記冊。','meta'));other.append(safeLink('https://www.epd.gov.hk/eia/en/register/index.php?search_type=EIA','環評登記冊'),el('p'),safeLink('https://www.epd.gov.hk/eia/en/register/index.php?search_type=AEP','環境許可證'),el('p'),safeLink('https://www.epd.gov.hk/eia/en/adver/index.php','公眾查閱公告'))}}
 function setPage(p){
  page=p==='map'?'home':p;const on=page==='home';document.body.classList.toggle('mapView',on);$('workspace').hidden=!on;$('other').hidden=on;
  document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===(page==='environment'?'sources':page)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
