@@ -1135,7 +1135,7 @@ function recentIndex11(events,day){
  const result=new Map(),start=Date.parse(day+'T00:00:00+08:00')-6*86400000
  for(const e of events){
   const t=Date.parse(e.at)
-  if(!(t>=start&&t<start+7*86400000)||!['新增','資料變更','延期','期限更改','新增或修訂'].includes(e.action))continue
+  if(!(t>=start&&t<start+7*86400000)||!['新增','資料變更','延期','期限更改','新增或修訂','重新列出'].includes(e.action))continue
   for(const key of [e.tracking_id,e.project_id]){
    if(key&&(!result.has(key)||result.get(key).time<t))result.set(key,{time:t,fresh:e.action==='新增',label:e.action==='新增'?'新增':'變更'})
   }
@@ -1397,11 +1397,11 @@ function timeline(host){
  paint('全部');auditPanel(host)
 }
 function scheduleReview(now=Date.now()){
- const events=(data.history||[]).filter(x=>['schedule','watchdog'].includes(x.event)&&Date.parse(x.at)<=now&&Date.parse(x.at)>=now-86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))
+ const events=(data.history||[]).filter(x=>x.checked!==0&&['schedule','watchdog'].includes(x.event)&&Date.parse(x.at)<=now&&Date.parse(x.at)>=now-86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))
  const intervals=events.slice(1).map((x,i)=>Date.parse(x.at)-Date.parse(events[i].at))
  const main=events.filter(x=>x.event==='schedule').length
- const gap=intervals.length?Math.round(Math.max(...intervals)/60000)+' 分鐘':'樣本不足'
- return '過去 24 小時 · 主排程 '+main+' 次 · 備援 '+(events.length-main)+' 次 · 相鄰自動快照最長間隔 '+gap+'。備援未區分 Cloudflare 及 GitHub。'
+ const gap=events.length?Math.round(Math.max(...intervals,Date.parse(events[0].at)-(now-86400000),now-Date.parse(events.at(-1).at))/60000)+' 分鐘':'樣本不足'
+ return '過去 24 小時 · 主排程 '+main+' 次 · 備援 '+(events.length-main)+' 次 · 最長空檔（包括首尾） '+gap+'。備援未區分 Cloudflare 及 GitHub。'
 }
 function qualityPanel(host){
  const rows=data.records.filter(r=>r.details?.程序),requests=rows.filter(r=>!tpbSite(r)&&r.distance_m==null&&!r.parcel_ref)
@@ -1434,7 +1434,7 @@ function qualityPanel(host){
  const changes=(data.audit||[]).filter(x=>/官方點位|圖則/.test(x.kind))
  for(const c of changes.slice(0,10))box.append(el('p',c.title+' · '+c.kind+' · '+time(c.at)))
  const archived=Object.entries(data.projects||{}).filter(([,p])=>!p.active)
- const past=details1('來源已移除 · '+archived.length+' 組')
+ const past=details1('來源未再列出，待核實 · '+archived.length+' 組')
  past.append(el('p','不代表完工或取消。保留編號以便重新配對。'))
  for(const [id,p] of archived.sort((a,b)=>b[1].removed.localeCompare(a[1].removed)).slice(0,60))past.append(el('p',p.title+' · '+time(p.removed)))
  box.append(past);host.append(box)
