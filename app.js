@@ -375,6 +375,7 @@ if(r.details?.申請編號){
    d.append(go,el('p'))
   }
  }else if(r.distance_m==null){
+  if(r.plan_docs)d.append(safeLink(r.plan_docs,'城規會申請文件及圖則 ↗'),el('p'))
   if(r.plan_pdf)d.append(safeLink(r.plan_pdf+(r.plan_page?'#page='+r.plan_page:''),r.plan_page?'查看位置圖 · 第 '+r.plan_page+' 頁 ↗':'城規會申請摘要及位置圖 ↗'),el('p'))
   if(r.parcel_ref){
    d.append(el('p',r.parcel_ref.id+' · HK1980 E '+r.parcel_ref.e+' N '+r.parcel_ref.n+' · 只供查閱地段界線，未核實申請範圍。'),safeLink('https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1637217253134_22729','地政總署地段資料 ↗'),el('p'))
@@ -446,17 +447,34 @@ function planClass94(r){
  if(r.distance_m!=null)return '官方點位或路段'
  return '未定位'
 }
+function parcelMapCredit94(){
+ const node=el('div')
+ node.style.cssText='background:#fff;padding:2px 4px;font-size:9px;line-height:12px;margin:0 0 2px 2px'
+ const logo=el('img')
+ logo.src='https://www.landsd.gov.hk/images/landsd_logo_tc.svg'
+ logo.alt='地政總署';logo.width=76;logo.style.display='block'
+ node.append(logo,el('span','Map from Lands Department'))
+ const c=L.control({position:'bottomleft'})
+ c.onAdd=()=>node
+ return c.addTo(map)
+}
+let credit94
 function showParcel94(r){
  if($('shared').open)$('shared').close()
- setPage('home');closeDetails();sheet('low')
+ const v=sourceVertex(r.parcel_ref)
+ if(!v)return
+ const m=metres91(...v)
+ radius=[1,3,5].find(k=>k*1000>=m)||5
+ syncRadius();setPage('home');setMode('future')
  requestAnimationFrame(()=>{
   map.invalidateSize();map.closePopup()
+  const badge=credit94?null:parcelMapCredit94()
   const shape=L.geoJSON(r.parcel_ref.geometry,{interactive:false,style:{color:'#9b4a0a',weight:3,dashArray:'6 4',fillOpacity:.11}}).addTo(map)
   const bounds=shape.getBounds(),pt=bounds.getCenter()
   map.fitBounds(bounds,{maxZoom:18,padding:[55,75],animate:false})
   const note=el('div')
   note.append(el('small','Map from Lands Department · © 香港特區政府 地政總署 / CSDI'),el('p'),el('strong',r.details.申請編號+' · 地段參考'),el('p','橙色虛線為地段界線。實際範圍以城規會圖則為準。'),safeLink(r.plan_pdf||r.url,'查看城規會原文 ↗'))
-  L.popup({maxWidth:230}).setLatLng(pt).setContent(note).on('remove',()=>shape.remove()).openOn(map)
+  L.popup({maxWidth:230}).setLatLng(pt).setContent(note).on('remove',()=>{shape.remove();badge?.remove()}).openOn(map)
  })
 }
 function trigger94(){return ({push:'程式提交',schedule:'主排程',watchdog:'備援排程',workflow_dispatch:'手動執行'}[data.trigger]||'未記錄')}
@@ -464,7 +482,7 @@ function header94(){
  if(!data.generated_at||loadError)return
  const last=lastAuto(),late=!last||Date.now()-Date.parse(last)>=3600000
  $('sync').textContent='最後檢查：'+time(data.generated_at)
- const status=el('span',trigger94()+' · '+(late?syncLabel():'自動同步正常'))
+ const status=el('span',trigger94()+' · '+(late?syncLabel():'自動 '+time(last).slice(-8)))
  status.style.cssText='display:block;font-weight:600;color:'+(late?'#ffdc91':'#a8efdc')
  $('sync').append(status)
 }
@@ -933,8 +951,22 @@ let lastRefs=[];function drawReferences(rows){lastRefs=rows;
  let bar=$('planReferences');
  if(!bar)return;
  bar.hidden=!active;bar.replaceChildren();
+ if(credit94){credit94.remove();credit94=null}
  if(!active)return;
- bar.append(el('p','實線面為官方範圍，紫色方點為圖則約址，橙色虛線為選取的地段參考，藍色為停水地名。僅有村名的規劃申請保留於清單。同一通告可涵蓋多條村，參考點不計入精確統計。','meta'));
+ const parcels=planning?rows.filter(r=>r.parcel_ref&&metres91(...sourceVertex(r.parcel_ref))<=radius*1000):[]
+ if(map&&parcels.length){
+  credit94=parcelMapCredit94()
+  for(const r of parcels){
+   const f=L.geoJSON(r.parcel_ref.geometry,{style:{color:'#9b4a0a',weight:2.5,dashArray:'6 4',fillOpacity:.12}})
+   f.bindPopup(()=>summaryPopup(r),{maxWidth:240}).addTo(planPins)
+  }
+ }
+ if(parcels.length){
+  const list=el('details',undefined,'item')
+  list.append(el('summary','地段界線參考 · '+parcels.length+' 宗（按最近頂點篩選）'),el('p','© 香港特區政府地政總署 / CSDI。地段可能只涉及部分申請用地。','meta'),...parcels.map(card))
+  bar.append(list)
+ }
+ bar.append(el('p','實線面為官方範圍，紫色方點為圖則約址，橙色虛線為地段參考，藍色為停水地名。僅有村名的規劃申請保留於清單。同一通告可涵蓋多條村，參考點不計入精確統計。','meta'));
  const homes=rows.filter(r=>planning&&onMap(r)&&inScope(r)).sort((a,b)=>homeInfo(a).number-homeInfo(b).number);
  if(homes.length){
   housingLayer(bar,homes);
@@ -982,6 +1014,8 @@ function planningPage(host){
   const opt=el('option',k+(loc94.children.length?'（'+apps94.filter(r=>planClass94(r)===k).length+'）':''));opt.value=k;loc94.append(opt)
  }
  host.append(el('p','城規會申請共 '+apps94.length+' 宗 · '+apps94.filter(r=>r.plan_pdf).length+' 宗附摘要連結，當中 '+apps94.filter(r=>r.pdf_case_match).length+' 宗已比對文件編號。約址及地段參考不計入精確距離。','meta'))
+ const errors94=apps94.filter(r=>r.parcel_error).length
+ if(errors94)host.append(el('p','地段服務未能查閱 '+errors94+' 宗，請參閱城規會圖則。','warn'))
  const view=el('button','在地圖查看規劃參考點');view.onclick=()=>revealHousing(null);host.append(view);review(host);stages(host);auditPanel(host);feedPanel(host);
  const input=el('input'),kind=el('select'),use=el('select'),list=el('div');
  input.type='search';input.placeholder='搜尋地點、申請編號或用途';input.setAttribute('aria-label',input.placeholder);
