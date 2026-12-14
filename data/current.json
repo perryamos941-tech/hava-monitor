@@ -1,6 +1,6 @@
 {
 "audit":[],
-"last_backup":"2026-12-14T02:43:00.565824+00:00",
+"last_backup":"2026-12-14T03:12:37.071684+00:00",
 "version":"0.9.4",
 "history":[
 {
@@ -474,9 +474,16 @@
 "checked":6,
 "failed":[],
 "count":2797
+},
+{
+"at":"2026-12-14T03:12:37.071684+00:00",
+"event":"watchdog",
+"checked":1,
+"failed":[],
+"count":2799
 }
 ],
-"run_id":"49200214758",
+"run_id":"49203667171",
 "last_schedule_id":"49196437902",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -17106,7 +17113,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-14T02:09:47.098945+00:00",
-"generated_at":"2026-12-14T02:43:00.565824+00:00",
+"generated_at":"2026-12-14T03:12:37.071684+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -27406,8 +27413,8 @@
 "LONG_ADDRESS_ZHT":"玉桂園 ",
 "CAUSE":"Installation of Electromagnetic Flowmeter  ",
 "CAUSE_ZHT":"水錶安裝工程 ",
-"STATUS":"Suspension not yet started",
-"STATUS_ZHT":"停水仍未開始"
+"STATUS":"Supply being suspended",
+"STATUS_ZHT":"現正停水"
 },
 "url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
 },
@@ -27839,6 +27846,57 @@
 "SUSPENSION_DATE_TIME":"14-12-2026 09:38",
 "LONG_ADDRESS":"AREA AROUND SAN SHAM ROAD NEAR LAMPPOST AD7516",
 "LONG_ADDRESS_ZHT":"新深路近燈柱AD7516一帶",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply being suspended",
+"STATUS_ZHT":"現正停水"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026121417121",
+"title":"大圍村",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026121417121",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Yuen Long",
+"DISTRICT_ZHT":"元朗區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"14-12-2026 10:41",
+"ACTUAL_RESUMPTION_DATE_TIME":"14-12-2026 10:52",
+"LONG_ADDRESS":"TAI WAI TSUEN",
+"LONG_ADDRESS_ZHT":"大圍村",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026121417123",
+"title":"壆圍村",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026121417123",
+"WATER_TYPE_DESCRIPTION":"Fresh And Salt Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水及鹹水",
+"DISTRICT_ENG":"Yuen Long",
+"DISTRICT_ZHT":"元朗區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"14-12-2026 10:48",
+"LONG_ADDRESS":"POK WAI TSUEN",
+"LONG_ADDRESS_ZHT":"壆圍村",
 "CAUSE":"Valve exercise",
 "CAUSE_ZHT":"水掣測試工作",
 "STATUS":"Supply being suspended",
@@ -293566,11 +293624,11 @@
 "interval_minutes":60
 },
 "WSD Suspension":{
-"state":"已讀取 WSD 備援",
+"state":"已讀取 WSD curl",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-14T02:43:00.565824+00:00",
-"count":20,
-"success_at":"2026-12-14T02:43:00.565824+00:00",
+"checked_at":"2026-12-14T03:12:37.071684+00:00",
+"count":22,
+"success_at":"2026-12-14T03:12:37.071684+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
@@ -293889,6 +293947,24 @@
 }
 },
 "changes":[
+{
+"at":"2026-12-14T03:12:37.071684+00:00",
+"action":"資料變更",
+"title":"玉桂園 ",
+"project_id":"WSD Suspension:2026120216629"
+},
+{
+"at":"2026-12-14T03:12:37.071684+00:00",
+"action":"新增",
+"title":"大圍村",
+"project_id":"WSD Suspension:2026121417121"
+},
+{
+"at":"2026-12-14T03:12:37.071684+00:00",
+"action":"新增",
+"title":"壆圍村",
+"project_id":"WSD Suspension:2026121417123"
+},
 {
 "at":"2026-12-14T02:09:47.098945+00:00",
 "action":"新增",
