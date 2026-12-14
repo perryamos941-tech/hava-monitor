@@ -119,6 +119,8 @@ h1{font-size:17px}
 #syncPanel span{display:block}
 #sync{margin:6px 0 12px}
 #syncPanel button{width:100%;margin:3px 0}
+#allStatus{background:#fff;color:var(--ink);font-weight:600}
+#allStatus:hover,#allStatus:focus-visible{background:#e6f5ef}
 nav button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
 nav svg{width:17px}
 #toolbar{border-radius:24px;padding:3px 7px;gap:0;max-width:calc(100% - 20px);box-shadow:var(--float);width:420px}
@@ -174,7 +176,8 @@ body:not(.plans92) #mapHint{display:none}
 @media(max-height:460px){#quick{bottom:22px;top:auto;gap:3px}#quick button{height:36px;width:36px}.plans92 #quick{bottom:72px}}
 
 .plans92 #resetMap svg{display:none}
-.plans92 #resetMap:after{content:"全段"}
+body:not(.plans92) #quick #resetMap{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;color:var(--ink);background:white;font-size:10px;font-weight:700;line-height:1.1}
+@media(max-height:460px){body:not(.plans92) #quick #resetMap{width:40px;height:40px}}
 #toolbar:focus-within{box-shadow:0 0 0 2px #166a5d44,var(--float)}
 #toolbar #search:focus{outline:0}
 #map .leaflet-control-attribution{font-size:10px}
