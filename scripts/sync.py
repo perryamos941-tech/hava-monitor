@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.9.3 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.9.4 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -498,6 +498,74 @@ def planning_rows(raw):
         out.append(record(TPB_NAME,'plan',no,no+' · '+use,d,url,status='處理中 · '+kind,regional=True))
     if not out:raise ValueError('未辨識到元朗區申請，請核對城規會清單格式')
     return out
+
+# Case plans and cadastral references are never promoted to application geometry.
+LOT_ID='landsd_rcd_1637217253134_22729'
+def lot_key(address):
+    s=re.sub(r'\s+','',address)
+    m=re.search(r'丈量約份第(\d+)約地段第(\d+)號([A-Z]分段)?(第\d+小分段)?(餘段)?(?:[（(]部分[）)])?(?:[和及]毗連政府土地)?$',s)
+    if not m:return None
+    dd,n,a,b,r=m.groups()
+    return 'DD'+dd+'LOT'+n+(a[:1] if a else '')+(b[1:-3] if b else '')+('RP' if r else '')
+
+def case_plan(r):
+    no=r['details']['申請編號'].replace('/','_')
+    url='https://www.tpb.gov.hk/tc/plan_application/'+no+'.html'
+    if url!=r['url'] or not re.fullmatch(r'[AY]_YL-[A-Z]+_\d+',no):return
+    try:
+        page=html.unescape(fetch(url).decode('utf-8-sig')).replace('\\/','/')
+        matches=re.findall(r'Attachment/\d{8}/(?:s16|s12a|s17)_'+re.escape(no)+r'_\d+_gist\.pdf',page,re.I)
+        if matches:
+            r['plan_pdf']=urllib.parse.urljoin(url,sorted(matches)[-1])
+        else:
+            print('No gist',no,re.findall(r'[^"<> ]{0,60}gist[^"<> ]{0,20}',page,re.I)[:2])
+    except Exception as exc:print('Plan unavailable',no,str(exc)[:100])
+
+def lot_lookup(keys):
+    base,layers=spatial_layers(LOT_ID)
+    out={}
+    for layer in layers[:4]:
+        url=base+'/'+str(layer['id'])
+        meta=js(url+'?f=json')
+        fields=[f['name'] for f in meta.get('fields',[])]
+        print('Parcel layer',layer['id'],meta.get('geometryType'),fields)
+        if meta.get('geometryType')!='esriGeometryPolygon':continue
+        def query(**params):
+            return js(url+'/query?'+urllib.parse.urlencode(dict(outFields='*',outSR=4326,f='geojson',**params)))
+        sample=query(where='1=1',geometry='114.027,22.433,114.035,22.439',inSR=4326,geometryType='esriGeometryEnvelope',resultRecordCount=2,returnGeometry='false')
+        print('Parcel schema',str(sample.get('features',[])[:1] or sample.get('error'))[:750])
+        field=next((x for x in fields if x.upper() in ('LOTNO_EN','LOT_NO_EN','LOT_ID','LOTID','LOTNO','LOT_NO')),None)
+        if not field or not re.fullmatch(r'\w+',field):continue
+        for key in keys:
+            dd,n=re.fullmatch(r'DD(\d+)LOT(\d+)[A-Z0-9]*',key).groups()
+            result=query(where=f"{field} LIKE '%{dd}%{n}%'",returnGeometry='true',resultRecordCount=80)
+            if result.get('exceededTransferLimit') or len(result.get('features',[]))>=80:continue
+            for f in result.get('features',[]):
+                ident=str(f['properties'].get(field,'')).upper()
+                if re.sub(r'[\s./-]+','',ident)!=key:continue
+                g=f.get('geometry') or {}
+                if g.get('type') not in ('Polygon','MultiPolygon'):continue
+                if record('lot','plan',key,key,{},'',geometry=g):
+                    out.setdefault(key,[]).append({'id':ident,'geometry':g})
+    return {k:v[0] for k,v in out.items() if len(v)==1}
+
+def plan_references(rows):
+    selected=[r for r in rows if re.search('大棠|大旗嶺|屏山|木橋頭村|塘頭埔村|唐人新村|白沙村',r['details']['地點'])][:40]
+    with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(case_plan,selected))
+    print('Case plans',sum('plan_pdf' in r for r in selected),'of',len(selected))
+    keys={lot_key(r['details']['地點']) for r in selected}-{None}
+    if not keys:return
+    try:
+        lots=lot_lookup(keys)
+        for r in selected:
+            key=lot_key(r['details']['地點'])
+            if key in lots:r['parcel_ref']=lots[key]
+        print('Matched lots',len(lots),'of',len(keys))
+    except Exception as e:
+        print('Lot reference unavailable',str(e)[:180])
+        for r in selected:
+            if lot_key(r['details']['地點']):r['parcel_error']=True
+
 def planning():
     out=[]
     for area in ('tmylw','fsyle'):
@@ -507,6 +575,7 @@ def planning():
         items=planning_rows(raw)
         print(area,len(items))
         out.extend(items)
+    plan_references(out)
     return out
 
 
@@ -848,7 +917,7 @@ def main():
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1','0.9.2','0.9.3') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1','0.9.2','0.9.3','0.9.4') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -894,5 +963,5 @@ def main():
         elif item.get('lat') is not None:item['distance_m']=round(dist(item['lat'],item['lon']),1)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
     history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.3','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
+    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.4','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
 if __name__=='__main__':main()
