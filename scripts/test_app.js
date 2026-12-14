@@ -89,3 +89,12 @@ assert(vm.runInContext(`(()=>{
  hkGrid94(22.43104,114.03276).includes('821430')&&!hkGrid94(22,114)&&
  planClass94({details:{}})==='未定位'&&planClass94({parcel_ref:{}})==='地段界線參考'
 })()`,ctx))
+
+assert(vm.runInContext(`(()=>{
+ const item={at:'2026-12-08T16:00:00Z',project_id:'A',action:'新增'}
+ const index=recentIndex11([item,{...item,project_id:'B',at:'2026-12-08T15:59:59Z'},
+  {...item,project_id:'C',action:'來源不再列出（非完工證明）'},
+  {...item,project_id:'D',action:'延期',tracking_id:'house'}],'2026-12-15')
+ return index.size===3&&index.get('A').fresh&&!index.get('house').fresh&&
+  !index.has('B')&&!index.has('C')&&staleHours({interval_minutes:360})>6
+})()`,ctx))
