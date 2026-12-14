@@ -368,16 +368,16 @@ if(r.housing||r===siuLo){
 if(r.details?.申請編號){
  const site=tpbSite(r)
  if(site){
-  d.append(el('p','大旗嶺 · 大樹下東路旁，明渠以東。827 在北，823 在南。只標示約址，地界請參閱位置圖第 4、5 頁。'),el('p',hkGrid94(site.lat,site.lon)+' · 推算約址'),safeLink(r.plan_pdf||site.wiki,'查看申請位置圖 ↗'),el('p'))
+  d.append(el('p','大旗嶺 · 大樹下東路旁，明渠以東。827 在北，823 在南。只標示約址，地界請參閱位置圖第 4、5 頁。'),el('p',hkGrid94(site.lat,site.lon)+' · 推算約址'),safeLink(site.wiki,'查看申請位置圖 ↗'),el('p'))
   if(map){
    const go=el('button','查看申請約址')
    go.onclick=()=>focusApplication(r)
    d.append(go,el('p'))
   }
  }else if(r.distance_m==null){
-  if(r.plan_pdf)d.append(safeLink(r.plan_pdf,'城規會申請摘要及位置圖 ↗'),el('p'))
+  if(r.plan_pdf)d.append(safeLink(r.plan_pdf+(r.plan_page?'#page='+r.plan_page:''),r.plan_page?'查看位置圖 · 第 '+r.plan_page+' 頁 ↗':'城規會申請摘要及位置圖 ↗'),el('p'))
   if(r.parcel_ref){
-   d.append(el('p',r.parcel_ref.id+' · 只供查閱地段界線，未核實申請範圍。'),safeLink('https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1637217253134_22729','地政總署地段資料 ↗'),el('p'))
+   d.append(el('p',r.parcel_ref.id+' · HK1980 E '+r.parcel_ref.e+' N '+r.parcel_ref.n+' · 只供查閱地段界線，未核實申請範圍。'),safeLink('https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1637217253134_22729','地政總署地段資料 ↗'),el('p'))
    if(map){const go=el('button','查看地段界線');go.onclick=()=>showParcel94(r);d.append(go)}
   }else d.append(el('p',(r.parcel_error?'地段服務暫未可用。':'')+'未核實申請地點，不以村名代替地段位置。請查閱城規會原圖。','meta'))
  }
@@ -455,7 +455,7 @@ function showParcel94(r){
   const bounds=shape.getBounds(),pt=bounds.getCenter()
   map.fitBounds(bounds,{maxZoom:18,padding:[55,75],animate:false})
   const note=el('div')
-  note.append(el('strong',r.details.申請編號+' · 地段參考'),el('p','橙色虛線為地段界線。申請只涉及部分土地，實際範圍以城規會圖則為準。'),safeLink(r.plan_pdf||r.url,'查看城規會原文 ↗'))
+  note.append(el('small','Map from Lands Department · © 香港特區政府 地政總署 / CSDI'),el('p'),el('strong',r.details.申請編號+' · 地段參考'),el('p','橙色虛線為地段界線。實際範圍以城規會圖則為準。'),safeLink(r.plan_pdf||r.url,'查看城規會原文 ↗'))
   L.popup({maxWidth:230}).setLatLng(pt).setContent(note).on('remove',()=>shape.remove()).openOn(map)
  })
 }
@@ -981,7 +981,7 @@ function planningPage(host){
  for(const k of ['全部定位狀態','官方範圍','官方點位或路段','圖則約址','地段界線參考','未定位']){
   const opt=el('option',k+(loc94.children.length?'（'+apps94.filter(r=>planClass94(r)===k).length+'）':''));opt.value=k;loc94.append(opt)
  }
- host.append(el('p','城規會申請共 '+apps94.length+' 宗 · '+apps94.filter(r=>r.plan_pdf).length+' 宗附位置圖連結。約址及地段參考不計入精確距離。','meta'))
+ host.append(el('p','城規會申請共 '+apps94.length+' 宗 · '+apps94.filter(r=>r.plan_pdf).length+' 宗附摘要連結，當中 '+apps94.filter(r=>r.pdf_case_match).length+' 宗已比對文件編號。約址及地段參考不計入精確距離。','meta'))
  const view=el('button','在地圖查看規劃參考點');view.onclick=()=>revealHousing(null);host.append(view);review(host);stages(host);auditPanel(host);feedPanel(host);
  const input=el('input'),kind=el('select'),use=el('select'),list=el('div');
  input.type='search';input.placeholder='搜尋地點、申請編號或用途';input.setAttribute('aria-label',input.placeholder);
