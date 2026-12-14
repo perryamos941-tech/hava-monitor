@@ -518,7 +518,7 @@ def case_plan(r):
         if matches:
             r['plan_pdf']=urllib.parse.urljoin(url,sorted(matches)[-1])
         else:
-            print('No gist',no,re.findall(r'[^"<> ]{0,60}gist[^"<> ]{0,20}',page,re.I)[:2])
+            if no+'_ac.html' in page:r['plan_docs']=url[:-5]+'_ac.html'
     except Exception as exc:print('Plan unavailable',no,str(exc)[:100])
 
 def canonical_lot(value):
@@ -531,10 +531,13 @@ def canonical_lot(value):
 def lookup_one(key,base):
     dd,n=re.match(r'DD(\d+)LOT(\d+)',key).groups()
     url='https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/lus/lot/SearchNumber?text='
-    res=js(url+urllib.parse.quote('DD '+dd+' '+n))
+    suffix=key.split('LOT')[1][len(n):].removesuffix('RP')
+    term='DD '+dd+' '+n
+    if suffix:term+=' S.'+suffix[0]+(' ss.'+suffix[1:] if len(suffix)>1 else '')
+    res=js(url+urllib.parse.quote(term))
     candidates=[x['attributes'] for x in res['candidates']]
     hits=[a for a in candidates if canonical_lot(a.get('PlaceName',''))==key and a.get('User_fld')=='Lot']
-    print('Lot search',key,len(hits),[a.get('PlaceName') for a in candidates[:4]])
+    print('Lot search',key,len(hits))
     if len(hits)!=1:return
     hit=hits[0]
     x,y=float(hit['X']),float(hit['Y'])
@@ -560,23 +563,29 @@ def lot_lookup(keys):
             out[key]=False
     return out
 
+_plan_cache={}
 def inspect_plan(r):
     case_plan(r)
     if not r.get('plan_pdf'):return
+    prior=_plan_cache.get(r['id'],{})
+    if prior.get('plan_pdf')==r['plan_pdf'] and prior.get('plan_page') and prior.get('pdf_case_match') and prior.get('pdf_checked','')[:10]==NOW[:10]:
+        for k in ('pdf_checked','plan_page','pdf_case_match'):r[k]=prior[k]
+        return
     try:
         raw=fetch(r['plan_pdf'])
         pages=subprocess.run(['pdftotext','-layout','-f','1','-l','6','-','-'],input=raw,capture_output=True,timeout=12,check=True).stdout.decode().split('\f')
         no=r['details']['申請編號']
         normal=lambda v:re.sub(r'\s+','',v.upper())
-        if not any(normal(no) in normal(p) for p in pages):
+        if not any(re.search(re.escape(normal(no))+r'(?![0-9])',normal(p)) for p in pages):
             print('No text match',no)
             return
         r['pdf_case_match']=True
+        r['pdf_checked']=NOW
         for i,p in enumerate(pages):
             if '申請地點' in normal(p) and 'APPLICATIONSITE' in normal(p) and i>=2:
                 r['plan_page']=i+1
                 break
-        print('Plan index',no,r.get('plan_page'),[line.strip()[:155] for page in pages[:3] for line in page.splitlines() if re.search(r'\bLots?\b|地段第',line,re.I)][:3])
+        print('Plan index',no,r.get('plan_page'))
     except Exception as e:print('PDF check unavailable',r['details']['申請編號'],str(e)[:80])
 
 def plan_references(rows):
@@ -920,6 +929,8 @@ def guard_count(name,n,prior):
 def main():
     event=sync_event()
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
+    _plan_cache.clear()
+    _plan_cache.update((k,v) for k,v in prev.items() if v['source']==TPB_NAME)
     jobs=[(TPB_NAME,planning),('EPD CNP',lambda:[enrich_cnp(r) for r in cnp()]),('TD Roadworks',road),('WSD Suspension',wsd_primary),('HyD XP',lambda:[enrich_xp(r) for r in xp_primary()])]+[(name,lambda n=name,c=c,u=u:eia_v2(n,c,u)) for name,c,u in [('EPD EIA','eia',EIA+'register/index.php?search_type=EIA'),('EPD EP','ep',EIA+'register/index.php?search_type=AEP'),('EPD Public inspection','notice',EIA+'adver/index.php')]]+[(('Watch '+i[0]),lambda i=i:watched(i)) for i in WATCH]
     jobs += [('空間數據 · '+label,lambda l=label:housing_geo(l)) for label in HCP]
     selected={name for name,_ in jobs if due(name,sources.setdefault(name,{}),event)}
