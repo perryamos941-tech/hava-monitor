@@ -460,10 +460,17 @@
 "WSD Suspension"
 ],
 "count":2795
+},
+{
+"at":"2026-12-14T02:09:47.098945+00:00",
+"event":"schedule",
+"checked":1,
+"failed":[],
+"count":2797
 }
 ],
-"run_id":"49193261500",
-"last_schedule_id":"49192523117",
+"run_id":"49196437902",
+"last_schedule_id":"49196437902",
 "feeds":{
 "房屋局 · 建屋預測":{
 "url":"https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
@@ -17090,9 +17097,9 @@
 "period":"指定文件變更監察"
 }
 },
-"trigger":"push",
-"last_schedule":"2026-12-14T01:34:15.194395+00:00",
-"generated_at":"2026-12-14T01:41:26.931955+00:00",
+"trigger":"schedule",
+"last_schedule":"2026-12-14T02:09:47.098945+00:00",
+"generated_at":"2026-12-14T02:09:47.098945+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -27778,6 +27785,57 @@
 "CAUSE_ZHT":"緊急維修水管工程",
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026121417109",
+"title":"南邊圍",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026121417109",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Yuen Long",
+"DISTRICT_ZHT":"元朗區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"14-12-2026 09:14",
+"ACTUAL_RESUMPTION_DATE_TIME":"14-12-2026 09:56",
+"LONG_ADDRESS":"NAM BIN WAI",
+"LONG_ADDRESS_ZHT":"南邊圍",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026121417111",
+"title":"新深路近燈柱AD7516一帶",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026121417111",
+"WATER_TYPE_DESCRIPTION":"Fresh And Salt Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水及鹹水",
+"DISTRICT_ENG":"Yuen Long",
+"DISTRICT_ZHT":"元朗區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"14-12-2026 09:38",
+"LONG_ADDRESS":"AREA AROUND SAN SHAM ROAD NEAR LAMPPOST AD7516",
+"LONG_ADDRESS_ZHT":"新深路近燈柱AD7516一帶",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply being suspended",
+"STATUS_ZHT":"現正停水"
 },
 "url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv"
 },
@@ -293501,13 +293559,12 @@
 "interval_minutes":60
 },
 "WSD Suspension":{
-"state":"同步失敗；保留上次成功資料",
+"state":"已讀取 WSD curl",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-14T01:41:26.931955+00:00",
-"count":18,
-"success_at":"2026-12-14T01:26:15.736529+00:00",
-"interval_minutes":30,
-"error":"WSD curl: curl: curl: (28) Connection timed out after 10001 milliseconds\ncurl: (28) Connection timed out after 10003 milliseconds\ncurl: (28) Connection timed out after 10 | WSD 備援: [Errno 2] No such file or directory: 'backup/water.csv' | WSD: <urlopen error timed out> | district: curl: curl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10"
+"checked_at":"2026-12-14T02:09:47.098945+00:00",
+"count":20,
+"success_at":"2026-12-14T02:09:47.098945+00:00",
+"interval_minutes":30
 },
 "EPD EIA":{
 "state":"已讀取",
@@ -293825,6 +293882,18 @@
 }
 },
 "changes":[
+{
+"at":"2026-12-14T02:09:47.098945+00:00",
+"action":"新增",
+"title":"南邊圍",
+"project_id":"WSD Suspension:2026121417109"
+},
+{
+"at":"2026-12-14T02:09:47.098945+00:00",
+"action":"新增",
+"title":"新深路近燈柱AD7516一帶",
+"project_id":"WSD Suspension:2026121417111"
+},
 {
 "at":"2026-12-14T01:19:20.079098+00:00",
 "action":"資料變更",
