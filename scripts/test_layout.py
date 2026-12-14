@@ -10,8 +10,25 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')",timeout=15000)
         assert p.locator('#startup').is_hidden()
+        assert p.locator('#workspace input[type=search]:visible').count()==1
+        p.click('#expandMap')
+        assert p.locator('#mapArea.expanded').is_visible()
+        p.click('#expandMap')
+        p.click('#signal')
+        assert p.locator('#syncPanel').is_visible()
+        p.click('#signal')
+        p.click('#alerts')
+        if p.locator('#eveList').is_visible():p.keyboard.press('Escape')
+        else:
+            assert p.locator('#preferences').evaluate('e=>e.open')
+            p.click('#dismiss')
+        p.fill('#search','大旗嶺')
+        p.wait_for_function("document.querySelector('#dockTitle').textContent.includes('搜尋結果')")
+        p.fill('#search','')
+        p.wait_for_function("document.body.dataset.sheet==='low' && document.querySelector('#dockTitle').textContent.includes('附近')")
         assert '今天' in p.locator('#daily').text_content()
-        p.click('#quickTraffic')
+        p.click('#settings')
+        p.click('#transport95')
         p.wait_for_selector('#projectTabs',timeout=5000)
         assert '智慧綠色集體運輸' in p.locator('#dockTitle').text_content(), p.locator('#dockTitle').text_content()
         if width<760:
@@ -37,7 +54,7 @@ with sync_playwright() as pw:
         assert '北環綫' in p.locator('#schemeList').text_content()
         p.click('#quickTraffic')
         assert not p.locator('.schemeLabel').count()
-        p.goto("http://127.0.0.1:8765/?v=0.9.4#transit-green")
+        p.goto("http://127.0.0.1:8765/?v=0.9.5#transit-green")
         p.wait_for_selector('#projectTabs',timeout=15000)
         assert p.locator('.schemeLabel').count()==3
         p.goto("http://127.0.0.1:8765/")
@@ -52,6 +69,7 @@ with sync_playwright() as pw:
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         print('Transit layer OK',width,flush=True)
         original=p.locator('#stats strong').all_text_contents()
+        p.click("#settings")
         p.click("#showHousing")
         assert p.locator('#stats strong').all_text_contents()==original
         def sites():
@@ -60,7 +78,7 @@ with sync_playwright() as pw:
         assert p.locator(".pinCaption").count()>0
         print("Labels",p.locator(".pinCaption").all_text_contents(),flush=True)
         for radius in ["0.5","1","3","5","1"]:
-            p.click('[data-radius="'+radius+'"]')
+            p.select_option('#distance',radius)
             print("radius",radius,sites(),flush=True)
             assert sites() >= 1
             if radius=="0.5":
@@ -70,11 +88,12 @@ with sync_playwright() as pw:
         assert p.locator("#toolbar").bounding_box()["width"]<=width
         p.click('[data-page="sources"]')
         p.click('[data-page="home"]')
+        p.click("#settings")
         p.click("#showHousing")
         rect = p.locator("#map").bounding_box()
         print(width,rect,flush=True)
         if width<760:
-            assert .75 <= rect["height"]/height <= .81
+            assert .84 <= rect["height"]/height <= .90
             b=p.locator("#handle").bounding_box()
             p.mouse.move(150,b["y"]+20)
             p.mouse.down()
@@ -84,6 +103,7 @@ with sync_playwright() as pw:
             p.click("#collapse")
         else:
             assert .68 <= rect["width"]/width <= .72
+        p.click("#settings")
         p.click("#legendToggle")
         assert p.locator("#mapLegend").is_visible()
         assert "地段界線" in p.locator("#mapLegend").inner_text()
@@ -98,6 +118,7 @@ with sync_playwright() as pw:
             assert 'A/YL-TT/788' in p.locator('.leaflet-popup-content').inner_text()
             p.evaluate('()=>map.closePopup()')
             print('Parcel label and legend OK',width,flush=True)
+        p.click("#settings")
         p.select_option("#mode","life")
         assert p.locator(".parcelTag").count()==0
         assert sites()==0
@@ -112,17 +133,18 @@ with sync_playwright() as pw:
             p.click('[data-page="planning"]')
         print(p.locator("#other h3").all_text_contents(),flush=True)
         p.click('[data-page="home"]')
+        p.click("#settings")
         p.click("#showHousing")
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.4#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=0.9.5#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.4")
+        p.goto("http://127.0.0.1:8765/?v=0.9.5")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
@@ -147,7 +169,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('.leaflet-popup-content')
         assert '所選圖形' in p.locator('.leaflet-popup-content').inner_text()
         p.evaluate('()=>{map.closePopup()}')
-        print('V0.9.4 public view and shared detail OK',width,flush=True)
+        print('V0.9.5 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
           data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
