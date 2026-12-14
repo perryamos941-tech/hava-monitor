@@ -82,3 +82,7 @@ body:not(.mapView){padding-bottom:var(--bottom)}nav{position:fixed;top:auto;bott
 .project92 button{display:block;margin-top:8px}
 .schemeLabel span{display:inline-block;transform:translate(-45%,-95%);padding:4px 8px;border-radius:9px;white-space:nowrap;border:2px solid white;box-shadow:0 2px 6px #0003;font:bold 12px sans-serif;color:white}
 @media(max-width:420px){#projectTabs button{font-size:13px;padding:5px 8px}.plans92 #mapHint{max-width:94%}}
+
+.plans92 #mapHint a{display:inline-block;margin-left:7px;color:#00574d;font-weight:bold;pointer-events:auto;padding:5px 2px}
+.plans92 #mapHint{line-height:1.45}
+@media(max-width:480px){.schemeLabel span{font-size:11px;padding:3px 5px}}
