@@ -19,17 +19,25 @@ with sync_playwright() as pw:
         p.wait_for_selector('#transport91',timeout=5000)
         assert '元朗南延伸' in p.locator('#schemeList').text_content()
         assert p.locator('.schemeLabel').count()==3
+        assert p.locator('#mapHint a').get_attribute('href').endswith('#page=5')
+        p.evaluate("()=>{map.setZoom(16,{animate:false})}")
+        assert p.evaluate("corridorLayer.getLayers().length")==0
+        assert '全段' in p.locator('#mapHint').text_content()
+        p.evaluate("()=>{map.setZoom(13,{animate:false})}")
+        assert p.locator('.schemeLabel').count()==3
         assert not p.locator('#find91, #routes91, .station91').count()
         p.evaluate("data.feeds['交通 · 巴士及小巴站序']={rows:[]}")
         if width<760:p.click('#collapse')
         p.click('[data-scheme="bus"]')
         assert '西九龍' in p.locator('#schemeList').text_content()
-        assert p.locator('.schemeLabel').count()==1
+        assert p.locator('.schemeLabel').count()==2
+        assert not p.evaluate("corridorLayer.getLayers().some(l=>l instanceof L.Polyline)")
         p.click('[data-scheme="rail"]')
+        assert not p.evaluate("corridorLayer.getLayers().some(l=>l instanceof L.Polyline)")
         assert '北環綫' in p.locator('#schemeList').text_content()
         p.click('#quickTraffic')
         assert not p.locator('.schemeLabel').count()
-        p.goto("http://127.0.0.1:8765/?v=0.9.2#transit-green")
+        p.goto("http://127.0.0.1:8765/?v=0.9.3#transit-green")
         p.wait_for_selector('#projectTabs',timeout=15000)
         assert p.locator('.schemeLabel').count()==3
         p.goto("http://127.0.0.1:8765/")
@@ -77,13 +85,13 @@ with sync_playwright() as pw:
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.2#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=0.9.3#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.2")
+        p.goto("http://127.0.0.1:8765/?v=0.9.3")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
@@ -100,7 +108,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('#shared[open] .share9',timeout=5000)
         p.click('#shared form button')
         assert not p.locator('#shared').is_visible()
-        print('V0.9.2 public view and shared detail OK',width,flush=True)
+        print('V0.9.3 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
           data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
