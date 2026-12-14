@@ -196,4 +196,73 @@ class Test(unittest.TestCase):
   from sync import transit_feed,TDN,TRANSIT
   d=transit_feed(TDN,TRANSIT[TDN],'<a href="index_id_123.html">開辦元朗巴士線</a>'.encode())
   self.assertIn('開辦元朗巴士線',d['rows'])
+ def test_lot_fields(self):
+  from unittest.mock import patch
+  import sync
+  hit={'PlaceName':'DD 118 1439','User_fld':'Lot','X':822163,'Y':831111,'Ref_ID':'11'}
+  poly={'type':'Polygon','coordinates':[[[114.03,22.43],[114.031,22.43],[114.031,22.431],[114.03,22.43]]]}
+  with patch.object(sync,'lot_json',side_effect=[{'candidates':[{'attributes':hit}]},{'features':[{'properties':{'LotID':11},'geometry':poly}]}]) as req:
+   self.assertEqual(sync.lookup_one('DD118LOT1439','base')['geometry'],poly)
+   self.assertIn('outFields=*',req.call_args_list[0].args[0])
+  with patch.object(sync,'lot_json',return_value={'candidates':[{'attributes':hit}]*2}):
+   self.assertIsNone(sync.lookup_one('DD118LOT1439','base'))
+  with patch.object(sync,'lot_json',return_value={'candidates':[{'attributes':{}}]}):
+   with self.assertRaises(ValueError):sync.lookup_one('DD118LOT1439','base')
+  self.assertIsNone(sync.lot_key('丈量約份第118約地段第5號及丈量約份第119約地段第6號'))
+ def test_rotation(self):
+  from unittest.mock import patch
+  import sync
+  rows=[dict(id=str(i),details={'地點':f'丈量約份第118約地段第{i}號'}) for i in range(1,26)]
+  with patch.object(sync,'lot_lookup',return_value={}) as lookup:
+   sync.refresh_lots(rows)
+   self.assertEqual(len(lookup.call_args.args[0]),20)
+   with patch.object(sync,'_plan_cache',{r['id']:dict(r) for r in rows}):
+    sync.refresh_lots(rows)
+    self.assertTrue(set('DD118LOT'+str(i) for i in (5,6,7,8,9)).issubset(lookup.call_args.args[0]))
+ def test_lot_recovery(self):
+  import sync
+  from unittest.mock import patch
+  a=dict(id='a',details={'地點':'丈量約份第118約地段第1439號'})
+  ref=dict(id='DD 118 1439')
+  with patch.object(sync,'_plan_cache',{'a':dict(a,parcel_ref=ref)}),patch.object(sync,'lot_lookup',return_value={}):
+   sync.refresh_lots([a]);self.assertTrue(a['parcel_error']);self.assertEqual(a['parcel_ref'],ref)
+  b=dict(id='a',details=a['details'])
+  with patch.object(sync,'_plan_cache',{'a':a}),patch.object(sync,'lot_lookup',return_value={'DD118LOT1439':ref}):
+   sync.refresh_lots([b]);self.assertNotIn('parcel_error',b);self.assertEqual(b['parcel_ref'],ref)
+ def test_tracking(self):
+  import sync
+  from unittest.mock import patch
+  a=dict(id='case',title='shop',details={'申請編號':'A/YL-TT/830'},source=sync.TPB_NAME)
+  other=dict(a,id='case2',details={'申請編號':'A/YL-TT/831'})
+  feeds={sync.DEC:{'rows':['A/YL-TT/830 · decision']}}
+  change=dict(project_id='case',title='shop')
+  with patch.object(sync,'NOW','first'):
+   idx=sync.track_projects({},[a,other],feeds,{},[change])
+  self.assertEqual(len(idx),2)
+  self.assertEqual(len(idx[a['tracking_id']]['sources']),2)
+  self.assertEqual(change['tracking_id'],'tpb:A/YL-TT/830')
+  before=sync.track_projects({'projects':idx},[],{}, {},[])
+  self.assertFalse(before[a['tracking_id']]['active'])
+  after=sync.track_projects({'projects':before},[a],{}, {},[])[a['tracking_id']]
+  self.assertTrue(after['active']);self.assertEqual(after['first'],'first');self.assertIn('decision',after['decision'])
+ def test_housing_reject_conflict(self):
+  import sync
+  a=dict(id='geo',title='A',source='空間數據 · 房協',details={'PROJECT_TITLE_TC':'A','HOUSING_TYPE_TC':'公屋','ESTIMATED_FLAT_NUMBER':100,'COMPLETION_YEAR':'2029-30'})
+  feeds={sync.HB:{'rows':['2029/30 年度預計建成 · A · 公屋 · 約 100 伙']}}
+  self.assertEqual(len(sync.track_projects({},[a],feeds,{},[])),1)
+  a['details']['ESTIMATED_FLAT_NUMBER']=101
+  self.assertEqual(len(sync.track_projects({},[a],feeds,{},[])),2)
+ def test_extension(self):
+  a=dict(id='permit',source='HyD XP',title='A',details={'PLAN_ID':'X'},valid_to='2027-01-01')
+  self.assertEqual(project_changes([a],[dict(a,valid_to='2027-01-02')],'now')[0]['action'],'延期')
+ def test_reliability(self):
+  import sync,datetime as dt
+  from unittest.mock import patch
+  now=dt.datetime.fromisoformat(sync.NOW)
+  recent={'success_at':(now-dt.timedelta(minutes=5)).isoformat()}
+  for event in ['watchdog','schedule']:
+   self.assertFalse(sync.due('HyD XP',dict(recent),event))
+   self.assertTrue(sync.due('HyD XP',dict(recent,error='timeout'),event))
+  with patch.dict(sync.os.environ,dict(GITHUB_EVENT_NAME='push',HAVA_ORIGIN='watchdog')):
+   self.assertEqual(sync.sync_event(),'push')
 if __name__=='__main__':unittest.main()
