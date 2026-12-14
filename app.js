@@ -13,7 +13,21 @@ function permitMatches(r){if(!isPermit(r))return true;const f=$('permitFilter').
 const permitText={valid:'有效期內',future:'尚未生效',expired:'已過期',unknown:'日期未確認'};
 function dateLine(r){if(r.district)return r.status;if(r.category==='wsd')return [r.details.DISTRICT_ZHT,r.details.WATER_TYPE_DESCRIPTION_ZHT,r.details.STATUS_ZHT,r.details.SUSPENSION_DATE_TIME&&'停水 '+r.details.SUSPENSION_DATE_TIME,r.details.ACTUAL_RESUMPTION_DATE_TIME&&'復水 '+r.details.ACTUAL_RESUMPTION_DATE_TIME].filter(Boolean).join(' · ');if(r.capacity)return r.status;if(r.housing)return r.id==='housing:SPHR'&&data.feeds?.[forecastKey]?r.status:'官方文件摘要 · 2026-12-13 核對';if(r===siuLo)return '歷史方案 · 未核實動工日期';if(r.category==='plan'&&r.details?.程序){const d=r.details;return [d.意見截止日期&&'意見截止 '+d.意見截止日期,d.暫定會議日期&&'暫定會議 '+d.暫定會議日期+(d.暫定會議日期<hkToday()?'（已過，結果待核對）':'')].filter(Boolean).join(' · ')||'日期待核實'}const [a,b]=period(r);if(isPermit(r))return '許可日期：'+(a||'未公布')+' 至 '+(b||'未公布')+' · '+permitText[cnpStatus(r)];if(r.category==='wsd'){const es=Object.entries(r.details||{}).filter(([k,v])=>v&&/date|time|start|end|日期|時間|開始|完結/i.test(k));return es.length?es.slice(0,4).map(([k,v])=>k+'：'+v).join(' · '):'停水日期：請查閱官方通告'}return '日期：以官方文件為準'}
 let districtHomes=[];
+// Approximate interior references read from the two TPB gists (pp. 4–5).
+// Road/canal crossing south of Yuen Long Highway, footbridge and Tranquil Trees Living.
+// Only active matching case numbers and addresses qualify. Never assign distance_m.
+const tpbSites={
+ 'A/YL-TT/827':{lat:22.43104,lon:114.03276,side:'北',date:'20261201',suffix:''},
+ 'A/YL-TT/823':{lat:22.43080,lon:114.03286,side:'南',date:'20261117',suffix:'及毗連政府土地'}
+}
+function tpbSite(r){
+ const no=r.details?.申請編號,p=tpbSites[no]
+ if(!p||r.source!=='城規會 · 處理中的規劃申請'||r.distance_m!=null||r.details.地點!=='元朗大旗嶺丈量約份第116約多個地段'+p.suffix)return null
+ return {...p,no,name:no+' · 大樹下東路（'+p.side+'）約址',wiki:'https://www.tpb.gov.hk/tc/plan_application/Attachment/'+p.date+'/s16_'+no.replaceAll('/','_')+'_0_gist.pdf#page=4'}
+}
 function locationGrade(r){
+ const site=tpbSite(r)
+ if(site)return 'C · 元朗公路以南，大樹下東路旁（'+site.side+'面地塊）· 圖則推算約址'
  if(r.distance_m==null&&['plan','wsd'].includes(r.category)&&r!==siuLo){
   const refs=planPlaces.filter(([name])=>placeMatches(r,name)).map(x=>x[0])
   if(refs.length)return 'D · '+refs.join('、')+' 地名參考，未核實範圍'
@@ -297,7 +311,20 @@ function communityInfo(host){
  safeLink('https://github.com/perryamos941-tech/hava-monitor/issues/new','回報資料錯誤 ↗'),el('small',' 需登入 GitHub。請提供項目編號及官方來源，切勿公開個人資料。'))
  host.append(intro)
 }
+function focusApplication(r){
+ const p=tpbSite(r)
+ if(!p||!map)return
+ if($('shared').open)$('shared').close()
+ setPage('home');radius=1;syncRadius();setMode('future')
+ requestAnimationFrame(()=>{map.invalidateSize();map.closePopup();map.setView([p.lat,p.lon],17,{animate:false})
+ L.popup({maxWidth:238}).setLatLng([p.lat,p.lon]).setContent(summaryPopup(r)).openOn(map)})
+}
 function openHash(){
+ if(location.hash.startsWith('#tpb-')){
+  const r=data.records.find(r=>tpbSite(r)?.no==='A/YL-TT/'+location.hash.slice(5))
+  if(r&&map)focusApplication(r);else setPage('planning')
+  return
+ }
  if(location.hash.startsWith('#transit-')){if(page!=='home')setPage('home');choosePlan(location.hash.slice(9));return}
  if(location.hash.startsWith('#item=')){openShared();return}
  if(location.hash==='#yuen-lung-street'){const r=districtHomes.find(r=>r.short==='元龍街');if(r?.pin)revealHousing(r);else setPage('planning');return}
@@ -321,7 +348,6 @@ function wireDock(){
  $('search').onfocus=()=>sheet('high');
  $('showHousing').onclick=()=>revealHousing(null);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){options(false);closeDetails();sheet('low');if($('mapArea').classList.contains('expanded'))$('expandMap').click()}});
- window.addEventListener('hashchange',openHash)
 }
 function distText(r){return locationGrade(r)}
 function recordTitle(r){return r.source?.startsWith('HyD XP')&&r.details?.XP_Purpose?r.details.XP_Purpose.trim()+' · '+(r.details.PLAN_ID||r.title):r.title||r.id}
@@ -339,6 +365,15 @@ if(r.housing||r===siuLo){
  if(feed){const detail=el('details',undefined,'item');detail.append(el('summary','官方追蹤 · '+(src?.error?'沿用舊資料':time(src?.success_at))),...feed.rows.map(v=>el('p',v)),safeLink(feed.url,'查看監察文件'));d.append(detail)}
 }
 if(r.details?.申請編號){
+ const site=tpbSite(r)
+ if(site){
+  d.append(el('p','大旗嶺 · 大樹下東路旁，明渠以東。827 在北，823 在南。只標示約址，地界請參閱位置圖第 4、5 頁。'),safeLink(site.wiki,'查看申請位置圖 ↗'),el('p'))
+  if(map){
+   const go=el('button','查看申請約址')
+   go.onclick=()=>focusApplication(r)
+   d.append(go,el('p'))
+  }
+ }else if(r.distance_m==null)d.append(el('p','未核實申請地點，不以村名代替地段位置。請查閱城規會原圖。','meta'))
  const matches=(data.feeds?.['城規會 · 季度審議結果']?.rows||[]).filter(t=>t.split(' · ')[0]===r.details.申請編號);
  for(const t of matches)d.append(el('p','歷次決定（以日期及覆核進度為準） · '+t))
 }
@@ -742,7 +777,7 @@ function buildPins(homes){
 }
 let housingPins;
 function modeFor(r){
- if(r.capacity)return '用地容量人工核對 · 文件自動監察';if(r.pin)return '房屋預測及參考點自動配對';if(r.housing||r===siuLo)return (r.id==='housing:SPHR'&&data.feeds?.[forecastKey]?'預測自動更新':'人工核對摘要')+' · 約址人工維護';
+ if(tpbSite(r))return '申請清單自動更新 · 約址人工核對';if(r.capacity)return '用地容量人工核對 · 文件自動監察';if(r.pin)return '房屋預測及參考點自動配對';if(r.housing||r===siuLo)return (r.id==='housing:SPHR'&&data.feeds?.[forecastKey]?'預測自動更新':'人工核對摘要')+' · 約址人工維護';
  return r.source==='Reference links'?'人工參考':r.source?.startsWith('Watch ')?'指定網頁監察':'自動擷取';
 }
 function scheduleText(){
@@ -785,16 +820,21 @@ function placeMatches(r,name){
    return part.startsWith(name)&&/^(?:$|一帶|附近|近|第|\d|[（(])/.test(part.slice(name.length))
   })
  }
- if(r.category!=='plan'||!r.details?.程序)return false
- const site=String(r.details.地點).replace(/\s/g,'').replace(/^新界/,'').split('丈量')[0]
- return site==='元朗'+name||(name==='木橋頭村'&&site==='元朗十八鄉僑興路木橋頭村')
+ return false // A village name cannot locate a planning application.
 }
 function referenceGroups(rows,km){
- return planPlaces.map(([name,lat,lon,wiki])=>{
+ const sites=[]
+ for(const r of rows){
+  const p=tpbSite(r)
+  if(!p)continue
+  const m=metres91(p.lat,p.lon)
+  if(m<=km*1000)sites.push({...p,m,records:[r]})
+ }
+ return sites.concat(planPlaces.map(([name,lat,lon,wiki])=>{
  const m=metres91(lat,lon);
  const records=rows.filter(r=>placeMatches(r,name));
  return {name,lat,lon,wiki,m,records}
- }).filter(g=>g.records.length&&g.m<=km*1000)
+ }).filter(g=>g.records.length&&g.m<=km*1000))
 }
 let planPins;
 // Approximate area labels only. Do not populate geometry, lat/lon or distance_m on records.
@@ -850,7 +890,7 @@ let lastRefs=[];function drawReferences(rows){lastRefs=rows;
  if(!bar)return;
  bar.hidden=!active;bar.replaceChildren();
  if(!active)return;
- bar.append(el('p','紫色為規劃地名，藍色為停水地名。同一通告可涵蓋多條村，參考點不計入精確統計。','meta'));
+ bar.append(el('p','紫色為圖則約址或歷史地標，藍色為停水地名。僅有村名的規劃申請保留於清單。同一通告可涵蓋多條村，參考點不計入精確統計。','meta'));
  const homes=rows.filter(r=>planning&&onMap(r)&&inScope(r)).sort((a,b)=>homeInfo(a).number-homeInfo(b).number);
  if(homes.length){
   housingLayer(bar,homes);
@@ -859,24 +899,28 @@ let lastRefs=[];function drawReferences(rows){lastRefs=rows;
   for(const r of homes.filter(x=>x.plan&&x.url===publicNotice)){const a=safeLink(r.plan,r.title.split(' · ')[0]+'收地圖 ↗');a.style.cssText='display:inline-block;margin:6px 16px 10px 0';bar.append(a)}
  }
  for(const g of places){
-  const water=g.records.some(r=>r.category==='wsd'),historic=g.name==='筱廬',label=historic?'筱廬安老院方案':(water?'停水通告 · ':'')+g.name+' · '+g.records.length+' 宗';
+  const water=g.records.some(r=>r.category==='wsd'),historic=g.name==='筱廬',label=g.no?g.name:historic?'筱廬安老院方案':(water?'停水通告 · ':'')+g.name+' · '+g.records.length+' 宗';
   const show=()=>{
    closeDetails();
    const body=$('mapDetailBody');
-   body.append(el('h3',label),el('p','朗天峰距'+g.name+(historic?'地標':'村落參考點')+'約 '+Math.round(g.m/10)*10+' 米。並非實際地界或停水範圍，請核對原文。','meta'));
+   body.append(el('h3',label),el('p',g.no?'元朗公路以南、明渠東面。按城規會位置圖推算，不計入精確距離。':'朗天峰距'+g.name+(historic?'地標':'村落參考點')+'約 '+Math.round(g.m/10)*10+' 米。並非實際地界或停水範圍，請核對原文。','meta'));
    for(const r of g.records){const item=card(r);item.open=historic||g.records.length===1;body.append(item)}
-   body.append(safeLink(g.wiki.startsWith('https://')?g.wiki:'https://'+(historic?'zh':'en')+'.wikipedia.org/wiki/'+encodeURIComponent(g.wiki),'參考座標來源'));
+   if(!g.no)body.append(safeLink(g.wiki.startsWith('https://')?g.wiki:'https://'+(historic?'zh':'en')+'.wikipedia.org/wiki/'+encodeURIComponent(g.wiki),'參考座標來源'));
    detailSheet();
   };
   const b=el('button',label);b.style.cssText='margin:0 6px 6px 0;border:1px solid #694398;border-radius:16px;color:#542780;background:#f6f0ff;padding:6px 10px';
   b.onclick=()=>{if(map)map.setView([g.lat,g.lon],17,{animate:false});show()};bar.append(b);
   if(map){
    const compact=map.getZoom()<16&&!historic
-   const tag=el('span',historic?'安老院方案':compact?(water?'水':'規')+g.records.length:(water?'水 · ':'')+g.name+' '+g.records.length);
+   const tag=el('span',g.no?g.no.slice(-3)+' 約址':historic?'安老院方案':compact?(water?'水':'規')+g.records.length:(water?'水 · ':'')+g.name+' '+g.records.length);
    tag.style.cssText='display:block;white-space:nowrap;width:max-content;background:#633395;color:white;border:2px solid white;border-radius:12px;padding:3px 7px;font:bold 12px sans-serif;box-shadow:0 1px 5px #36235566;transform:translate('+(historic?'-100%':'0')+',-100%);cursor:pointer';
    const dot=el('span');dot.style.cssText='display:block;width:8px;height:8px;background:#633395;border:2px solid white;border-radius:50%;position:absolute;left:-5px;top:-5px';if(water)tag.style.background=dot.style.background='#145d89'
    if(g.name==='鳳池村')tag.style.transform='translate(-100%,0)'
-   if(g.name==='大旗嶺')tag.style.transform='translate(0,-145%)'
+   if(g.no){
+    tag.dataset.tpb=g.no
+    tag.style.transform=g.side==='北'?'translate(4px,-110%)':'translate(-104%,8%)'
+    dot.style.borderRadius='2px'
+   }
    const wrap=el('div');wrap.append(tag,dot);const icon=L.divIcon({className:'planReference',html:wrap,iconSize:[1,1],iconAnchor:[0,0]});
    L.marker([g.lat,g.lon],{icon,title:label,alt:label,zIndexOffset:1100}).on('click',show).addTo(planPins)
   }
