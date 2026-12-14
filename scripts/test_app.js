@@ -81,3 +81,11 @@ assert(vm.runInContext(`(()=>{
  return !referenceGroups(rows,.5).length&&referenceGroups(rows,5).length===2&&south.lat<north.lat&&north.lat<22.434&&
  south.records.length===1&&north.records.length===1&&!placeMatches(rows[2],'大旗嶺')&&!tpbSite({...rows[1],details:{...rows[1].details,地點:'元朗'}})
 })()`,ctx))
+
+assert(vm.runInContext(`(()=>{
+ const backup=new Date(Date.now()-61*60000).toISOString()
+ data.last_schedule='invalid';data.last_backup=backup;data.trigger='push';data.generated_at=new Date().toISOString()
+ return lastAuto()===backup&&syncLabel().includes('逾時')&&trigger94()==='程式提交'&&
+ hkGrid94(22.43104,114.03276).includes('821430')&&!hkGrid94(22,114)&&
+ planClass94({details:{}})==='未定位'&&planClass94({parcel_ref:{}})==='地段界線參考'
+})()`,ctx))
