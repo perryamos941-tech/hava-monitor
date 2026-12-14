@@ -184,3 +184,49 @@ body:not(.plans92) #quick #resetMap{display:flex;flex-direction:column;justify-c
 @media(max-width:760px){#map .leaflet-control-attribution{font-size:8px}.leaflet-bottom.leaflet-right{bottom:8px}}
 
 .mapView:has(#mapArea.expanded) nav{display:none}
+
+/* HAVA v1 */
+.pointV1{display:grid;place-items:center}
+.dotV1{display:grid;place-items:center;min-width:22px;height:22px;padding:0 3px;border-radius:50%;border:2px solid white;color:white;font:bold 12px system-ui;box-shadow:0 1px 4px #17343170}
+.dayDot{outline:4px solid #db5008;animation:halo1 2.6s ease-out infinite}
+.nextDot{outline:3px dashed #f6c116}
+@keyframes halo1{0%{box-shadow:0 0 0 4px #ea6804bf}85%,100%{box-shadow:0 0 0 13px #ea680400}}
+@media(prefers-reduced-motion:reduce){.dayDot{animation:none}}
+.start1{display:block;color:#a13b08;margin-bottom:6px}
+.joint{max-height:32vh;overflow:auto}
+.joint button{display:block;text-align:left;margin-top:6px;width:100%}
+#other h2{font-size:21px;margin:0 0 12px}
+.chips1{display:flex;overflow-x:auto;gap:7px;margin:12px 0;scrollbar-width:thin;padding:2px}
+.chips1 button{flex:none;border-radius:24px;padding:6px 14px;font-size:14px}
+.fold1{border-top:1px solid var(--edge);margin:12px 0;font-size:14px}
+.fold1>summary{padding:12px 0;font-weight:600;color:var(--sea)}
+.fold1 select{max-width:100%;margin-right:8px!important}
+#other input[type=checkbox]{width:auto}
+.grid1{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:start;margin:10px 0 16px}
+.tile1{border:1px solid #d9e6e1;padding:14px;border-radius:14px;position:relative;min-width:0;background:#fff}
+.tile1:has(details[open]){grid-column:1/-1}
+.tile1>details.item{padding:0;border:none}
+.tile1>.item>summary,.route1{display:grid;gap:5px;list-style:none}
+.tile1>.item>summary::-webkit-details-marker{display:none}
+.tile1>.item>summary{padding:0;min-height:129px;align-content:start}
+.tile1 small,.event1 small{font-size:12px;color:#36665e;font-weight:500}
+.tile1 strong,.event1 strong{font-size:16px;line-height:1.4;color:var(--ink)}
+.desc1,.route1>span,.event1 span{font-size:14px;font-weight:400;color:#4d615c}
+.desc1,.event1 strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.event1[open] strong{display:block}
+.more1{color:var(--sea);font-size:14px;padding:10px 0}
+.more1:after{content:" ＋"}
+.item[open]>summary>.more1:after{content:" −"}
+.tile1>button{position:absolute;right:12px;bottom:12px;color:var(--sea);font-size:13px;padding:6px 12px;border:0;background:#edf6f2}
+.tile1:has(.item[open])>button{position:static;margin-top:8px}
+.tile1:has(.item:not([open])) .more1{position:absolute;left:14px;bottom:12px}
+.tile1:has(.item:not([open]))>details>summary{padding-bottom:43px}
+.route1{background:#f0f7f6;padding-bottom:60px}
+.event1{margin-left:7px;padding:0 0 16px 18px;border-left:1px solid #cfdfda}
+.event1>summary{display:grid;position:relative;gap:4px;list-style:none;line-height:1.5}
+.event1>summary:before{content:"";position:absolute;width:10px;height:10px;left:-24px;top:4px;border-radius:50%;background:#327896;box-shadow:0 0 0 3px white}
+.event1[data-kind=新增]>summary:before{background:#147456}
+.event1[data-kind=改期]>summary:before{background:#cc640f}
+.event1[data-kind=規劃]>summary:before{background:#714399}
+.event1[data-kind=供水]>summary:before{background:#b93730}
+.event1[data-kind=移除]>summary:before{background:#747c79}

@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.9.5 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/1.0 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -149,8 +149,8 @@ def road():
     if d.get('type')!='FeatureCollection':raise ValueError('roadworks schema changed')
     out=[]
     for f in d['features']:
-        a=f.get('properties',{});title=get(a,'ROAD_NAME_CHI','ROAD_NAME','ROAD_NAME_EN','RoadName','LOCATION','WORKS_TYPE','description') or '道路工程（詳見官方欄位）'
-        out.append(record('TD Roadworks','road',get(a,'ID','OBJECTID','WORKS_ID') or hashid(f),title,a,ROAD,coord(a),f.get('geometry'),status='官方道路工程紀錄',regional=bool(LOCAL.search(flatten(a)))))
+        a=f.get('properties',{});title=get(a,'locdesc_tc','roadname_tc','ROAD_NAME_CHI','ROAD_NAME','ROAD_NAME_EN','RoadName','LOCATION','WORKS_TYPE','description') or '道路工程（詳見官方欄位）'
+        out.append(record('TD Roadworks','road',get(a,'roadworks_id','ID','OBJECTID','WORKS_ID') or hashid(f),title,a,ROAD,coord(a),f.get('geometry'),status='官方道路工程紀錄',regional=bool(LOCAL.search(flatten(a)))))
     return [x for x in out if x]
 def water():
     raw=fetch(WSD).decode('utf-8-sig');reader=csv.DictReader(io.StringIO(raw));out=[]
@@ -455,7 +455,13 @@ def project_changes(before,after,now):
     for k in sorted(a.keys()|b.keys()):
         if k in a and k in b and a[k]['parts']==b[k]['parts']:continue
         action='新增' if k not in a else '來源不再列出（非完工證明）' if k not in b else '資料變更'
-        out.append({'at':now,'action':action,'title':(b.get(k) or a[k])['title'],'project_id':k})
+        change={'at':now,'action':action,'title':(b.get(k) or a[k])['title'],'project_id':k}
+        if k in a and k in b:
+            def ends(v):return sorted({json.loads(p)['to'] for p in v['parts'] if json.loads(p)['to']})
+            x,y=ends(a[k]),ends(b[k])
+            if len(x)==len(y)==1 and x!=y:
+                change.update(action='延期' if y>x else '期限更改',before=x[0],after=y[0])
+        out.append(change)
     return out
 
 TPB='https://www.tpb.gov.hk/tc/plan_application/application_comment.html'
@@ -504,8 +510,9 @@ LOT_ID='landsd_rcd_1637217253134_22729'
 def lot_key(address):
     s=re.sub(r'\s+','',address)
     m=re.search(r'丈量約份第(\d+)約地段第(\d+)號([A-Z]分段)?(第\d+小分段)?(餘段)?(?:[（(]部分[）)])?(?:[和及]毗連政府土地)?$',s)
-    if not m:return None
+    if not m or s.count('丈量約份')!=1 or s.count('地段')!=1:return None
     dd,n,a,b,r=m.groups()
+    if b and not a:return None
     return 'DD'+dd+'LOT'+n+(a[:1] if a else '')+(b[1:-3] if b else '')+('RP' if r else '')
 
 def case_plan(r):
@@ -528,22 +535,28 @@ def canonical_lot(value):
     dd,n,a,b,r=m.groups()
     return 'DD'+dd+'LOT'+n+(a or '')+(b or '')+(r or '')
 
+def lot_json(url):
+    with urllib.request.urlopen(url,timeout=10) as response:return json.loads(response.read(2000000))
+
 def lookup_one(key,base):
     dd,n=re.match(r'DD(\d+)LOT(\d+)',key).groups()
     url='https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/lus/lot/SearchNumber?text='
     suffix=key.split('LOT')[1][len(n):].removesuffix('RP')
     term='DD '+dd+' '+n
-    if suffix:term+=' S.'+suffix[0]+(' ss.'+suffix[1:] if len(suffix)>1 else '')
-    res=js(url+urllib.parse.quote(term))
+    if suffix:term+=' S.'+suffix[0]
+    res=lot_json(url+urllib.parse.quote(term)+'&outFields=*')
     candidates=[x['attributes'] for x in res['candidates']]
+    if candidates and not any(a.get('Ref_ID') and a.get('PlaceName') for a in candidates):
+        raise ValueError('地段識別欄位缺失')
     hits=[a for a in candidates if canonical_lot(a.get('PlaceName',''))==key and a.get('User_fld')=='Lot']
     print('Lot search',key,len(hits))
     if len(hits)!=1:return
     hit=hits[0]
+    if not str(hit.get('Ref_ID') or '').isdigit():return
     x,y=float(hit['X']),float(hit['Y'])
     if not (815900<x<826400 and 827900<y<838400):return
     args=dict(where='1=1',geometry=f'{x-3},{y-3},{x+3},{y+3}',geometryType='esriGeometryEnvelope',inSR=2326,outSR=4326,outFields='*',returnGeometry='true',f='geojson')
-    fc=js(base+'/query?'+urllib.parse.urlencode(args))
+    fc=lot_json(base+'/query?'+urllib.parse.urlencode(args))
     shapes=[f for f in fc['features'] if str(f['properties']['LotID'])==str(hit['Ref_ID'])]
     print('Lot shapes',key,len(shapes))
     if len(shapes)!=1:return
@@ -555,12 +568,14 @@ def lookup_one(key,base):
 def lot_lookup(keys):
     base,layers=spatial_layers(LOT_ID)
     out={}
-    for key in sorted(keys):
-        time.sleep(.6)
+    ids=[a['id'] for a in layers]
+    if 0 not in ids:raise ValueError('地籍圖層不符')
+    def probe(key):
         try:out[key]=lookup_one(key,base+'/0')
         except Exception as exc:
             print('Lot lookup unavailable',key,str(exc)[:180])
             out[key]=False
+    with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(probe,sorted(keys)))
     return out
 
 _plan_cache={}
@@ -592,19 +607,47 @@ def plan_references(rows):
     selected=[r for r in rows if re.search('大棠|大旗嶺|屏山|木橋頭村|塘頭埔村|唐人新村|白沙村',r['details']['地點'])][:40]
     with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(inspect_plan,selected))
     print('Case plans',sum('plan_pdf' in r for r in selected),'of',len(selected))
-    keys={lot_key(r['details']['地點']) for r in selected}-{None}
-    if not keys:return
-    try:
-        lots=lot_lookup(keys)
-        for r in selected:
-            key=lot_key(r['details']['地點'])
-            if lots.get(key):r['parcel_ref']=lots[key]
-            elif lots.get(key) is False:r['parcel_error']=True
-        print('Matched lots',sum(bool(x) for x in lots.values()),'of',len(keys))
-    except Exception as e:
-        print('Lot reference unavailable',str(e)[:180])
-        for r in selected:
-            if lot_key(r['details']['地點']):r['parcel_error']=True
+    refresh_lots(rows)
+
+def refresh_lots(rows):
+    # Rotate bounded batches across all districts, never guess at multi-lot sites.
+    pending={}
+    cutoff=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()
+    for r in rows:
+        address=r['details']['地點']
+        key=lot_key(address)
+        if not key:
+            r['parcel_status']='未能唯一辨識地段'
+            continue
+        prev=_plan_cache.get(r['id'],{})
+        if prev.get('details',{}).get('地點')!=address:prev={}
+        last=prev.get('parcel_checked','')
+        old=prev.get('parcel_ref')
+        if old and canonical_lot(old['id'])==key:
+            r['parcel_ref']=old
+            if last>=cutoff and not prev.get('parcel_error'):
+                r.update(parcel_checked=last,parcel_status='地段參考')
+                continue
+        r.update(parcel_checked=last,parcel_status='輪候核對')
+        pending.setdefault(key,[]).append(r)
+    batch=sorted(pending,key=lambda k:(min(r['parcel_checked'] for r in pending[k]),not k.startswith(('DD116LOT','DD117LOT','DD118LOT','DD119LOT','DD121LOT')),k))[:20]
+    if not batch:return
+    try:lots=lot_lookup(batch)
+    except Exception as exc:
+        print('Lot reference unavailable',str(exc)[:180])
+        lots={}
+    for k in batch:
+        for r in pending[k]:
+            ref=lots.get(k,False)
+            r['parcel_checked']=NOW
+            if ref is False:
+                r.update(parcel_error=True,parcel_status='查詢失敗，待重試')
+            elif ref:
+                r.update(parcel_ref=ref,parcel_status='地段參考')
+            else:
+                r.pop('parcel_ref',None)
+                r['parcel_status']='未有唯一界線，待重試'
+    print('Matched lots',sum(bool(x) for x in lots.values()),'of',len(batch))
 
 def planning():
     out=[]
@@ -926,6 +969,88 @@ def guard_count(name,n,prior):
     if (name in (TPB_NAME,'EPD CNP','HyD XP') and prior>=20 or name.startswith('空間數據 · ') and prior>=2) and n<prior*.55:
         raise ValueError(f'項目由 {prior} 減至 {n}，保留舊資料待核對')
 
+def identity(r):
+    d=r.get('details',{})
+    no=d.get('申請編號') if r.get('source')==TPB_NAME else d.get('城規會申請編號')
+    if no and re.fullmatch(r'[AY]/[A-Z0-9-]+/\d+',no):return 'tpb:'+no
+    return project_key(r)
+
+def track_projects(old,rows,feeds,sources,changes):
+    # A source may disappear before its decision is published. Retain the stable key.
+    seen={}
+    index=dict(old.get('projects',{}))
+    def observe(pid,title,source,member=None,decision=None):
+        item=seen.setdefault(pid,dict(title=title[:180],sources=[],members=[]))
+        if source not in item['sources']:item['sources'].append(source)
+        if member and pid!=member and member not in item['members']:item['members'].append(member)
+        if decision:item['decision']=decision[:200]
+    def norm(t):
+        return re.sub(r'[\s+^＊*]','',str(t or '')).replace('公共租住房屋','公屋').replace('綠表置居計劃','「綠置居」').translate(str.maketrans('／╱（）','//()'))
+    forecast={}
+    for line in feeds.get(HB,{}).get('rows',[]):
+        parts=line.split(' · ')
+        if len(parts)!=4:continue
+        year,name,typ,n=parts
+        key=(norm(name),norm(typ))
+        forecast.setdefault(key,[]).append((year[:7].replace('/','-'),re.sub(r'\D','',n),line))
+    spatial={}
+    for r in rows:
+        if r['source'].startswith('空間數據 · 房'):
+            a=r['details']
+            key=(norm(get(a,'PROJECT_TITLE_TC')),norm(get(a,'HOUSING_TYPE_TC')))
+            spatial.setdefault(key,[]).append(r)
+    links={}
+    for key,entries in forecast.items():
+        if len(entries)!=1 or not all(key):continue
+        year,n,line=entries[0]
+        pid='home:'+'|'.join(key)
+        observe(pid,line,HB,'feed:'+hashid(line))
+        matches=spatial.get(key,[])
+        if len(matches)!=1:continue
+        g=matches[0];a=g['details']
+        if n and n==get(a,'ESTIMATED_FLAT_NUMBER') and year==get(a,'COMPLETION_YEAR'):
+            links[g['id']]=pid
+    for r in rows:
+        pid=links.get(r['id']) or identity(r)
+        observe(pid,r['title'],r['source'],project_key(r))
+        r['tracking_id']=pid
+    for row in feeds.get(DEC,{}).get('rows',[]):
+        no=row.split(' · ')[0].strip()
+        if re.fullmatch(r'[AY]/[A-Z0-9-]+/\d+',no):
+            observe('tpb:'+no,index.get('tpb:'+no,{}).get('title',no),DEC,decision=row)
+    for source in feeds:
+        match=re.search(r' · ([AY]/[A-Z0-9-]+/\d+) 原方案$',source)
+        if match:observe('tpb:'+match[1],source,source)
+    aliases={k:pid for pid,v in {**index,**seen}.items() for k in v['members']}
+    for c in changes:
+        key=c.get('project_id','')
+        if key in aliases and 'tracking_id' not in c:c['tracking_id']=aliases[key]
+        if c.get('title','').startswith(DEC+' · '):
+            no=(c['title'].split(' · ')+[''])[2].strip()
+            if 'tpb:'+no in seen:c['tracking_id']='tpb:'+no
+    for pid,item in seen.items():
+        for m in item['members']:
+            prev=index.get(m)
+            if prev and m not in seen and pid not in index and pid.startswith('home:'):
+                index[pid]=index.pop(m)
+        prev=index.get(pid,{})
+        item['first']=prev.get('first',NOW)
+        if prev.get('decision') and prev.get('decision')!=item.get('decision') and 'decision' in item:
+            item['earlier']=list(dict.fromkeys([prev['decision']]+prev.get('earlier',[])))[:10]
+        elif prev.get('earlier'):item['earlier']=prev['earlier']
+        current=list(item['sources'])
+        item['sources']=sorted(set(item['sources']+prev.get('sources',[])))
+        item['members']=sorted(set(item['members']+prev.get('members',[])))
+        if 'decision' in prev:item.setdefault('decision',prev['decision'])
+        item['last']=max([sources.get(r,{}).get('success_at') or '' for r in current if r in sources and not sources[r].get('error')]+[prev.get('last','')])
+        item['active']=True
+        index[pid]=item
+    for pid,item in index.items():
+        if pid not in seen and item['active']:
+            item['active']=False
+            item['removed']=NOW
+    return index
+
 def main():
     event=sync_event()
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
@@ -959,7 +1084,7 @@ def main():
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1','0.9.2','0.9.3','0.9.4','0.9.5') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1','0.9.2','0.9.3','0.9.4','0.9.5','1.0') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -975,6 +1100,7 @@ def main():
     sources['Reference links']={'state':'人工核對官方入口；非實時數據','url':'https://www.cedd.gov.hk/'}
     sources.pop('TPB',None);sources.pop('BD / CEDD / HA',None)
     feeds=update_feeds(old,sources,changes,event)
+    projects=track_projects(old,result,feeds,sources,changes)
     audit=old.get('audit',[])
     def log(kind,title,previous,current):
         audit.insert(0,dict(at=NOW,kind=kind,title=title,before=previous,after=current))
@@ -1001,9 +1127,12 @@ def main():
             for row in sorted(a-b):log('原表移除',name,row,'請對照新表，未必取消')
             for row in sorted(b-a):log('新表列入',name,'新增或修訂',row)
     for item in result:
+        prior=prev.get(item['id'],{})
+        if prior.get('plan_pdf') and item.get('plan_pdf') and item['plan_pdf']!=prior['plan_pdf']:
+            log('圖則更新',item['title'],prior['plan_pdf'],item['plan_pdf'])
         if item.get('geometry'):item['distance_m']=round(geomdistance(item['geometry']),1)
         elif item.get('lat') is not None:item['distance_m']=round(dist(item['lat'],item['lon']),1)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
     history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.5','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
+    payload={'projects':projects,'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'1.0','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
 if __name__=='__main__':main()
