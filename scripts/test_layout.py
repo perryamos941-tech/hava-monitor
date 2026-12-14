@@ -97,7 +97,9 @@ with sync_playwright() as pw:
         assert p.locator("#other").is_visible()
         p.click('[data-page="sources"]')
         assert p.locator('a[href$="/actions/workflows/sync.yml"]').count()==0
-        assert p.locator('#systemStatus .check82').count()==3
+        assert p.locator('#systemStatus .check82').count()==4
+        assert '本次檢查' in p.locator('#systemStatus').text_content()
+        assert '備援標記' in p.locator('#advanced9').text_content()
         assert not p.locator('#advanced9').evaluate("e=>e.open")
         assert '近 72 小時' in p.locator('#advanced9').text_content()
         assert p.locator('#advanced9 a:visible').count()==0
@@ -108,6 +110,12 @@ with sync_playwright() as pw:
         p.wait_for_selector('#shared[open] .share9',timeout=5000)
         p.click('#shared form button')
         assert not p.locator('#shared').is_visible()
+        p.evaluate("""()=>{const x=data.records.find(r=>r.source==='HyD XP'&&r.geometry?.type==='Polygon')
+          if(x)focusRecord(x)
+          else focusRecord({id:'test',category:'road',source:'HyD XP',title:'Test',details:{},distance_m:1,geometry:{type:'LineString',coordinates:[[114.03,22.437],[114.031,22.438]]}})}""")
+        p.wait_for_selector('.leaflet-popup-content')
+        assert '所選圖形' in p.locator('.leaflet-popup-content').inner_text()
+        p.evaluate('()=>{map.closePopup()}')
         print('V0.9.3 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
