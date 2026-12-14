@@ -11,7 +11,7 @@ ROAD='https://resource.data.one.gov.hk/td/roadworks-location/get_all_the_roadwor
 WSD='https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv'
 EIA='https://www.epd.gov.hk/eia/en/'
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.9.1 (public data reader)','Accept':'*/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':'HAVA-Monitor/0.9.2 (public data reader)','Accept':'*/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
         b=r.read(40_000_001)
         if len(b)>40_000_000:raise ValueError('response exceeds limit')
@@ -586,6 +586,7 @@ PRESS='交通 · 政府基建新聞'
 GTFS='https://static.data.gov.hk/td/pt-headway-tc/gtfs.zip'
 TRANSIT={
  BUS:GTFS,
+ '交通 · 元朗南運輸系統走線':'https://www.districtcouncils.gov.hk/yl/doc/2024_2027/tc/committee_meetings_doc/ttc/31633/TTC_2026_paper_66.pdf',
  TDN:'https://www.td.gov.hk/tc/traffic_notices/index_type_3-district_17.html',
  RPP:'https://www.td.gov.hk/tc/publications_and_press_releases/consultation_papers/brpp/index.html',
  TTC:'https://www.districtcouncils.gov.hk/yl/tc_chi/meetings/committees/committee_meetings.php',
@@ -776,8 +777,8 @@ def update_feeds(old,sources,changes,event):
                     affected=sorted({' '.join(d['patterns'][x][:2]) for x in delta})
                     moved=[key for key in before.keys()&after.keys() if before[key][:3]!=after[key][:3]]
                     fresh=sorted(after.keys()-before.keys())
-                    if fresh or moved or delta or len(prior['patterns'])!=len(d['patterns']):
-                        title=f'交通資料變更 · 新見路線 {len(added)} · 新見站位 {len(fresh)} · 站名或座標修訂 {len(moved)} · 新見站序 {len(delta)}'
+                    if added:
+                        title='班次表新見路線 · '+ '、'.join(added)+'（未必是新開辦路線）'
                         changes.insert(0,dict(at=NOW,action='須核對通告',title=title,project_id='transit:diff'))
                         d['diff']=dict(at=NOW,added=added,new=fresh,changed=affected,moved=moved)
                     elif 'diff' in prior:d['diff']=prior['diff']
@@ -847,7 +848,7 @@ def main():
                 status['state']=('已讀取 '+route) if rr else '成功讀取 · 零項通告，不代表沒有停水'
                 print(name,status)
             if name==TPB_NAME:print(name,len(rr),rr[0]['details'],rr[0]['url'])
-            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
+            if old.get('version') in ('0.3','0.3.1','0.4','0.5','0.6','0.7','0.7.1','0.7.2','0.7.3','0.8','0.8.1','0.8.2','0.9','0.9.1','0.9.2') and (name!=TPB_NAME or prior):changes=project_changes(prior,rr,NOW)+changes
         except Exception as exc:
             result.extend([enrich_cnp(r) if r['category']=='cnp' else enrich_xp(r) for r in prior]);status.update(state='同步失敗；保留上次成功資料' if status.get('success_at') else '同步失敗；未有可用資料',error=str(exc)[:700],count=len(prior))
             if not prior and not status.get('success_at'):status.pop('success_at',None)
@@ -893,5 +894,5 @@ def main():
         elif item.get('lat') is not None:item['distance_m']=round(dist(item['lat'],item['lon']),1)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
     history.append(dict(at=NOW,event=event,checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
-    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
+    payload={'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'0.9.2','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
 if __name__=='__main__':main()
