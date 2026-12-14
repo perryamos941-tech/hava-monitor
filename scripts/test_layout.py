@@ -84,7 +84,22 @@ with sync_playwright() as pw:
             p.click("#collapse")
         else:
             assert .68 <= rect["width"]/width <= .72
+        p.click("#legendToggle")
+        assert p.locator("#mapLegend").is_visible()
+        assert "地段界線" in p.locator("#mapLegend").inner_text()
+        assert p.locator("#mapLegend").bounding_box()["x"]>=0
+        p.keyboard.press("Escape")
+        assert p.locator("#mapLegend").is_hidden()
+        if p.evaluate("data.records.some(r=>r.parcel_ref && r.details.申請編號==='A/YL-TT/788')"):
+            p.evaluate("""()=>{map.closePopup();map.setView([22.4289,114.03304],17,{animate:false})}""")
+            tag=p.locator('.parcelTag').filter(has_text="788 商店／食肆／停車場")
+            tag.wait_for(state='visible',timeout=5000)
+            tag.click(timeout=5000)
+            assert 'A/YL-TT/788' in p.locator('.leaflet-popup-content').inner_text()
+            p.evaluate('()=>map.closePopup()')
+            print('Parcel label and legend OK',width,flush=True)
         p.select_option("#mode","life")
+        assert p.locator(".parcelTag").count()==0
         assert sites()==0
         p.click('[data-page="planning"]')
         p.select_option('[aria-label="城規會定位狀態"]','地段界線參考')

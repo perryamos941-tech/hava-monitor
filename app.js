@@ -943,6 +943,29 @@ function inScope(r){
  const p=homeInfo(r).point;
  return metres91(...p)<=radius*1000
 }
+function parcelLabel94(r){
+ const no=r.details.申請編號.split('/').pop(),use=r.details.擬議用途||''
+ const names=['商店','食肆','停車場','物流中心','貨倉','露天存放','辦公室','工場','康體設施'].filter(k=>use.split('連附屬')[0].includes(k))
+ return no+' '+(names.slice(0,3).join('／')||r.details.用途分類||'地段參考')
+}
+function legend94(open){
+ $('mapLegend').hidden=!open
+ $('legendToggle').setAttribute('aria-expanded',String(open))
+ if(open){options(false);$('mapLegend').scrollTop=0;$('legendClose').focus({preventScroll:true})}
+}
+function initLegend94(){
+ for(const [target,palette] of [['homeKeys',homeColours],['workKeys',colors]]){
+  for(const [key,color] of Object.entries(palette)){
+   const row=el('p'),swatch=el('i')
+   swatch.style.background=color
+   row.append(swatch,el('span',labels[key]||key));$(target).append(row)
+  }
+ }
+ $('legendToggle').onclick=()=>legend94($('mapLegend').hidden)
+ $('legendClose').onclick=()=>{legend94(false);$('legendToggle').focus({preventScroll:true})}
+ document.addEventListener('pointerdown',e=>{if(!$('mapLegend').hidden&&!e.target.closest('#mapLegend,#legendToggle'))legend94(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mapLegend').hidden)$('legendClose').click()})
+}
 let lastRefs=[];function drawReferences(rows){lastRefs=rows;
  const planning=visibleLayers.has('plan')&&['all','plan'].includes(filter)
  const active=planning||(visibleLayers.has('wsd')&&['all','wsd'].includes(filter)&&rows.some(r=>r.category==='wsd'));
@@ -959,6 +982,15 @@ let lastRefs=[];function drawReferences(rows){lastRefs=rows;
   for(const r of parcels){
    const f=L.geoJSON(r.parcel_ref.geometry,{style:{color:'#9b4a0a',weight:2.5,dashArray:'6 4',fillOpacity:.12}})
    f.bindPopup(()=>summaryPopup(r),{maxWidth:240}).addTo(planPins)
+   const zoom=map.getZoom()
+   if(zoom>=14){
+    const label=parcelLabel94(r),tag=el('span',zoom>=16?label:label.split(' ')[0])
+    const part=f.getLayers()[0]
+    const centre=part.getCenter?part.getCenter():f.getBounds().getCenter()
+    const icon=L.divIcon({className:'parcelTag',html:tag,iconSize:[32,32],iconAnchor:[16,16]})
+    L.marker(centre,{icon,title:label,alt:label,zIndexOffset:950})
+     .bindPopup(()=>summaryPopup(r),{maxWidth:240}).addTo(planPins)
+   }
   }
  }
  if(parcels.length){
@@ -1049,5 +1081,5 @@ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>setPage(b.data
 let canvasRenderer;if(window.L){map=L.map('map',{preferCanvas:true}).setView(CENTER,14);canvasRenderer=L.canvas({padding:.5});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);L.marker(CENTER).bindPopup('朗天峰 HAVA').addTo(map);ring=L.circle(CENTER,{radius:1000,color:'#36856b',fillOpacity:.05,dashArray:'5 5'}).addTo(map);layer=L.layerGroup().addTo(map)}else $('map').textContent='地圖元件未能載入；仍可查閱文字紀錄。';
 window.addEventListener('hashchange',()=>{if(data.generated_at)openHash()})
 $('shared').onclose=()=>{if(location.hash.startsWith('#item='))history.replaceState(null,'',location.pathname+location.search)}
-let didHash=false,reading=false;async function load(){if(reading)return;reading=true;try{const res=await fetch('data/current.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(30000)});if(!res.ok)throw Error('HTTP '+res.status);const next=await res.json();if(!Number.isFinite(Date.parse(next.generated_at))||!Array.isArray(next.records))throw Error('資料格式錯誤');if(next.records.some(directoryRecord)){next.records=next.records.filter(r=>!directoryRecord(r));next.sources['WSD Suspension']={...next.sources['WSD Suspension'],state:'行政區索引已剔除；實際停水資料待驗收',error:'行政區不是實際停水範圍',count:undefined,success_at:undefined}}if(!next.sources||typeof next.sources!=='object')throw Error('來源格式錯誤');if(Date.parse(next.generated_at)<Date.parse(data.generated_at))throw Error('舊快照');if(!loadError&&data.generated_at&&next.generated_at===data.generated_at){if(displayDay!==hkToday())display();else renderHealth();return}loadError=false;data=next;applyHousingFeed();const failed=Object.values(data.sources).filter(s=>s.error).length;$('sync').textContent=data.generated_at?'最後檢查：'+time(data.generated_at)+(failed?' · '+failed+' 個來源失敗':''):'尚未首次同步';display();$('startup').hidden=true;if(!didHash){didHash=true;openHash()}}catch(e){loadError=true;if(!data.generated_at||!$('startup').hidden){$('startupText').textContent='暫時未能載入資料，請檢查網絡後重試。';$('retryData').hidden=false;$('sync').textContent='未能讀取資料'}else{$('sync').textContent='更新失敗 · 上次 '+time(data.generated_at);display()}}finally{reading=false}}$('retryData').onclick=()=>{$('startupText').textContent='重新讀取中…';$('retryData').hidden=true;load()};wirePrefs();wireDock();wireTransit91();window.addEventListener('storage',e=>{if(e.key===eveKey||e.key===null)renderEve()});restoreView();if(map)map.on('zoomend',()=>{if(data.generated_at&&page==='home')drawReferences(lastRefs);layer?.eachLayer(g=>g.eachLayer?.(m=>{if(m.setRadius)m.setRadius(strokeWidth()+1);else m.setStyle?.({weight:strokeWidth()})}));buildPins(homesInView)});display();watchDay();load();setInterval(load,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(displayDay!==hkToday())display();load()}});
+let didHash=false,reading=false;async function load(){if(reading)return;reading=true;try{const res=await fetch('data/current.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(30000)});if(!res.ok)throw Error('HTTP '+res.status);const next=await res.json();if(!Number.isFinite(Date.parse(next.generated_at))||!Array.isArray(next.records))throw Error('資料格式錯誤');if(next.records.some(directoryRecord)){next.records=next.records.filter(r=>!directoryRecord(r));next.sources['WSD Suspension']={...next.sources['WSD Suspension'],state:'行政區索引已剔除；實際停水資料待驗收',error:'行政區不是實際停水範圍',count:undefined,success_at:undefined}}if(!next.sources||typeof next.sources!=='object')throw Error('來源格式錯誤');if(Date.parse(next.generated_at)<Date.parse(data.generated_at))throw Error('舊快照');if(!loadError&&data.generated_at&&next.generated_at===data.generated_at){if(displayDay!==hkToday())display();else renderHealth();return}loadError=false;data=next;applyHousingFeed();const failed=Object.values(data.sources).filter(s=>s.error).length;$('sync').textContent=data.generated_at?'最後檢查：'+time(data.generated_at)+(failed?' · '+failed+' 個來源失敗':''):'尚未首次同步';display();$('startup').hidden=true;if(!didHash){didHash=true;openHash()}}catch(e){loadError=true;if(!data.generated_at||!$('startup').hidden){$('startupText').textContent='暫時未能載入資料，請檢查網絡後重試。';$('retryData').hidden=false;$('sync').textContent='未能讀取資料'}else{$('sync').textContent='更新失敗 · 上次 '+time(data.generated_at);display()}}finally{reading=false}}$('retryData').onclick=()=>{$('startupText').textContent='重新讀取中…';$('retryData').hidden=true;load()};initLegend94();wirePrefs();wireDock();wireTransit91();window.addEventListener('storage',e=>{if(e.key===eveKey||e.key===null)renderEve()});restoreView();if(map)map.on('zoomend',()=>{if(data.generated_at&&page==='home')drawReferences(lastRefs);layer?.eachLayer(g=>g.eachLayer?.(m=>{if(m.setRadius)m.setRadius(strokeWidth()+1);else m.setStyle?.({weight:strokeWidth()})}));buildPins(homesInView)});display();watchDay();load();setInterval(load,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(displayDay!==hkToday())display();load()}});
 setInterval(()=>{if(data.generated_at)renderHealth()},60000)
