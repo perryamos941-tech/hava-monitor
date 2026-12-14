@@ -142,7 +142,7 @@ class Test(unittest.TestCase):
   ago=lambda m:(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()
   s={'success_at':ago(30)}
   self.assertTrue(sync.due('WSD Suspension',s,'schedule'))
-  self.assertFalse(sync.due('HyD XP',s,'schedule'))
+  self.assertTrue(sync.due('HyD XP',s,'schedule'))
   self.assertTrue(sync.due('HyD XP',{'success_at':ago(60)},'schedule'))
   self.assertFalse(sync.due('Watch example',{'success_at':sync.NOW},'schedule'))
   self.assertTrue(sync.due('Watch example',s,'workflow_dispatch'))
@@ -166,7 +166,7 @@ class Test(unittest.TestCase):
   import sync
   def ago(m):return {'success_at':(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()}
   self.assertTrue(sync.due('WSD Suspension',ago(30),'watchdog'))
-  self.assertFalse(sync.due('HyD XP',ago(30),'watchdog'))
+  self.assertTrue(sync.due('HyD XP',ago(30),'watchdog'))
   self.assertTrue(sync.due('HyD XP',ago(60),'watchdog'))
   self.assertTrue(sync.due(sync.HB,ago(1440),'watchdog'))
  def test_housing_footnotes(self):
@@ -265,4 +265,46 @@ class Test(unittest.TestCase):
    self.assertTrue(sync.due('HyD XP',dict(recent,error='timeout'),event))
   with patch.dict(sync.os.environ,dict(GITHUB_EVENT_NAME='push',HAVA_ORIGIN='watchdog')):
    self.assertEqual(sync.sync_event(),'push')
+ def test_cadence11(self):
+  import sync
+  for name,interval in [(sync.TPB_NAME,60),(sync.TDN,30),(sync.BUS_GIS,360),('空間數據 · 房協',360),('EPD CNP',30),('TD Roadworks',30)]:
+   for m,expected in [(interval-10,False),(interval,True)]:
+    status={'success_at':(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()}
+    self.assertEqual(sync.due(name,status,'schedule'),expected)
+    self.assertEqual(status['interval_minutes'],interval)
+ def test_lot_safety11(self):
+  import sync
+  ring=[[114.025,22.437],[114.036,22.437],[114.036,22.440],[114.025,22.437]]
+  def row(n,coords):
+   return dict(source=sync.TPB_NAME,details={'地點':f'丈量約份第118約地段第{n}號'},parcel_ref=dict(id=f'DD 118 {n}',geometry=dict(type='Polygon',coordinates=[coords])))
+  item=row(1439,ring)
+  sync.parcel_checks([item])
+  self.assertLess(item['parcel_ref']['edge_m'],100)
+  self.assertNotIn('distance_m',item)
+  for broken in [ring[:-1],[[22,114]]*4,[ring[0]]*4,[]]:
+   item=row(1439,broken)
+   sync.parcel_checks([item])
+   self.assertNotIn('parcel_ref',item)
+  a,b=row(1439,ring),row(1440,ring)
+  sync.parcel_checks([a,b])
+  self.assertTrue(a['parcel_error'] and b['parcel_error'])
+  a=row(1439,ring);a['parcel_ref']['id']='DD 118 1440'
+  sync.parcel_checks([a]);self.assertNotIn('parcel_ref',a)
+ def test_bus_geometry11(self):
+  import sync
+  from unittest.mock import patch
+  feature=dict(properties=dict(ROUTE_SEQ=1,COMPANY_CODE='KMB',ROUTE_NAMEE='TEST'),geometry=dict(type='LineString',coordinates=[[114.03,22.431],[114.031,22.432]]))
+  with patch.object(sync,'js',return_value={'features':[feature]}):
+   a=sync.bus_shapes()
+   self.assertNotIn('coordinates',str(a))
+   self.assertEqual(sync.bus_delta(a,sync.bus_shapes()),[])
+   feature['geometry']['coordinates'][0][0]=114.032
+   self.assertEqual(sync.bus_delta(a,sync.bus_shapes()),['KMB TEST'])
+   with self.assertRaises(ValueError):sync.bus_delta(a,{'shapes':{}})
+  with patch.object(sync,'js',return_value={'features':[feature],'exceededTransferLimit':True}):
+   with self.assertRaises(ValueError):sync.bus_shapes()
+ def test_planning11(self):
+  import sync
+  self.assertIn('社區',sync.plan_use('安老院'))
+  self.assertIn('住宅',sync.plan_use('擬議分層住宅'))
 if __name__=='__main__':unittest.main()
