@@ -64,3 +64,13 @@ assert(vm.runInContext(`(()=>{
  [south,north].every(p=>p.branches.every(b=>joins(p,b[0])&&!joins(p,b.at(-1))))&&
  first.path[0][0]<22.425&&south.path.at(-1)[1]>114.018
 })()`,ctx))
+
+assert(vm.runInContext(`(()=>{
+ const line={id:'1',source:'HyD XP',details:{REF_ID_1:'7_1_2',PLAN_ID:'7'},geometry:{type:'LineString',coordinates:[[114,22.43],[114.03,22.437]]}}
+ const area={...line,id:'2',geometry:{type:'Polygon',coordinates:[[[114,22],[114.1,22],[114.1,22.4],[114,22]]]}}
+ const rows=[line,area]
+ return sectionCount(rows)===1&&shareKey(line)!==shareKey(area)&&sharedMatches(rows,shareKey(area))[0]===area&&
+ sharedMatches(rows,'HyD XP:7|7_1_2').length===2&&sourceVertex(line)[1]===114.03&&sourceVertex(area)[0]===22.4&&
+ dateLine({category:'wsd',details:{DISTRICT_ZHT:'屯門區',WATER_TYPE_DESCRIPTION_ZHT:'鹹水'}}).includes('屯門區 · 鹹水')
+})()`,ctx))
+console.log('Section count, legacy links, geometry and water districts OK')
