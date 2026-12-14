@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         assert '北環綫' in p.locator('#schemeList').text_content()
         p.click('#quickTraffic')
         assert not p.locator('.schemeLabel').count()
-        p.goto("http://127.0.0.1:8765/?v=0.9.3#transit-green")
+        p.goto("http://127.0.0.1:8765/?v=0.9.4#transit-green")
         p.wait_for_selector('#projectTabs',timeout=15000)
         assert p.locator('.schemeLabel').count()==3
         p.goto("http://127.0.0.1:8765/")
@@ -87,19 +87,27 @@ with sync_playwright() as pw:
         p.select_option("#mode","life")
         assert sites()==0
         p.click('[data-page="planning"]')
+        p.select_option('[aria-label="城規會定位狀態"]','地段界線參考')
+        if p.evaluate('data.records.some(r=>r.parcel_ref)'):
+            p.locator('#other details.item').filter(has_text='查看地段界線').first.locator('summary').first.click()
+            p.get_by_role("button",name="查看地段界線",exact=True).first.click()
+            p.wait_for_selector('.leaflet-popup-content')
+            assert '地段參考' in p.locator('.leaflet-popup-content').inner_text()
+            assert p.locator('img[alt="地政總署"]').count()>=1
+            p.click('[data-page="planning"]')
         print(p.locator("#other h3").all_text_contents(),flush=True)
         p.click('[data-page="home"]')
         p.click("#showHousing")
         p.goto("http://127.0.0.1:8765/?v=0.7#Y-YL-19")
         p.wait_for_selector(".leaflet-popup-content")
         assert "1,116" in p.locator(".leaflet-popup-content").inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.3#yuen-lung-street")
+        p.goto("http://127.0.0.1:8765/?v=0.9.4#yuen-lung-street")
         p.wait_for_selector(".leaflet-popup-content")
         info=p.locator(".leaflet-popup-content").inner_text()
         assert "房協資助出售" in info and "720" in info and "錦上路" not in info
         p.get_by_role('button',name='查看詳情').click()
         assert '攸田東路' in p.locator('#mapDetailBody').inner_text()
-        p.goto("http://127.0.0.1:8765/?v=0.9.3")
+        p.goto("http://127.0.0.1:8765/?v=0.9.4")
         p.wait_for_function("document.querySelector('#sync').textContent.includes('最後檢查')")
         p.click('[data-page="updates"]')
         assert p.locator("#other").is_visible()
@@ -124,7 +132,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('.leaflet-popup-content')
         assert '所選圖形' in p.locator('.leaflet-popup-content').inner_text()
         p.evaluate('()=>{map.closePopup()}')
-        print('V0.9.3 public view and shared detail OK',width,flush=True)
+        print('V0.9.4 public view and shared detail OK',width,flush=True)
         def fixture():
             p.evaluate("""() => {
           data.records=[{id:'test',category:'cnp',title:'Test CNP',source:'EPD CNP',distance_m:200,details:{},valid_from:'2026-12-28',valid_to:'2027-01-01'}]
