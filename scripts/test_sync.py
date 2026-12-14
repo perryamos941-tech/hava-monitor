@@ -1,6 +1,11 @@
 import unittest
 from sync import category,coord,record,geomdistance,CENTER,rows,permit_period,Blocks,compact_date,district_directory,enrich_xp,district_csv_notices,project_key,project_changes,parse_water_csv,eia_v2,retry_call,contract_summary
 class Test(unittest.TestCase):
+ def test_lot94(self):
+  from sync import lot_key
+  self.assertEqual(lot_key('元朗大棠丈量約份第 118 約地段第 1207 號餘段（部分）'),'DD118LOT1207RP')
+  self.assertEqual(lot_key('丈量約份第121約地段第1829號A分段第3小分段（部分）和毗連政府土地'),'DD121LOT1829A3')
+  self.assertIsNone(lot_key('元朗屏山丈量約份第126約多個地段'))
  def test_class(self):
   for s,c in [('Water main replacement','water'),('地下電纜維修','power'),('drainage','drain'),('光纖','telecom'),('舗路','xp')]:self.assertEqual(category(s),c)
  def test_coord(self):self.assertEqual(coord({'LAT':'22.43761','LONG':'114.0303'}),CENTER)
