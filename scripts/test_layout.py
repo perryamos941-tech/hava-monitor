@@ -279,7 +279,7 @@ with sync_playwright() as pw:
         assert '定位待核實' in p.locator('#quality1').text_content()
         assert p.evaluate("()=>{data.last_schedule=null;data.last_backup=null;data.trigger='push';return !lastAuto()}")
         print("V1 dates, grouping, map filters, tracking and fallback OK",width,flush=True)
-        assert p.evaluate('''()=>{let now=Date.now(),at=new Date(now-10000).toISOString();data.history=[{event:'watchdog',at},{event:'push',at},{event:'workflow_dispatch',at},{event:'schedule',at}];return scheduleReview(now).includes('主排程 1 次 · 備援 1 次')}''')
+        assert p.evaluate('''()=>{let now=Date.now(),at=new Date(now-10000).toISOString();data.history=[{event:'watchdog',at,checked:1},{event:'push',at,checked:1},{event:'workflow_dispatch',at,checked:1},{event:'schedule',at,checked:1},{event:'watchdog',at,checked:0},{event:'schedule',at,checked:1,failed:['WSD']}];return scheduleReview(now).includes('主排程 1 次 · 備援 1 次')}''')
         assert not errors, errors
         p.close()
     browser.close()
