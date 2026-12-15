@@ -142,7 +142,7 @@ class Test(unittest.TestCase):
   ago=lambda m:(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()
   s={'success_at':ago(30)}
   self.assertTrue(sync.due('WSD Suspension',s,'schedule'))
-  self.assertFalse(sync.due('HyD XP',s,'schedule'))
+  self.assertTrue(sync.due('HyD XP',s,'schedule'))
   self.assertTrue(sync.due('HyD XP',{'success_at':ago(60)},'schedule'))
   self.assertFalse(sync.due('Watch example',{'success_at':sync.NOW},'schedule'))
   self.assertTrue(sync.due('Watch example',s,'workflow_dispatch'))
@@ -166,7 +166,7 @@ class Test(unittest.TestCase):
   import sync
   def ago(m):return {'success_at':(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()}
   self.assertTrue(sync.due('WSD Suspension',ago(30),'watchdog'))
-  self.assertFalse(sync.due('HyD XP',ago(30),'watchdog'))
+  self.assertTrue(sync.due('HyD XP',ago(30),'watchdog'))
   self.assertTrue(sync.due('HyD XP',ago(60),'watchdog'))
   self.assertTrue(sync.due(sync.HB,ago(1440),'watchdog'))
  def test_housing_footnotes(self):
@@ -265,4 +265,105 @@ class Test(unittest.TestCase):
    self.assertTrue(sync.due('HyD XP',dict(recent,error='timeout'),event))
   with patch.dict(sync.os.environ,dict(GITHUB_EVENT_NAME='push',HAVA_ORIGIN='watchdog')):
    self.assertEqual(sync.sync_event(),'push')
+ def test_cadence11(self):
+  import sync
+  for name,interval in [(sync.TPB_NAME,60),(sync.TDN,30),(sync.BUS_GIS,360),('空間數據 · 房協',360),('EPD CNP',30),('TD Roadworks',30)]:
+   for m,expected in [(interval-10,False),(interval,True)]:
+    status={'success_at':(sync.dt.datetime.fromisoformat(sync.NOW)-sync.dt.timedelta(minutes=m)).isoformat()}
+    self.assertEqual(sync.due(name,status,'schedule'),expected)
+    self.assertEqual(status['interval_minutes'],interval)
+ def test_lot_safety11(self):
+  import sync
+  ring=[[114.025,22.437],[114.036,22.437],[114.036,22.440],[114.025,22.437]]
+  def row(n,coords):
+   return dict(source=sync.TPB_NAME,details={'地點':f'丈量約份第118約地段第{n}號'},parcel_ref=dict(id=f'DD 118 {n}',geometry=dict(type='Polygon',coordinates=[coords])))
+  item=row(1439,ring)
+  sync.parcel_checks([item])
+  self.assertLess(item['parcel_ref']['edge_m'],100)
+  self.assertNotIn('distance_m',item)
+  for broken in [ring[:-1],[[22,114]]*4,[ring[0]]*4,[]]:
+   item=row(1439,broken)
+   sync.parcel_checks([item])
+   self.assertNotIn('parcel_ref',item)
+  a,b=row(1439,ring),row(1440,ring)
+  sync.parcel_checks([a,b])
+  self.assertTrue(a['parcel_error'] and b['parcel_error'])
+  a=row(1439,ring);a['parcel_ref']['id']='DD 118 1440'
+  sync.parcel_checks([a]);self.assertNotIn('parcel_ref',a)
+ def test_bus_geometry11(self):
+  import sync
+  from unittest.mock import patch
+  feature=dict(properties=dict(ROUTE_SEQ=1,COMPANY_CODE='KMB',ROUTE_NAMEE='TEST'),geometry=dict(type='LineString',coordinates=[[114.03,22.431],[114.031,22.432]]))
+  with patch.object(sync,'js',return_value={'features':[feature]}):
+   a=sync.bus_shapes()
+   self.assertNotIn('coordinates',str(a))
+   self.assertEqual(sync.bus_delta(a,sync.bus_shapes()),[])
+   feature['geometry']['coordinates'][0][0]=114.032
+   self.assertEqual(sync.bus_delta(a,sync.bus_shapes()),['KMB TEST'])
+   with self.assertRaises(ValueError):sync.bus_delta(a,{'shapes':{}})
+  with patch.object(sync,'js',return_value={'features':[feature],'exceededTransferLimit':True}):
+   with self.assertRaises(ValueError):sync.bus_shapes()
+ def test_planning11(self):
+  import sync
+  self.assertIn('社區',sync.plan_use('安老院'))
+  self.assertIn('住宅',sync.plan_use('擬議分層住宅'))
+ def test_sync_success_matrix(self):
+  import sync, tempfile, pathlib, json
+  from unittest.mock import patch
+  prev='2026-12-01T00:00:00+00:00'
+  old=dict(records=[],sources={},last_schedule=prev,last_schedule_id='100',last_backup=prev,history=[])
+  for event in ('schedule','watchdog'):
+   for mode in ('empty','error','ok'):
+    with self.subTest(event=event,mode=mode),tempfile.TemporaryDirectory() as tmp:
+     target=pathlib.Path(tmp)/'current.json'
+     target.write_text(json.dumps(old))
+     def feed():
+      if mode=='error':raise ValueError('offline')
+      return [],'sample'
+     with patch.object(sync,'FILE',target),patch.object(sync,'FEEDS',{}),patch.object(sync,'wsd_primary',feed),patch.object(sync,'sync_event',return_value=event),patch.dict(sync.os.environ,{'GITHUB_RUN_ID':'101'}),patch.object(sync,'due',side_effect=lambda name,*_:name=='WSD Suspension' and mode!='empty'):
+      sync.main()
+     d=json.loads(target.read_text())
+     row=d['history'][-1]
+     self.assertEqual((row['checked'],row['successful']),(int(mode!='empty'),int(mode=='ok')))
+     main=mode=='ok' and event=='schedule'
+     self.assertEqual(d['last_schedule_id'],'101' if main else '100')
+     self.assertEqual(d['last_schedule'],sync.NOW if main else prev)
+     self.assertEqual(d['last_backup'],sync.NOW if mode=='ok' and event=='watchdog' else prev)
+ def test_legacy_sync(self):
+  from verify_window import effective,last_effective
+  for event in ('schedule','watchdog'):
+   a=dict(event=event,at='2026-12-01T10:00:00Z',checked=2,failed=['WSD'])
+   b=dict(a,at='2026-12-01T10:30:00Z',checked=1)
+   self.assertTrue(effective(a))
+   for bad in (b,dict(b,checked=0,failed=[]),dict(b,successful=0,failed=[]),dict(b,successful=2)):
+    self.assertFalse(effective(bad))
+    self.assertEqual(last_effective(dict(history=[a,bad],last_schedule=b['at'],last_backup=b['at']),event),a['at'])
+   self.assertTrue(effective(dict(b,successful=1)))
+ def test_exclude_bad_deployment(self):
+  from verify_window import check
+  import datetime as dt
+  now=dt.datetime.now(dt.timezone.utc)
+  rows=[dict(event='watchdog',at=(now-dt.timedelta(minutes=m)).isoformat(),checked=1) for m in range(0,1441,30)]
+  proof={r['at']:dict(deployed=True,event='watchdog',ok=1) for r in rows}
+  args=(dict(history=rows,sources={}),now,now-dt.timedelta(hours=24),proof)
+  check(*args)
+  proof[rows[2]['at']]['deployed']=False
+  with self.assertRaises(ValueError):check(*args)
+ def test_gate11(self):
+  import datetime as dt
+  from verify_window import check
+  now=dt.datetime.now(dt.timezone.utc)
+  start=now-dt.timedelta(days=1)
+  history=[dict(at=(now-dt.timedelta(minutes=i*30)).isoformat(),event='schedule' if i%2 else 'watchdog',checked=1) for i in range(49)]
+  d=dict(history=history,sources={})
+  check(d,now,start)
+  with self.assertRaises(ValueError):check(d,now,start+dt.timedelta(seconds=1))
+  for kind in ('workflow_dispatch','push'):
+   history[1]['event']=kind
+   with self.assertRaises(ValueError):check(d,now,start)
+  history[1].update(event='schedule',checked=0)
+  with self.assertRaises(ValueError):check(d,now,start)
+  history[1]['checked']=1
+  d['sources']['WSD']={'error':'503'}
+  with self.assertRaises(ValueError):check(d,now,start)
 if __name__=='__main__':unittest.main()
