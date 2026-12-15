@@ -307,6 +307,48 @@ class Test(unittest.TestCase):
   import sync
   self.assertIn('社區',sync.plan_use('安老院'))
   self.assertIn('住宅',sync.plan_use('擬議分層住宅'))
+ def test_sync_success_matrix(self):
+  import sync, tempfile, pathlib, json
+  from unittest.mock import patch
+  prev='2026-12-01T00:00:00+00:00'
+  old=dict(records=[],sources={},last_schedule=prev,last_schedule_id='100',last_backup=prev,history=[])
+  for event in ('schedule','watchdog'):
+   for mode in ('empty','error','ok'):
+    with self.subTest(event=event,mode=mode),tempfile.TemporaryDirectory() as tmp:
+     target=pathlib.Path(tmp)/'current.json'
+     target.write_text(json.dumps(old))
+     def feed():
+      if mode=='error':raise ValueError('offline')
+      return [],'sample'
+     with patch.object(sync,'FILE',target),patch.object(sync,'FEEDS',{}),patch.object(sync,'wsd_primary',feed),patch.object(sync,'sync_event',return_value=event),patch.dict(sync.os.environ,{'GITHUB_RUN_ID':'101'}),patch.object(sync,'due',side_effect=lambda name,*_:name=='WSD Suspension' and mode!='empty'):
+      sync.main()
+     d=json.loads(target.read_text())
+     row=d['history'][-1]
+     self.assertEqual((row['checked'],row['successful']),(int(mode!='empty'),int(mode=='ok')))
+     main=mode=='ok' and event=='schedule'
+     self.assertEqual(d['last_schedule_id'],'101' if main else '100')
+     self.assertEqual(d['last_schedule'],sync.NOW if main else prev)
+     self.assertEqual(d['last_backup'],sync.NOW if mode=='ok' and event=='watchdog' else prev)
+ def test_legacy_sync(self):
+  from verify_window import effective,last_effective
+  for event in ('schedule','watchdog'):
+   a=dict(event=event,at='2026-12-01T10:00:00Z',checked=2,failed=['WSD'])
+   b=dict(a,at='2026-12-01T10:30:00Z',checked=1)
+   self.assertTrue(effective(a))
+   for bad in (b,dict(b,checked=0,failed=[]),dict(b,successful=0,failed=[]),dict(b,successful=2)):
+    self.assertFalse(effective(bad))
+    self.assertEqual(last_effective(dict(history=[a,bad],last_schedule=b['at'],last_backup=b['at']),event),a['at'])
+   self.assertTrue(effective(dict(b,successful=1)))
+ def test_exclude_bad_deployment(self):
+  from verify_window import check
+  import datetime as dt
+  now=dt.datetime.now(dt.timezone.utc)
+  rows=[dict(event='watchdog',at=(now-dt.timedelta(minutes=m)).isoformat(),checked=1) for m in range(0,1441,30)]
+  proof={r['at']:dict(deployed=True,event='watchdog',ok=1) for r in rows}
+  args=(dict(history=rows,sources={}),now,now-dt.timedelta(hours=24),proof)
+  check(*args)
+  proof[rows[2]['at']]['deployed']=False
+  with self.assertRaises(ValueError):check(*args)
  def test_gate11(self):
   import datetime as dt
   from verify_window import check
