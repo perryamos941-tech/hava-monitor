@@ -454,7 +454,19 @@ function futureLimit(days){const d=new Date(hkToday()+'T00:00:00Z');d.setUTCDate
 function staleHours(s){return s.interval_minutes===360?8:s.interval_minutes===1440?27:s.interval_minutes===30?1.5:3}
 function health(s){if(s.error)return s.success_at?'失敗／保留舊資料':'失敗／無可用資料';if(!s.success_at)return s.state||'未接駁';const hrs=(Date.now()-Date.parse(s.success_at))/3600000;return hrs>staleHours(s)?'同步逾時（超過 '+staleHours(s)+' 小時）':s.count===0?'已檢查／零項，需核查':'最近同步成功'}
 function errorSources(sources){return Object.entries(sources||{}).filter(([,s])=>s.error)}
-function lastAuto(){return [data.last_schedule,data.last_backup].filter(t=>Number.isFinite(Date.parse(t))&&Date.parse(t)<=Date.now()+60000).sort((a,b)=>Date.parse(a)-Date.parse(b)).pop()}
+function effectiveCheck(row){
+ const n=row.checked
+ if(!['schedule','watchdog'].includes(row.event)||!Number.isInteger(n)||n<1)return false
+ if('successful' in row)return Number.isInteger(row.successful)&&row.successful>0&&row.successful<=n
+ return (!('failed' in row)||Array.isArray(row.failed))&&(row.failed||[]).length<n
+}
+function lastVerified(event){
+ const stamp=event==='schedule'?data.last_schedule:data.last_backup
+ const rows=(data.history||[]).filter(r=>r.event===event)
+ if(!rows.some(r=>r.at===stamp&&!effectiveCheck(r)))return stamp
+ return rows.filter(r=>effectiveCheck(r)&&Date.parse(r.at)<Date.parse(stamp)).map(r=>r.at).sort((a,b)=>Date.parse(b)-Date.parse(a))[0]
+}
+function lastAuto(){return [lastVerified('schedule'),lastVerified('watchdog')].filter(t=>Number.isFinite(Date.parse(t))&&Date.parse(t)<=Date.now()+60000).sort((a,b)=>Date.parse(a)-Date.parse(b)).pop()}
 function hkGrid94(lat,lon){
  // Local linearisation at HAVA using EPSG:2326 control points. Round to 10 m.
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||metres91(lat,lon)>5100)return ''
@@ -565,7 +577,7 @@ function syncLabel(){
  const last=lastAuto()
  if(!last)return '排程待驗證'
  const mins=Math.max(0,Math.floor((Date.now()-Date.parse(last))/60000))
- return mins>=60?'自動同步逾時 '+mins+' 分鐘':(last===data.last_backup?'備援同步':'主排程同步')
+ return mins>=60?'自動同步逾時 '+mins+' 分鐘':(last===lastVerified('watchdog')?'備援同步':'主排程同步')
 }
 function statusCards(host,fresh,failed,stale){
  const panel=el('section');panel.id='systemStatus'
@@ -935,8 +947,8 @@ function modeFor(r){
 }
 function scheduleText(){
  const late=data.generated_at&&Date.now()-Date.parse(data.generated_at)>10800000;
- const last=data.last_schedule;
- return (late?'⚠ 超過 3 小時未更新 · ':'')+'最近觸發方式 '+({push:'程式提交',schedule:'定時更新',watchdog:'備援排程',workflow_dispatch:'手動執行'}[data.trigger]||'未記錄')+' · 主排程每小時 02、32 分，GitHub 備援 17、47 分，Cloudflare 12、42 分檢查。備援上次成功 '+(data.last_backup?time(data.last_backup):'未錄得')+' · '+(last?'上次 GitHub 主排程 '+time(last)+(Date.now()-Date.parse(last)>10800000?'（已逾時）':''):'GitHub 主排程未錄得成功');
+ const last=lastVerified('schedule');
+ return (late?'⚠ 超過 3 小時未更新 · ':'')+'最近觸發方式 '+({push:'程式提交',schedule:'定時更新',watchdog:'備援排程',workflow_dispatch:'手動執行'}[data.trigger]||'未記錄')+' · 主排程每小時 02、32 分，GitHub 備援 17、47 分，Cloudflare 12、42 分檢查。備援上次成功 '+(lastVerified('watchdog')?time(lastVerified('watchdog')):'未錄得')+' · '+(last?'上次 GitHub 主排程 '+time(last)+(Date.now()-Date.parse(last)>10800000?'（已逾時）':''):'GitHub 主排程未錄得成功');
 }
 function feedPanel(host){
  const box=el('section');box.append(el('h3','官方資料追蹤'),el('p','元朗區及周邊 · 獨立於半徑統計。季度審議結果與處理中申請分開列出。指定文件只監察內容變更。','meta'));
@@ -1397,10 +1409,10 @@ function timeline(host){
  paint('全部');auditPanel(host)
 }
 function scheduleReview(now=Date.now()){
- const events=(data.history||[]).filter(x=>x.checked!==0&&['schedule','watchdog'].includes(x.event)&&Date.parse(x.at)<=now&&Date.parse(x.at)>=now-86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))
+ const events=(data.history||[]).filter(x=>effectiveCheck(x)&&Date.parse(x.at)<=now&&Date.parse(x.at)>=now-86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))
  const intervals=events.slice(1).map((x,i)=>Date.parse(x.at)-Date.parse(events[i].at))
  const main=events.filter(x=>x.event==='schedule').length
- const gap=events.length?Math.round(Math.max(...intervals,Date.parse(events[0].at)-(now-86400000),now-Date.parse(events.at(-1).at))/60000)+' 分鐘':'樣本不足'
+ const gap=events.length?Math.ceil(Math.max(...intervals,Date.parse(events[0].at)-(now-86400000),now-Date.parse(events.at(-1).at))/6000)/10+' 分鐘':'樣本不足'
  return '過去 24 小時 · 主排程 '+main+' 次 · 備援 '+(events.length-main)+' 次 · 最長空檔（包括首尾） '+gap+'。備援未區分 Cloudflare 及 GitHub。'
 }
 function qualityPanel(host){
@@ -1413,7 +1425,7 @@ function qualityPanel(host){
  const quality=el('p',scheduleReview())
  quality.id='scheduleReview'
  const auto=lastAuto(),overdue=!auto||Date.now()-Date.parse(auto)>=3600000
- box.append(el('h3','同步'),quality,el('p','主排程 '+time(data.last_schedule)+' · 備援 '+time(data.last_backup)),el('p',(overdue?'自動同步待核實':'一小時內有自動紀錄')+' · '+failed.length+' 個來源失敗。程式提交及手動更新不計。'),
+ box.append(el('h3','同步'),quality,el('p','主排程 '+time(lastVerified('schedule'))+' · 備援 '+time(lastVerified('watchdog'))),el('p',(overdue?'自動同步待核實':'一小時內有自動紀錄')+' · '+failed.length+' 個來源失敗。程式提交及手動更新不計。'),
  el('h3','解析'),el('p','城規會 '+rows.length+' 宗 · 附摘要 '+count+' 宗 · 文件編號已比對 '+verified+' 宗。只抽查部分圖則。'),
  el('h3','位置'),el('p','官方位置 '+rows.filter(r=>r.distance_m!=null).length+' · 圖則約址 '+rows.filter(tpbSite).length+' · 地段參考 '+lots+' · 未定位 '+requests.length+'。地段界線不代表實際申請範圍。'))
  const permits=data.records.filter(isPermit),unknown=permits.filter(r=>!period(r)[0]).length
