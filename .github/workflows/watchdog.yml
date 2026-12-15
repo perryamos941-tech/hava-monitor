@@ -27,9 +27,10 @@ jobs:
           base=f'repos/{repo}/actions/workflows/sync.yml'
           now=dt.datetime.now(dt.timezone.utc)
           history=json.load(open('data/current.json')).get('history',[])
+          from scripts.verify_window import effective
           times=[]
           for row in history:
-              if row.get('event') not in ('schedule','watchdog') or not row.get('checked'):continue
+              if not effective(row):continue
               try:at=dt.datetime.fromisoformat(row['at'])
               except (KeyError,ValueError,TypeError):continue
               if at.tzinfo and at<=now:times.append(at)
