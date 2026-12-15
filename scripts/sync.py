@@ -1139,6 +1139,20 @@ def track_projects(old,rows,feeds,sources,changes):
             item['removed']=NOW
     return index
 
+def record_round(old,sources,event):
+    from verify_window import last_effective
+    checked=[v for v in sources.values() if v.get('checked_at')==NOW]
+    successful=sum(v.get('success_at')==NOW and not v.get('error') for v in checked)
+    run_id=os.getenv('GITHUB_RUN_ID')
+    last=last_effective(old,'schedule')
+    last_id=old.get('last_schedule_id') if last and last==old.get('last_schedule') else None
+    backup=last_effective(old,'watchdog')
+    if successful and event=='schedule':last,last_id=NOW,run_id
+    if successful and event=='watchdog':backup=NOW
+    entry=dict(at=NOW,event=event,version='1.1',run_id=run_id,checked=len(checked),
+               successful=successful,failed=[k for k,v in sources.items() if v.get('error')])
+    return entry,dict(last_schedule=last,last_schedule_id=last_id,last_backup=backup)
+
 def main():
     event=sync_event()
     old=json.loads(FILE.read_text());prev={r['id']:r for r in old['records'] if not district_directory(r)};sources=old['sources'];result=[];changes=[c for c in old.get('changes',[]) if c.get('project_id')] # V0.2 event history remains in Git; reset noisy legacy feed
@@ -1242,7 +1256,8 @@ def main():
         if item.get('geometry'):item['distance_m']=round(geomdistance(item['geometry']),1)
         elif item.get('lat') is not None:item['distance_m']=round(dist(item['lat'],item['lon']),1)
     history=[x for x in old.get('history',[]) if x['at']>=(dt.datetime.fromisoformat(NOW)-dt.timedelta(days=7)).isoformat()]
-    history.append(dict(at=NOW,event=event,version='1.1',run_id=os.getenv('GITHUB_RUN_ID'),checked=sum(v.get('checked_at')==NOW for v in sources.values()),failed=[k for k,v in sources.items() if v.get('error')],count=len(result)))
+    entry,timestamps=record_round(old,sources,event)
+    history.append(dict(entry,count=len(result)))
     attribution='© 香港特別行政區政府及相關資料提供機構。來源：空間數據共享平台 CSDI、資料一線通及各部門（見 sources）。地段只供參考。'
-    payload={'attribution':attribution,'projects':projects,'audit':audit[:500],'last_backup':NOW if event=='watchdog' else old.get('last_backup'),'version':'1.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'last_schedule_id':os.getenv('GITHUB_RUN_ID') if event=='schedule' else old.get('last_schedule_id'),'feeds':feeds,'trigger':event,'last_schedule':NOW if event=='schedule' else old.get('last_schedule'),'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
+    payload={'attribution':attribution,'projects':projects,'audit':audit[:500],**timestamps,'version':'1.1','history':history,'run_id':os.getenv('GITHUB_RUN_ID'),'feeds':feeds,'trigger':event,'generated_at':NOW,'records':result,'sources':sources,'changes':changes[:2000]};tmp=FILE.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=0,separators=(',',':')));tmp.replace(FILE)
 if __name__=='__main__':main()
