@@ -10357,7 +10357,7 @@
 }
 },
 "audit":[],
-"last_backup":"2026-12-17T06:13:42.988643+00:00",
+"last_backup":"2026-12-17T06:43:08.190093+00:00",
 "version":"1.0",
 "history":[
 {
@@ -11912,9 +11912,18 @@
 "WSD Suspension"
 ],
 "count":2821
+},
+{
+"at":"2026-12-17T06:43:08.190093+00:00",
+"event":"watchdog",
+"checked":1,
+"failed":[
+"WSD Suspension"
+],
+"count":2821
 }
 ],
-"run_id":"49989932532",
+"run_id":"49994230992",
 "last_schedule_id":"49977338689",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -28540,7 +28549,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-17T04:39:34.386305+00:00",
-"generated_at":"2026-12-17T06:13:42.988643+00:00",
+"generated_at":"2026-12-17T06:43:08.190093+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -325128,11 +325137,11 @@
 "WSD Suspension":{
 "state":"同步失敗；保留上次成功資料",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-17T06:13:42.988643+00:00",
+"checked_at":"2026-12-17T06:43:08.190093+00:00",
 "count":39,
 "success_at":"2026-12-17T05:42:37.810575+00:00",
 "interval_minutes":30,
-"error":"WSD curl: curl: curl: (28) Connection timed out after 10001 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10 | WSD 備援: [Errno 2] No such file or directory: 'backup/water.csv' | WSD: <urlopen error timed out> | district: curl: curl: (28) Connection timed out after 10003 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10"
+"error":"WSD curl: curl: curl: (28) Connection timed out after 10001 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10 | WSD 備援: [Errno 2] No such file or directory: 'backup/water.csv' | WSD: <urlopen error timed out> | district: curl: curl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10"
 },
 "EPD EIA":{
 "state":"已讀取",
