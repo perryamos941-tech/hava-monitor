@@ -13668,10 +13668,17 @@
 "checked":6,
 "failed":[],
 "count":2805
+},
+{
+"at":"2026-12-21T08:24:03.805067+00:00",
+"event":"schedule",
+"checked":0,
+"failed":[],
+"count":2805
 }
 ],
-"run_id":"50757808008",
-"last_schedule_id":"50715114720",
+"run_id":"50759545352",
+"last_schedule_id":"50759545352",
 "feeds":{
 "房屋局 · 建屋預測":{
 "url":"https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
@@ -30298,9 +30305,9 @@
 "period":"指定文件變更監察"
 }
 },
-"trigger":"watchdog",
-"last_schedule":"2026-12-21T02:34:22.415743+00:00",
-"generated_at":"2026-12-21T08:13:15.470509+00:00",
+"trigger":"schedule",
+"last_schedule":"2026-12-21T08:24:03.805067+00:00",
+"generated_at":"2026-12-21T08:24:03.805067+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
