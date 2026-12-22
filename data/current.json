@@ -4798,7 +4798,7 @@
 ],
 "members":[],
 "first":"2026-12-14T04:55:09.501621+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026120416746":{
@@ -4830,7 +4830,7 @@
 ],
 "members":[],
 "first":"2026-12-14T04:55:09.501621+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026121117031":{
@@ -10933,7 +10933,7 @@
 ],
 "members":[],
 "first":"2026-12-18T17:12:49.446222+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026121917371":{
@@ -10944,7 +10944,8 @@
 "members":[],
 "first":"2026-12-19T06:13:15.822679+00:00",
 "last":"2026-12-22T10:13:19.433421+00:00",
-"active":true
+"active":false,
+"removed":"2026-12-22T10:43:36.427758+00:00"
 },
 "WSD Suspension:2026121917372":{
 "title":"部分紫田村",
@@ -10953,7 +10954,7 @@
 ],
 "members":[],
 "first":"2026-12-19T06:13:15.822679+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026121917374":{
@@ -10963,7 +10964,7 @@
 ],
 "members":[],
 "first":"2026-12-19T07:13:03.251410+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026121917376":{
@@ -10973,7 +10974,7 @@
 ],
 "members":[],
 "first":"2026-12-19T07:13:03.251410+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "EPD CNP:GW-RN1874-26":{
@@ -10993,7 +10994,7 @@
 ],
 "members":[],
 "first":"2026-12-20T03:12:50.547131+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122017393":{
@@ -11003,7 +11004,7 @@
 ],
 "members":[],
 "first":"2026-12-20T03:12:50.547131+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122017394":{
@@ -11013,7 +11014,7 @@
 ],
 "members":[],
 "first":"2026-12-20T05:12:45.097901+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "EPD CNP:GW-RN1845-26":{
@@ -11063,7 +11064,7 @@
 ],
 "members":[],
 "first":"2026-12-20T16:13:16.666360+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117419":{
@@ -11073,7 +11074,7 @@
 ],
 "members":[],
 "first":"2026-12-21T02:34:22.415743+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117422":{
@@ -11083,7 +11084,7 @@
 ],
 "members":[],
 "first":"2026-12-21T02:34:22.415743+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117426":{
@@ -11093,7 +11094,7 @@
 ],
 "members":[],
 "first":"2026-12-21T02:34:22.415743+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117428":{
@@ -11103,7 +11104,7 @@
 ],
 "members":[],
 "first":"2026-12-21T03:12:42.265307+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117434":{
@@ -11113,7 +11114,7 @@
 ],
 "members":[],
 "first":"2026-12-21T03:12:42.265307+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117435":{
@@ -11123,7 +11124,7 @@
 ],
 "members":[],
 "first":"2026-12-21T04:12:47.076952+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026121117051":{
@@ -11133,7 +11134,7 @@
 ],
 "members":[],
 "first":"2026-12-21T05:13:14.975925+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117439":{
@@ -11143,7 +11144,7 @@
 ],
 "members":[],
 "first":"2026-12-21T07:13:22.638789+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117444":{
@@ -11153,7 +11154,7 @@
 ],
 "members":[],
 "first":"2026-12-21T08:13:15.470509+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117447":{
@@ -11163,7 +11164,7 @@
 ],
 "members":[],
 "first":"2026-12-21T08:13:15.470509+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122117453":{
@@ -11173,7 +11174,7 @@
 ],
 "members":[],
 "first":"2026-12-21T10:12:54.805955+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "EPD CNP:GW-RN1827-26":{
@@ -11193,7 +11194,7 @@
 ],
 "members":[],
 "first":"2026-12-21T16:13:33.866441+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026121717289":{
@@ -11203,7 +11204,7 @@
 ],
 "members":[],
 "first":"2026-12-21T16:13:33.866441+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122217476":{
@@ -11213,7 +11214,7 @@
 ],
 "members":[],
 "first":"2026-12-22T01:12:06.319225+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122217484":{
@@ -11223,7 +11224,7 @@
 ],
 "members":[],
 "first":"2026-12-22T02:13:02.302235+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122217489":{
@@ -11233,7 +11234,7 @@
 ],
 "members":[],
 "first":"2026-12-22T02:13:02.302235+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122217490":{
@@ -11243,7 +11244,7 @@
 ],
 "members":[],
 "first":"2026-12-22T03:12:52.435785+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 },
 "WSD Suspension:2026122217500":{
@@ -11253,7 +11254,7 @@
 ],
 "members":[],
 "first":"2026-12-22T07:12:50.654450+00:00",
-"last":"2026-12-22T10:13:19.433421+00:00",
+"last":"2026-12-22T10:43:36.427758+00:00",
 "active":true
 }
 },
@@ -11357,16 +11358,9 @@
 "after":"2023-06-16 至 2028-03-31"
 }
 ],
-"last_backup":"2026-12-22T10:13:19.433421+00:00",
+"last_backup":"2026-12-22T10:43:36.427758+00:00",
 "version":"1.0",
 "history":[
-{
-"at":"2026-12-15T10:42:39.663171+00:00",
-"event":"watchdog",
-"checked":6,
-"failed":[],
-"count":2803
-},
 {
 "at":"2026-12-15T11:13:07.954664+00:00",
 "event":"watchdog",
@@ -13768,9 +13762,16 @@
 "checked":6,
 "failed":[],
 "count":2802
+},
+{
+"at":"2026-12-22T10:43:36.427758+00:00",
+"event":"watchdog",
+"checked":1,
+"failed":[],
+"count":2801
 }
 ],
-"run_id":"51030957435",
+"run_id":"51036908428",
 "last_schedule_id":"51022259161",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -30433,7 +30434,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-22T09:28:52.995219+00:00",
-"generated_at":"2026-12-22T10:13:19.433421+00:00",
+"generated_at":"2026-12-22T10:43:36.427758+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -57879,33 +57880,6 @@
 {
 "source":"WSD Suspension",
 "category":"wsd",
-"id":"WSD Suspension:2026120416745",
-"title":"御景園  **只阻消防水**",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026120416745",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Yuen Long",
-"DISTRICT_ZHT":"元朗區",
-"NATURE_DESCRIPTION":"Planned",
-"NATURE_DESCRIPTION_ZHT":"計劃停水",
-"SUSPENSION_DATE_TIME":"21-12-2026 10:00",
-"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 15:48",
-"LONG_ADDRESS":"Scenic Gardens **AFFECT FIRE SERVICE WATER SUPPLY ONLY**",
-"LONG_ADDRESS_ZHT":"御景園  **只阻消防水**",
-"CAUSE":"Installation of Electromagnetic Flowmeter  ",
-"CAUSE_ZHT":"水錶安裝工程 ",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026120416745"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
 "id":"WSD Suspension:2026120816887",
 "title":"元朗蠔洲路以北,渠務署元朗排洪繞道充氣壩及旱流泵房一帶 (備註 - 沖廁用食水亦同時暫停) ，涌口漁民新村   ",
 "distance_m":null,
@@ -57927,7 +57901,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026120816887"
 },
 {
@@ -57954,7 +57928,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026121117051"
 },
 {
@@ -57980,7 +57954,7 @@
 "STATUS":"Suspension not yet started",
 "STATUS_ZHT":"停水仍未開始"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026121117059"
 },
 {
@@ -58006,7 +57980,7 @@
 "STATUS":"Suspension not yet started",
 "STATUS_ZHT":"停水仍未開始"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026121617238"
 },
 {
@@ -58032,89 +58006,8 @@
 "STATUS":"Suspension not yet started",
 "STATUS_ZHT":"停水仍未開始"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026121717289"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121917361",
-"title":"大欖涌村部分",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121917361",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"19-12-2026 00:26",
-"ACTUAL_RESUMPTION_DATE_TIME":"19-12-2026 01:26",
-"LONG_ADDRESS":"PART OF TAI LAM CHUNG TSUEN",
-"LONG_ADDRESS_ZHT":"大欖涌村部分",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026121917361"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121917371",
-"title":"大埔仔下村近燈柱VA8801一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121917371",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Sai Kung",
-"DISTRICT_ZHT":"西貢區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"19-12-2026 13:30",
-"ACTUAL_RESUMPTION_DATE_TIME":"19-12-2026 15:17",
-"LONG_ADDRESS":"AREA AROUND TAI PO TSAI HA TSUEN NEARBY LAMP POST VA8801",
-"LONG_ADDRESS_ZHT":"大埔仔下村近燈柱VA8801一帶",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026121917371"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121917372",
-"title":"部分紫田村",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121917372",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"19-12-2026 13:30",
-"ACTUAL_RESUMPTION_DATE_TIME":"19-12-2026 14:30",
-"LONG_ADDRESS":"PART OF TSZ TIN TSUEN",
-"LONG_ADDRESS_ZHT":"部分紫田村",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026121917372"
 },
 {
 "source":"WSD Suspension",
@@ -58140,62 +58033,8 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026121917374"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026121917376",
-"title":"部分紫田村",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026121917376",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"19-12-2026 14:34",
-"ACTUAL_RESUMPTION_DATE_TIME":"19-12-2026 16:00",
-"LONG_ADDRESS":"PART OF TSZ TIN TSUEN",
-"LONG_ADDRESS_ZHT":"部分紫田村",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026121917376"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026122017392",
-"title":"海華路 部份",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026122017392",
-"WATER_TYPE_DESCRIPTION":"Salt Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"20-12-2026 10:00",
-"ACTUAL_RESUMPTION_DATE_TIME":"20-12-2026 20:00",
-"LONG_ADDRESS":"PART OF HOI WAH ROAD",
-"LONG_ADDRESS_ZHT":"海華路 部份",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026122017392"
 },
 {
 "source":"WSD Suspension",
@@ -58221,7 +58060,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122017393"
 },
 {
@@ -58248,35 +58087,8 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122017394"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026122117419",
-"title":"部份小坑村",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026122117419",
-"WATER_TYPE_DESCRIPTION":"Salt Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"21-12-2026 09:20",
-"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 10:48",
-"LONG_ADDRESS":"PART OF SIU HANG TSUEN",
-"LONG_ADDRESS_ZHT":"部份小坑村",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026122117419"
 },
 {
 "source":"WSD Suspension",
@@ -58302,7 +58114,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122117422"
 },
 {
@@ -58329,62 +58141,8 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122117426"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026122117428",
-"title":"愛琴海岸、帝御、棕月灣、滿名山、青山灣入境事務中心、入境事務學院、珠海學院、松苑、南岸、國際十字路會、部分青山公路青山灣段、管青路、青榕街一帶",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026122117428",
-"WATER_TYPE_DESCRIPTION":"Salt Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"21-12-2026 10:00",
-"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 21:00",
-"LONG_ADDRESS":"AEGEAN COAST, THE ROYALE, PALM BEACH, THE BLOOMSWAY, CASTLE PEAK BAY IMMIGRATION CENTRE, IMMIGRATION SERVICE INSTITUTE OF TRAINING AND DEVELOPMENT, HONG KONG CHU HAI COLLEGE, CROSSROADS FOUNDATION, PINE VILLAS, SOUTH CREST, PART OF CASTLE PEAK ROAD – CASTLE",
-"LONG_ADDRESS_ZHT":"愛琴海岸、帝御、棕月灣、滿名山、青山灣入境事務中心、入境事務學院、珠海學院、松苑、南岸、國際十字路會、部分青山公路青山灣段、管青路、青榕街一帶",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026122117428"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026122117434",
-"title":"五柳路 近燈柱H0761",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026122117434",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"21-12-2026 10:54",
-"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 11:15",
-"LONG_ADDRESS":"NG LAU ROAD, NEAR LAMP POST H0761",
-"LONG_ADDRESS_ZHT":"五柳路 近燈柱H0761",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026122117434"
 },
 {
 "source":"WSD Suspension",
@@ -58409,7 +58167,7 @@
 "STATUS":"Suspension not yet started",
 "STATUS_ZHT":"停水仍未開始"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122117435"
 },
 {
@@ -58436,35 +58194,8 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122117439"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026122117444",
-"title":"青發街簡約公屋",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026122117444",
-"WATER_TYPE_DESCRIPTION":"Salt Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"21-12-2026 15:10",
-"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 19:00",
-"LONG_ADDRESS":"TSING FAT STREET LIGHT PUBLIC HOUSING",
-"LONG_ADDRESS_ZHT":"青發街簡約公屋",
-"CAUSE":"Emergency repairing of water main/installation",
-"CAUSE_ZHT":"緊急維修水管工程",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026122117444"
 },
 {
 "source":"WSD Suspension",
@@ -58490,7 +58221,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122117447"
 },
 {
@@ -58517,7 +58248,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122117453"
 },
 {
@@ -58544,7 +58275,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122217476"
 },
 {
@@ -58571,7 +58302,7 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122217484"
 },
 {
@@ -58598,35 +58329,8 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122217489"
-},
-{
-"source":"WSD Suspension",
-"category":"wsd",
-"id":"WSD Suspension:2026122217490",
-"title":"屯景別墅",
-"distance_m":null,
-"status":"官方暫停供水通告；須核對受影響地址及日期",
-"details":{
-"SUSPENSION_ID":"2026122217490",
-"WATER_TYPE_DESCRIPTION":"Fresh Water",
-"WATER_TYPE_DESCRIPTION_ZHT":"食水",
-"DISTRICT_ENG":"Tuen Mun",
-"DISTRICT_ZHT":"屯門區",
-"NATURE_DESCRIPTION":"Emergency",
-"NATURE_DESCRIPTION_ZHT":"緊急停水",
-"SUSPENSION_DATE_TIME":"22-12-2026 10:00",
-"ACTUAL_RESUMPTION_DATE_TIME":"22-12-2026 11:00",
-"LONG_ADDRESS":"TUEN KING VILLA",
-"LONG_ADDRESS_ZHT":"屯景別墅",
-"CAUSE":"Valve exercise",
-"CAUSE_ZHT":"水掣測試工作",
-"STATUS":"Supply resumed",
-"STATUS_ZHT":"供水已恢復"
-},
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
-"tracking_id":"WSD Suspension:2026122217490"
 },
 {
 "source":"WSD Suspension",
@@ -58652,8 +58356,278 @@
 "STATUS":"Supply resumed",
 "STATUS_ZHT":"供水已恢復"
 },
-"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
 "tracking_id":"WSD Suspension:2026122217500"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026120416745",
+"title":"御景園  **只阻消防水**",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026120416745",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Yuen Long",
+"DISTRICT_ZHT":"元朗區",
+"NATURE_DESCRIPTION":"Planned",
+"NATURE_DESCRIPTION_ZHT":"計劃停水",
+"SUSPENSION_DATE_TIME":"21-12-2026 10:00",
+"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 15:48",
+"LONG_ADDRESS":"Scenic Gardens **AFFECT FIRE SERVICE WATER SUPPLY ONLY**",
+"LONG_ADDRESS_ZHT":"御景園  **只阻消防水**",
+"CAUSE":"Installation of Electromagnetic Flowmeter  ",
+"CAUSE_ZHT":"水錶安裝工程 ",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(YL).csv",
+"tracking_id":"WSD Suspension:2026120416745"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026121917372",
+"title":"部分紫田村",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026121917372",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"19-12-2026 13:30",
+"ACTUAL_RESUMPTION_DATE_TIME":"19-12-2026 14:30",
+"LONG_ADDRESS":"PART OF TSZ TIN TSUEN",
+"LONG_ADDRESS_ZHT":"部分紫田村",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026121917372"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026121917376",
+"title":"部分紫田村",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026121917376",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"19-12-2026 14:34",
+"ACTUAL_RESUMPTION_DATE_TIME":"19-12-2026 16:00",
+"LONG_ADDRESS":"PART OF TSZ TIN TSUEN",
+"LONG_ADDRESS_ZHT":"部分紫田村",
+"CAUSE":"Emergency repairing of water main/installation",
+"CAUSE_ZHT":"緊急維修水管工程",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026121917376"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026122217490",
+"title":"屯景別墅",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026122217490",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"22-12-2026 10:00",
+"ACTUAL_RESUMPTION_DATE_TIME":"22-12-2026 11:00",
+"LONG_ADDRESS":"TUEN KING VILLA",
+"LONG_ADDRESS_ZHT":"屯景別墅",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026122217490"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026122117419",
+"title":"部份小坑村",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026122117419",
+"WATER_TYPE_DESCRIPTION":"Salt Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"21-12-2026 09:20",
+"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 10:48",
+"LONG_ADDRESS":"PART OF SIU HANG TSUEN",
+"LONG_ADDRESS_ZHT":"部份小坑村",
+"CAUSE":"Emergency repairing of water main/installation",
+"CAUSE_ZHT":"緊急維修水管工程",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026122117419"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026122117428",
+"title":"愛琴海岸、帝御、棕月灣、滿名山、青山灣入境事務中心、入境事務學院、珠海學院、松苑、南岸、國際十字路會、部分青山公路青山灣段、管青路、青榕街一帶",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026122117428",
+"WATER_TYPE_DESCRIPTION":"Salt Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"21-12-2026 10:00",
+"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 21:00",
+"LONG_ADDRESS":"AEGEAN COAST, THE ROYALE, PALM BEACH, THE BLOOMSWAY, CASTLE PEAK BAY IMMIGRATION CENTRE, IMMIGRATION SERVICE INSTITUTE OF TRAINING AND DEVELOPMENT, HONG KONG CHU HAI COLLEGE, CROSSROADS FOUNDATION, PINE VILLAS, SOUTH CREST, PART OF CASTLE PEAK ROAD – CASTLE",
+"LONG_ADDRESS_ZHT":"愛琴海岸、帝御、棕月灣、滿名山、青山灣入境事務中心、入境事務學院、珠海學院、松苑、南岸、國際十字路會、部分青山公路青山灣段、管青路、青榕街一帶",
+"CAUSE":"Emergency repairing of water main/installation",
+"CAUSE_ZHT":"緊急維修水管工程",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026122117428"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026122117434",
+"title":"五柳路 近燈柱H0761",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026122117434",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"21-12-2026 10:54",
+"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 11:15",
+"LONG_ADDRESS":"NG LAU ROAD, NEAR LAMP POST H0761",
+"LONG_ADDRESS_ZHT":"五柳路 近燈柱H0761",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026122117434"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026122117444",
+"title":"青發街簡約公屋",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026122117444",
+"WATER_TYPE_DESCRIPTION":"Salt Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"21-12-2026 15:10",
+"ACTUAL_RESUMPTION_DATE_TIME":"21-12-2026 19:00",
+"LONG_ADDRESS":"TSING FAT STREET LIGHT PUBLIC HOUSING",
+"LONG_ADDRESS_ZHT":"青發街簡約公屋",
+"CAUSE":"Emergency repairing of water main/installation",
+"CAUSE_ZHT":"緊急維修水管工程",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026122117444"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026121917361",
+"title":"大欖涌村部分",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026121917361",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"19-12-2026 00:26",
+"ACTUAL_RESUMPTION_DATE_TIME":"19-12-2026 01:26",
+"LONG_ADDRESS":"PART OF TAI LAM CHUNG TSUEN",
+"LONG_ADDRESS_ZHT":"大欖涌村部分",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026121917361"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026122017392",
+"title":"海華路 部份",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026122017392",
+"WATER_TYPE_DESCRIPTION":"Salt Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"鹹水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"20-12-2026 10:00",
+"ACTUAL_RESUMPTION_DATE_TIME":"20-12-2026 20:00",
+"LONG_ADDRESS":"PART OF HOI WAH ROAD",
+"LONG_ADDRESS_ZHT":"海華路 部份",
+"CAUSE":"Emergency repairing of water main/installation",
+"CAUSE_ZHT":"緊急維修水管工程",
+"STATUS":"Supply resumed",
+"STATUS_ZHT":"供水已恢復"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(TM).csv",
+"tracking_id":"WSD Suspension:2026122017392"
 },
 {
 "source":"HyD XP",
@@ -326832,11 +326806,11 @@
 "interval_minutes":60
 },
 "WSD Suspension":{
-"state":"已讀取 WSD 備援",
+"state":"已讀取 WSD 元朗及屯門",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-22T10:13:19.433421+00:00",
-"count":29,
-"success_at":"2026-12-22T10:13:19.433421+00:00",
+"checked_at":"2026-12-22T10:43:36.427758+00:00",
+"count":28,
+"success_at":"2026-12-22T10:43:36.427758+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
@@ -327155,6 +327129,12 @@
 }
 },
 "changes":[
+{
+"at":"2026-12-22T10:43:36.427758+00:00",
+"action":"來源不再列出（非完工證明）",
+"title":"大埔仔下村近燈柱VA8801一帶",
+"project_id":"WSD Suspension:2026121917371"
+},
 {
 "at":"2026-12-22T10:13:19.433421+00:00",
 "action":"資料變更",
