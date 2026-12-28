@@ -11097,7 +11097,7 @@
 ],
 "members":[],
 "first":"2026-12-20T16:13:16.666360+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122117419":{
@@ -11162,7 +11162,7 @@
 ],
 "members":[],
 "first":"2026-12-21T04:12:47.076952+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026121117051":{
@@ -11237,7 +11237,7 @@
 ],
 "members":[],
 "first":"2026-12-21T16:13:33.866441+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026121717289":{
@@ -11247,7 +11247,7 @@
 ],
 "members":[],
 "first":"2026-12-21T16:13:33.866441+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122217476":{
@@ -11348,7 +11348,7 @@
 ],
 "members":[],
 "first":"2026-12-22T16:13:30.275411+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122317517":{
@@ -11489,7 +11489,7 @@
 ],
 "members":[],
 "first":"2026-12-23T16:13:23.328170+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122217509":{
@@ -11499,7 +11499,7 @@
 ],
 "members":[],
 "first":"2026-12-23T16:13:23.328170+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122217477":{
@@ -11509,7 +11509,7 @@
 ],
 "members":[],
 "first":"2026-12-24T02:13:23.149360+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122417560":{
@@ -11607,7 +11607,7 @@
 ],
 "members":[],
 "first":"2026-12-24T22:42:49.748131+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122517604":{
@@ -11617,7 +11617,7 @@
 ],
 "members":[],
 "first":"2026-12-25T04:13:11.646342+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122517608":{
@@ -11627,7 +11627,7 @@
 ],
 "members":[],
 "first":"2026-12-25T08:12:44.133407+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "EPD CNP:GW-RN1829-26":{
@@ -11737,7 +11737,7 @@
 ],
 "members":[],
 "first":"2026-12-26T03:13:14.791980+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122617621":{
@@ -11747,7 +11747,7 @@
 ],
 "members":[],
 "first":"2026-12-26T08:13:23.189510+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122717634":{
@@ -11757,7 +11757,7 @@
 ],
 "members":[],
 "first":"2026-12-27T01:13:06.145395+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "WSD Suspension:2026122717635":{
@@ -11767,7 +11767,7 @@
 ],
 "members":[],
 "first":"2026-12-27T01:13:06.145395+00:00",
-"last":"2026-12-28T02:42:48.486806+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 },
 "EPD CNP:GW-RN1781-26":{
@@ -11798,6 +11798,16 @@
 "members":[],
 "first":"2026-12-27T13:12:43.881849+00:00",
 "last":"2026-12-28T02:42:48.486806+00:00",
+"active":true
+},
+"WSD Suspension:2026122817656":{
+"title":"青磚圍 近燈柱FB6682 一帶",
+"sources":[
+"WSD Suspension"
+],
+"members":[],
+"first":"2026-12-28T03:12:36.771058+00:00",
+"last":"2026-12-28T03:12:36.771058+00:00",
 "active":true
 }
 },
@@ -14471,10 +14481,17 @@
 "checked":6,
 "failed":[],
 "count":2769
+},
+{
+"at":"2026-12-28T03:12:36.771058+00:00",
+"event":"schedule",
+"checked":1,
+"failed":[],
+"count":2770
 }
 ],
-"run_id":"52211419864",
-"last_schedule_id":"52205747265",
+"run_id":"52215043408",
+"last_schedule_id":"52215043408",
 "feeds":{
 "房屋局 · 建屋預測":{
 "url":"https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
@@ -31136,9 +31153,9 @@
 "period":"指定文件變更監察"
 }
 },
-"trigger":"watchdog",
-"last_schedule":"2026-12-28T01:57:01.816180+00:00",
-"generated_at":"2026-12-28T02:42:48.486806+00:00",
+"trigger":"schedule",
+"last_schedule":"2026-12-28T03:12:36.771058+00:00",
+"generated_at":"2026-12-28T03:12:36.771058+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -58525,8 +58542,8 @@
 "LONG_ADDRESS_ZHT":"富達廣場",
 "CAUSE":"Replacement and rehabilitation of water mains",
 "CAUSE_ZHT":"更換及修復水管計劃",
-"STATUS":"Suspension not yet started",
-"STATUS_ZHT":"停水仍未開始"
+"STATUS":"Supply being suspended",
+"STATUS_ZHT":"現正停水"
 },
 "url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
 "tracking_id":"WSD Suspension:2026121617238"
@@ -58849,6 +58866,32 @@
 },
 "url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
 "tracking_id":"WSD Suspension:2026122717635"
+},
+{
+"source":"WSD Suspension",
+"category":"wsd",
+"id":"WSD Suspension:2026122817656",
+"title":"青磚圍 近燈柱FB6682 一帶",
+"distance_m":null,
+"status":"官方暫停供水通告；須核對受影響地址及日期",
+"details":{
+"SUSPENSION_ID":"2026122817656",
+"WATER_TYPE_DESCRIPTION":"Fresh Water",
+"WATER_TYPE_DESCRIPTION_ZHT":"食水",
+"DISTRICT_ENG":"Tuen Mun",
+"DISTRICT_ZHT":"屯門區",
+"NATURE_DESCRIPTION":"Emergency",
+"NATURE_DESCRIPTION_ZHT":"緊急停水",
+"SUSPENSION_DATE_TIME":"28-12-2026 10:00",
+"LONG_ADDRESS":"AREA AROUND LAMP POST FB6682 AT TSING CHUEN WAI ",
+"LONG_ADDRESS_ZHT":"青磚圍 近燈柱FB6682 一帶",
+"CAUSE":"Valve exercise",
+"CAUSE_ZHT":"水掣測試工作",
+"STATUS":"Supply being suspended",
+"STATUS_ZHT":"現正停水"
+},
+"url":"https://www.esd.wsd.gov.hk/wsms_open_data/WSMS_OPEN_DATA(all).csv",
+"tracking_id":"WSD Suspension:2026122817656"
 },
 {
 "source":"HyD XP",
@@ -326064,9 +326107,9 @@
 "WSD Suspension":{
 "state":"已讀取 WSD curl",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-28T02:42:48.486806+00:00",
-"count":15,
-"success_at":"2026-12-28T02:42:48.486806+00:00",
+"checked_at":"2026-12-28T03:12:36.771058+00:00",
+"count":16,
+"success_at":"2026-12-28T03:12:36.771058+00:00",
 "interval_minutes":30
 },
 "EPD EIA":{
@@ -326385,6 +326428,18 @@
 }
 },
 "changes":[
+{
+"at":"2026-12-28T03:12:36.771058+00:00",
+"action":"資料變更",
+"title":"富達廣場",
+"project_id":"WSD Suspension:2026121617238"
+},
+{
+"at":"2026-12-28T03:12:36.771058+00:00",
+"action":"新增",
+"title":"青磚圍 近燈柱FB6682 一帶",
+"project_id":"WSD Suspension:2026122817656"
+},
 {
 "at":"2026-12-28T02:42:48.486806+00:00",
 "action":"官方資料變更",
