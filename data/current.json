@@ -14973,10 +14973,19 @@
 "HyD XP"
 ],
 "count":2802
+},
+{
+"at":"2026-12-30T08:59:19.316161+00:00",
+"event":"schedule",
+"checked":1,
+"failed":[
+"HyD XP"
+],
+"count":2802
 }
 ],
-"run_id":"52714072936",
-"last_schedule_id":"52660456481",
+"run_id":"52716488622",
+"last_schedule_id":"52716488622",
 "feeds":{
 "房屋局 · 建屋預測":{
 "url":"https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
@@ -31638,9 +31647,9 @@
 "period":"指定文件變更監察"
 }
 },
-"trigger":"watchdog",
-"last_schedule":"2026-12-30T02:10:09.793845+00:00",
-"generated_at":"2026-12-30T08:42:42.030478+00:00",
+"trigger":"schedule",
+"last_schedule":"2026-12-30T08:59:19.316161+00:00",
+"generated_at":"2026-12-30T08:59:19.316161+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -331678,7 +331687,7 @@
 "HyD XP":{
 "state":"同步失敗；保留上次成功資料",
 "url":"https://data.gov.hk/en-data/dataset/hk-hyd-xpmsteam-xpms-data",
-"checked_at":"2026-12-30T08:42:42.030478+00:00",
+"checked_at":"2026-12-30T08:59:19.316161+00:00",
 "success_at":"2026-12-30T07:12:43.940068+00:00",
 "count":2308,
 "interval_minutes":60,
