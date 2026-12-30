@@ -89,3 +89,21 @@ assert(vm.runInContext(`(()=>{
  hkGrid94(22.43104,114.03276).includes('821430')&&!hkGrid94(22,114)&&
  planClass94({details:{}})==='未定位'&&planClass94({parcel_ref:{}})==='地段界線參考'
 })()`,ctx))
+
+assert(vm.runInContext(`(()=>{
+ const item={at:'2026-12-08T16:00:00Z',project_id:'A',action:'新增'}
+ const index=recentIndex11([item,{...item,project_id:'B',at:'2026-12-08T15:59:59Z'},
+  {...item,project_id:'C',action:'來源不再列出（非完工證明）'},
+  {...item,project_id:'D',action:'延期',tracking_id:'house'}],'2026-12-15')
+ return index.size===3&&index.get('A').fresh&&!index.get('house').fresh&&
+  !index.has('B')&&!index.has('C')&&staleHours({interval_minutes:360})>6
+})()`,ctx))
+
+assert(vm.runInContext(`(()=>{
+ const now=Date.now(),a=new Date(now-7200000).toISOString(),b=new Date(now-60000).toISOString()
+ data.last_schedule=b;data.last_backup=b
+ data.history=[{at:a,event:'schedule',checked:2,failed:['WSD']},{at:b,event:'schedule',checked:1,failed:['WSD']},
+ {at:b,event:'watchdog',checked:1,successful:0},{at:b,event:'watchdog',checked:0}]
+ return lastAuto()===a&&syncLabel().includes('逾時')&&scheduleReview(now).includes('主排程 1 次 · 備援 0 次')&&
+ effectiveCheck({event:'schedule',checked:1,successful:1,failed:['stale']})
+})()`,ctx))

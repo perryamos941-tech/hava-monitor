@@ -75,7 +75,8 @@ jobs:
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import datetime as dt, json, os
-          last=json.load(open('data/current.json')).get('last_schedule')
+          from scripts.verify_window import last_effective
+          last=last_effective(json.load(open('data/current.json')),'schedule')
           recent=last and (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<1200
           print('due=no' if os.environ['GITHUB_EVENT_NAME']=='schedule' and recent else 'due=yes')
           PY
