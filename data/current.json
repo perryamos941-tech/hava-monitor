@@ -12850,23 +12850,9 @@
 "after":"2023-06-16 至 2028-03-31"
 }
 ],
-"last_backup":"2026-12-31T18:12:37.831560+00:00",
+"last_backup":"2026-12-31T18:43:42.155899+00:00",
 "version":"1.0",
 "history":[
-{
-"at":"2026-12-24T18:12:50.120332+00:00",
-"event":"watchdog",
-"checked":1,
-"failed":[],
-"count":2800
-},
-{
-"at":"2026-12-24T18:42:55.451406+00:00",
-"event":"watchdog",
-"checked":6,
-"failed":[],
-"count":2800
-},
 {
 "at":"2026-12-24T19:11:22.840133+00:00",
 "event":"schedule",
@@ -15245,9 +15231,19 @@
 "地政總署 · 收地公告"
 ],
 "count":2792
+},
+{
+"at":"2026-12-31T18:43:42.155899+00:00",
+"event":"watchdog",
+"checked":2,
+"failed":[
+"WSD Suspension",
+"地政總署 · 收地公告"
+],
+"count":2792
 }
 ],
-"run_id":"53014754718",
+"run_id":"53019023995",
 "last_schedule_id":"52992395605",
 "feeds":{
 "房屋局 · 建屋預測":{
@@ -31912,7 +31908,7 @@
 },
 "trigger":"watchdog",
 "last_schedule":"2026-12-31T15:40:34.395723+00:00",
-"generated_at":"2026-12-31T18:12:37.831560+00:00",
+"generated_at":"2026-12-31T18:43:42.155899+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -331751,12 +331747,13 @@
 "interval_minutes":60
 },
 "WSD Suspension":{
-"state":"已讀取 WSD curl",
+"state":"同步失敗；保留上次成功資料",
 "url":"https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-temporary-water-suspension-notices",
-"checked_at":"2026-12-31T18:12:37.831560+00:00",
+"checked_at":"2026-12-31T18:43:42.155899+00:00",
 "count":37,
 "success_at":"2026-12-31T18:12:37.831560+00:00",
-"interval_minutes":30
+"interval_minutes":30,
+"error":"WSD curl: curl: curl: (28) Connection timed out after 10001 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10 | WSD 備援: [Errno 2] No such file or directory: 'backup/water.csv' | WSD: <urlopen error timed out> | district: curl: curl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10002 milliseconds\ncurl: (28) Connection timed out after 10"
 },
 "EPD EIA":{
 "state":"已讀取",
@@ -331865,7 +331862,7 @@
 "interval_minutes":1440
 },
 "地政總署 · 收地公告":{
-"checked_at":"2026-12-31T18:12:37.831560+00:00",
+"checked_at":"2026-12-31T18:43:42.155899+00:00",
 "url":"https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2027.html",
 "success_at":"2026-12-30T16:12:50.673875+00:00",
 "count":11,
