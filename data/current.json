@@ -13062,13 +13062,6 @@
 "version":"1.0",
 "history":[
 {
-"at":"2026-12-26T08:13:23.189510+00:00",
-"event":"watchdog",
-"checked":6,
-"failed":[],
-"count":2786
-},
-{
 "at":"2026-12-26T08:43:10.122484+00:00",
 "event":"watchdog",
 "checked":1,
@@ -15612,10 +15605,19 @@
 "地政總署 · 收地公告"
 ],
 "count":2674
+},
+{
+"at":"2027-01-02T08:28:18.850138+00:00",
+"event":"schedule",
+"checked":1,
+"failed":[
+"地政總署 · 收地公告"
+],
+"count":2674
 }
 ],
-"run_id":"53270631207",
-"last_schedule_id":"53250427619",
+"run_id":"53272255240",
+"last_schedule_id":"53272255240",
 "feeds":{
 "房屋局 · 建屋預測":{
 "url":"https://www.hb.gov.hk/tc/publications/housing/public/phpf/Attachment1tc.pdf",
@@ -32277,9 +32279,9 @@
 "period":"指定文件變更監察"
 }
 },
-"trigger":"watchdog",
-"last_schedule":"2027-01-02T04:51:16.319914+00:00",
-"generated_at":"2027-01-02T08:12:36.977726+00:00",
+"trigger":"schedule",
+"last_schedule":"2027-01-02T08:28:18.850138+00:00",
+"generated_at":"2027-01-02T08:28:18.850138+00:00",
 "records":[
 {
 "source":"城規會 · 處理中的規劃申請",
@@ -323893,7 +323895,7 @@
 "interval_minutes":1440
 },
 "地政總署 · 收地公告":{
-"checked_at":"2027-01-02T08:12:36.977726+00:00",
+"checked_at":"2027-01-02T08:28:18.850138+00:00",
 "url":"https://www.landsd.gov.hk/tc/resources/gov-notices/acq/acq_2027.html",
 "success_at":"2026-12-30T16:12:50.673875+00:00",
 "count":11,
